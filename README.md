@@ -1,6 +1,6 @@
 <p align="center">
-  <a href="https://realm.software/">
-    <img src="https://dev.realm.software/images/realm/coverData.webp" width="100%" alt="oads — dataset packs for OA">
+  <a href="https://realminc.github.io/landing/">
+    <img src="https://realminc.github.io/developer/images/realm/oadsMidnight.webp" width="100%" alt="oads — dataset packs for OA">
   </a>
 </p>
 
@@ -21,7 +21,7 @@ upstream into the oads cache on first load, verified, and uploaded to
 [![PyPI](https://img.shields.io/pypi/v/oadspython?label=pypi&cacheSeconds=300)](https://pypi.org/project/oadspython/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Realm](https://realm.software/) · [OA](https://github.com/realminc/oa) · [Developer guide](https://dev.realm.software/oa)
+[Realm](https://realminc.github.io/landing/) · [OA](https://github.com/realminc/oa) · [Developer guide](https://realminc.github.io/developer/oa)
 
 ## Install
 
@@ -195,7 +195,7 @@ carries its own upstream license — recorded in the manifest and carried in
 tensorflow/datasets (Apache-2.0), credited in the same index.
 
 <p align="center">
-  <a href="https://realm.software/">
+  <a href="https://realminc.github.io/landing/">
     <img src="https://raw.githubusercontent.com/realminc/oa/main/sdk/asset/docs/readme/realmIdentityAscii.gif" width="100%" alt="Realm ASCII identity">
   </a>
 </p>
