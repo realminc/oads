@@ -6,8 +6,11 @@ from .anli_r2 import AnliR2
 from .anli_r3 import AnliR3
 from .arc_challenge import ArcChallenge
 from .arc_easy import ArcEasy
+from .billsum import BillSum
 from .cfq import Cfq
 from .dbpedia import Dbpedia
+from .definite_pronoun_resolution import DefinitePronounResolution
+from .e2e_cleaned import E2eCleaned
 from .enwik8 import Enwik8
 from .flores101 import Flores101
 from .glue_cola import GlueCola
@@ -22,6 +25,7 @@ from .go_emotions import GoEmotions
 from .imdb import Imdb
 from .lm1b import Lm1b
 from .math_dataset import MathDataset
+from .math_qa import MathQa
 from .multi_nli import MultiNli
 from .openbookqa import Openbookqa
 from .piqa import Piqa
@@ -38,6 +42,7 @@ from .superglue_wic import SuperglueWic
 from .superglue_wsc import SuperglueWsc
 from .tiny_shakespeare import TinyShakespeare
 from .trivia_qa import TriviaQa
+from .web_questions import WebQuestions
 from .wiki40b import Wiki40B
 from .winogrande import Winogrande
 from .xnli import Xnli
@@ -45,4 +50,4 @@ from .xsum import Xsum
 from .yelp_polarity import YelpPolarity
 from .yelp_review_full import YelpReviewFull
 
-__all__ = ["AgNews", "AnliR1", "AnliR2", "AnliR3", "ArcChallenge", "ArcEasy", "Cfq", "Dbpedia", "Enwik8", "Flores101", "GlueCola", "GlueMnli", "GlueQnli", "GlueQqp", "GlueRte", "GlueSst2", "GlueStsb", "GlueWnli", "GoEmotions", "Imdb", "Lm1b", "MathDataset", "MultiNli", "Openbookqa", "Piqa", "Scan", "SquadV1", "SquadV2", "SuperglueBoolq", "SuperglueCb", "SuperglueCopa", "SuperglueMultirc", "SuperglueRecord", "SuperglueRte", "SuperglueWic", "SuperglueWsc", "TinyShakespeare", "TriviaQa", "Wiki40B", "Winogrande", "Xnli", "Xsum", "YelpPolarity", "YelpReviewFull"]
+__all__ = ["AgNews", "AnliR1", "AnliR2", "AnliR3", "ArcChallenge", "ArcEasy", "BillSum", "Cfq", "Dbpedia", "DefinitePronounResolution", "E2eCleaned", "Enwik8", "Flores101", "GlueCola", "GlueMnli", "GlueQnli", "GlueQqp", "GlueRte", "GlueSst2", "GlueStsb", "GlueWnli", "GoEmotions", "Imdb", "Lm1b", "MathDataset", "MathQa", "MultiNli", "Openbookqa", "Piqa", "Scan", "SquadV1", "SquadV2", "SuperglueBoolq", "SuperglueCb", "SuperglueCopa", "SuperglueMultirc", "SuperglueRecord", "SuperglueRte", "SuperglueWic", "SuperglueWsc", "TinyShakespeare", "TriviaQa", "WebQuestions", "Wiki40B", "Winogrande", "Xnli", "Xsum", "YelpPolarity", "YelpReviewFull"]

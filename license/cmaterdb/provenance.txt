@@ -1,0 +1,15 @@
+CMATERdb handwritten Indic numerals (6 npz members)
+
+Source: https://github.com/prabhuomkar/CMATERdb
+  datasets/{bangla,devanagari,telugu}-numerals/{training,testing}-images.npz
+Upstream: CMATERdb (Computer Vision and Pattern Recognition Unit,
+Indian Statistical Institute) handwritten numeral database — GitHub
+npz mirror of the original code.google.com archive used by the TFDS
+cmaterdb 1.0.0 builder.
+
+Each npz holds images.npy [N, 32, 32, 3] u8 and labels.npy [N] i64
+(10 digit classes). Bangla: 5,000 train / 1,000 test; Devanagari and
+Telugu: 2,500 train / 500 test each.
+
+License: CMATERdb is distributed under CC BY 4.0 per the TFDS dataset
+catalog entry; the attached CC-BY-4.0.txt reproduces the license text.

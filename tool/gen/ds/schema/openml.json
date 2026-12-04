@@ -1,0 +1,1922 @@
+[
+  {
+    "name": "openml_2dplanes",
+    "title": "2dplanes",
+    "openml_id": 215,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/215",
+    "target": "y",
+    "row_id": null,
+    "ignore": null,
+    "rows": 40768,
+    "columns": 11,
+    "file": {
+      "name": "data.arff",
+      "size": 1308049,
+      "shake256": "99adaa4a2941d78e74aaad059351d48f25c109ca451a0babb3ac5b80b63a43d2",
+      "md5": "6ae80394f60d4f9ced3d7e0bd062d94c",
+      "url": "https://openml.org/data/v1/download/3652/2dplanes.arff"
+    }
+  },
+  {
+    "name": "openml_abalone",
+    "title": "abalone",
+    "openml_id": 183,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/183",
+    "target": "Class_number_of_rings",
+    "row_id": null,
+    "ignore": null,
+    "rows": 4177,
+    "columns": 9,
+    "file": {
+      "name": "data.arff",
+      "size": 192330,
+      "shake256": "498a055091ea7192e23c2455a88af55caae4e72342c0184120ccd032a3aaaef7",
+      "md5": "a9555b1cfe39eb55df2c520f09172a96",
+      "url": "https://openml.org/data/v1/download/3620/abalone.arff"
+    }
+  },
+  {
+    "name": "openml_ailerons",
+    "title": "Ailerons",
+    "openml_id": 296,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/296",
+    "target": "goal",
+    "row_id": null,
+    "ignore": null,
+    "rows": 13750,
+    "columns": 41,
+    "file": {
+      "name": "data.arff",
+      "size": 3740757,
+      "shake256": "860cf8bb6deba3bd31b082f4c088f880dad25c6bcbdddc38d61d79bc8b821a93",
+      "md5": "6439bf514b12cb1db5441788b78d4c03",
+      "url": "https://openml.org/data/v1/download/52060/Ailerons.arff"
+    }
+  },
+  {
+    "name": "openml_analcatdata_birthday",
+    "title": "analcatdata_birthday",
+    "openml_id": 456,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/456",
+    "target": "Births",
+    "row_id": null,
+    "ignore": null,
+    "rows": 365,
+    "columns": 4,
+    "file": {
+      "name": "data.arff",
+      "size": 9734,
+      "shake256": "643a2ddfaddcd783ab6c03b0f111ae4d155d77e80e7dd9ef4081941905aec3df",
+      "md5": "275a8880cdd312928a82eb184a9eab3c",
+      "url": "https://openml.org/data/v1/download/52568/analcatdata_birthday.arff"
+    }
+  },
+  {
+    "name": "openml_analcatdata_bondrate",
+    "title": "analcatdata_bondrate",
+    "openml_id": 453,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/453",
+    "target": "Rating",
+    "row_id": null,
+    "ignore": "City",
+    "rows": 57,
+    "columns": 12,
+    "file": {
+      "name": "data.arff",
+      "size": 5563,
+      "shake256": "f1ea389d0e1a4df7afe0758157d529811c06d9b10043874515d94e2879f17945",
+      "md5": "41301c4b6c5f664a36422eef71dcca1e",
+      "url": "https://openml.org/data/v1/download/52565/analcatdata_bondrate.arff"
+    }
+  },
+  {
+    "name": "openml_analcatdata_boxing2",
+    "title": "analcatdata_boxing2",
+    "openml_id": 444,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/444",
+    "target": "Winner",
+    "row_id": null,
+    "ignore": null,
+    "rows": 132,
+    "columns": 4,
+    "file": {
+      "name": "data.arff",
+      "size": 5518,
+      "shake256": "7c470454bd7fd3f4a83be1be0ba6cd445d8c5360f2bf7062f318c93bb52b81fd",
+      "md5": "64b3aa6fe31a0627916561052a437b3f",
+      "url": "https://openml.org/data/v1/download/52556/analcatdata_boxing2.arff"
+    }
+  },
+  {
+    "name": "openml_analcatdata_broadway",
+    "title": "analcatdata_broadway",
+    "openml_id": 443,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/443",
+    "target": "Show_run",
+    "row_id": null,
+    "ignore": "Show, Show_run_code",
+    "rows": 95,
+    "columns": 10,
+    "file": {
+      "name": "data.arff",
+      "size": 9122,
+      "shake256": "d7f3cd0292ff6c4bafe2a8ba1eb80434e8e5196cd0fed35d1cd19fa9175c9612",
+      "md5": "0e6ceef17dde296fd7f2e573f4a1670f",
+      "url": "https://openml.org/data/v1/download/52555/analcatdata_broadway.arff"
+    }
+  },
+  {
+    "name": "openml_analcatdata_homerun",
+    "title": "analcatdata_homerun",
+    "openml_id": 449,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/449",
+    "target": "Bonds.HR",
+    "row_id": null,
+    "ignore": "Game",
+    "rows": 163,
+    "columns": 28,
+    "file": {
+      "name": "data.arff",
+      "size": 14478,
+      "shake256": "26b5c011c2671cc63acce4f7dbd5bc789a57c9f3fdf59e41f23eac4b6f2afb2e",
+      "md5": "ee21b87ed0f93380d4db4282086fca63",
+      "url": "https://openml.org/data/v1/download/52561/analcatdata_homerun.arff"
+    }
+  },
+  {
+    "name": "openml_analcatdata_lawsuit",
+    "title": "analcatdata_lawsuit",
+    "openml_id": 450,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/450",
+    "target": "Laid.off",
+    "row_id": null,
+    "ignore": null,
+    "rows": 264,
+    "columns": 5,
+    "file": {
+      "name": "data.arff",
+      "size": 5993,
+      "shake256": "29366869273bcc1b1046f677057cea7e290cd3d9b79f8e15af237327a39ea62d",
+      "md5": "ddd5b585b1f8f8a180b186921e693922",
+      "url": "https://openml.org/data/v1/download/52562/analcatdata_lawsuit.arff"
+    }
+  },
+  {
+    "name": "openml_anneal",
+    "title": "anneal",
+    "openml_id": 2,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/2",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 898,
+    "columns": 39,
+    "file": {
+      "name": "data.arff",
+      "size": 84089,
+      "shake256": "9b39221b6cc43ca5b670806642445e52d06b53e8bfc4ee09f97e0e4f88b4dee0",
+      "md5": "4eaed8b6ec9d8211024b6c089b064761",
+      "url": "https://openml.org/data/v1/download/1666876/anneal.arff"
+    }
+  },
+  {
+    "name": "openml_arrhythmia",
+    "title": "arrhythmia",
+    "openml_id": 5,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/5",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 452,
+    "columns": 280,
+    "file": {
+      "name": "data.arff",
+      "size": 418781,
+      "shake256": "2ac1696ef3b569d515ad9fcf81f2e1441165b322b1e4edd56ed250fd0d7a96fe",
+      "md5": "16b2e6fb5105155638cde38b2d117fac",
+      "url": "https://openml.org/data/v1/download/5/arrhythmia.arff"
+    }
+  },
+  {
+    "name": "openml_audiology",
+    "title": "audiology",
+    "openml_id": 7,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/7",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 226,
+    "columns": 70,
+    "file": {
+      "name": "data.arff",
+      "size": 46043,
+      "shake256": "a17f7d5cd0e6a4211416eca151648ba5c6ff1a68fbd556eff7bcee1c5a1434f6",
+      "md5": "153b915d461871a3343511d6a2823984",
+      "url": "https://openml.org/data/v1/download/7/audiology.arff"
+    }
+  },
+  {
+    "name": "openml_autompg",
+    "title": "autoMpg",
+    "openml_id": 196,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/196",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 398,
+    "columns": 8,
+    "file": {
+      "name": "data.arff",
+      "size": 13325,
+      "shake256": "e780e14f86f056665177032e1bded25cdac88f7c3028acf7ac39560f40b26e28",
+      "md5": "fefd80d00774553658b04b29c97cb3ca",
+      "url": "https://openml.org/data/v1/download/3633/autoMpg.arff"
+    }
+  },
+  {
+    "name": "openml_autos",
+    "title": "autos",
+    "openml_id": 9,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/9",
+    "target": "symboling",
+    "row_id": null,
+    "ignore": null,
+    "rows": 205,
+    "columns": 26,
+    "file": {
+      "name": "data.arff",
+      "size": 30728,
+      "shake256": "81819f06a858c83ef2323e15438f81c2e691d99a1a45475d15fd5fd61b928ada",
+      "md5": "0c49b18e870402f743ed44f5c2ffe021",
+      "url": "https://openml.org/data/v1/download/9/autos.arff"
+    }
+  },
+  {
+    "name": "openml_balance_scale",
+    "title": "balance-scale",
+    "openml_id": 11,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/11",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 625,
+    "columns": 5,
+    "file": {
+      "name": "data.arff",
+      "size": 8724,
+      "shake256": "9b6f035f5f33ce39fbb23b2932ef9bf61435f55d762809c21d2559c796c96050",
+      "md5": "76938608d472f620c170cef9c8c1fa65",
+      "url": "https://openml.org/data/v1/download/11/balance-scale.arff"
+    }
+  },
+  {
+    "name": "openml_benzo32",
+    "title": "benzo32",
+    "openml_id": 434,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/434",
+    "target": "oz33",
+    "row_id": null,
+    "ignore": null,
+    "rows": 195,
+    "columns": 33,
+    "file": {
+      "name": "data.arff",
+      "size": 57429,
+      "shake256": "73a80fba56e94ef7837ed0540778350bd77e741379960104aba06dddbc335778",
+      "md5": "38a888a5be4e1e81c1bd318215695568",
+      "url": "https://openml.org/data/v1/download/52546/benzo32.arff"
+    }
+  },
+  {
+    "name": "openml_braziltourism",
+    "title": "braziltourism",
+    "openml_id": 186,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/186",
+    "target": "Trips",
+    "row_id": null,
+    "ignore": null,
+    "rows": 412,
+    "columns": 9,
+    "file": {
+      "name": "data.arff",
+      "size": 16154,
+      "shake256": "9c8a3c8bf695d10c886366b787d9309a18078e42c446d48f764946ae91e8de91",
+      "md5": "0bafe6df4d16b76ab11376410c9b2e54",
+      "url": "https://openml.org/data/v1/download/3623/braziltourism.arff"
+    }
+  },
+  {
+    "name": "openml_breast_w",
+    "title": "breast-w",
+    "openml_id": 15,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/15",
+    "target": "Class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 699,
+    "columns": 10,
+    "file": {
+      "name": "data.arff",
+      "size": 19177,
+      "shake256": "09dd52f66ed68762dcefc8b14eb2314ac023c9e634d68e5f3cf379fb193bdfb5",
+      "md5": "88633c065209e7a57323d3d7f2d00546",
+      "url": "https://openml.org/data/v1/download/52350/breast-w.arff"
+    }
+  },
+  {
+    "name": "openml_bridges",
+    "title": "bridges",
+    "openml_id": 327,
+    "version": "3.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/327",
+    "target": "TYPE",
+    "row_id": "IDENTIF",
+    "ignore": null,
+    "rows": 105,
+    "columns": 13,
+    "file": {
+      "name": "data.arff",
+      "size": 11952,
+      "shake256": "b93d54b48c77ecc80d963e4ba8bb297134ae82bb5fbe84e6d4bc1d11d2f65831",
+      "md5": "815a68167550dfac91229c2fafd73de8",
+      "url": "https://openml.org/data/v1/download/52231/bridges.arff"
+    }
+  },
+  {
+    "name": "openml_cloud",
+    "title": "cloud",
+    "openml_id": 210,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/210",
+    "target": "TE",
+    "row_id": "period",
+    "ignore": null,
+    "rows": 108,
+    "columns": 7,
+    "file": {
+      "name": "data.arff",
+      "size": 4564,
+      "shake256": "002406b1cc2bee3c7c7d411ceae8a46e083b89cfd43ec8896b871d92dbaac81a",
+      "md5": "656f567557f538b4a1a2e271a8ae19fe",
+      "url": "https://openml.org/data/v1/download/3647/cloud.arff"
+    }
+  },
+  {
+    "name": "openml_cmc",
+    "title": "cmc",
+    "openml_id": 23,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/23",
+    "target": "Contraceptive_method_used",
+    "row_id": null,
+    "ignore": null,
+    "rows": 1473,
+    "columns": 10,
+    "file": {
+      "name": "data.arff",
+      "size": 33611,
+      "shake256": "5aa826bb800e3464f8b6184748627b936b14b27cebb16800aa8c8c54f74b5146",
+      "md5": "3149646ecff276abac3e892d1556655f",
+      "url": "https://openml.org/data/v1/download/23/cmc.arff"
+    }
+  },
+  {
+    "name": "openml_colic",
+    "title": "colic",
+    "openml_id": 25,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/25",
+    "target": "surgical_lesion",
+    "row_id": null,
+    "ignore": "Hospital_Number",
+    "rows": 368,
+    "columns": 28,
+    "file": {
+      "name": "data.arff",
+      "size": 42294,
+      "shake256": "6f4b93ba79b0a734e2a60e79dcad5717568948e5f5852fa4b658441b0caaee36",
+      "md5": "933f0487c0fa52a5483c39d85a351f93",
+      "url": "https://openml.org/data/v1/download/25/colic.arff"
+    }
+  },
+  {
+    "name": "openml_credit_approval",
+    "title": "credit-approval",
+    "openml_id": 29,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/29",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 690,
+    "columns": 16,
+    "file": {
+      "name": "data.arff",
+      "size": 34347,
+      "shake256": "e8c65d393f3a4e02b5201f067c8fcfe2bedc7e384d1c957a9c0611d04ceb1d34",
+      "md5": "a948be968270a823fce432227c1aa36e",
+      "url": "https://openml.org/data/v1/download/29/credit-approval.arff"
+    }
+  },
+  {
+    "name": "openml_dermatology",
+    "title": "dermatology",
+    "openml_id": 35,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/35",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 366,
+    "columns": 35,
+    "file": {
+      "name": "data.arff",
+      "size": 32487,
+      "shake256": "95660fd52a55d78f1864b2c3ac6d3714dea42d0ad54ef91a5eb694cf89d28ca9",
+      "md5": "59d9a28108aced1e9df355d36359d042",
+      "url": "https://openml.org/data/v1/download/35/dermatology.arff"
+    }
+  },
+  {
+    "name": "openml_diabetes",
+    "title": "diabetes",
+    "openml_id": 37,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/37",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 768,
+    "columns": 9,
+    "file": {
+      "name": "data.arff",
+      "size": 37419,
+      "shake256": "469afe8569c5f77a9fc23aefc9b7d139370763068f655fca7a8d87b6e67d3b15",
+      "md5": "3cbaa3e54586aa88cf6aacb4033e4470",
+      "url": "https://openml.org/data/v1/download/37/diabetes.arff"
+    }
+  },
+  {
+    "name": "openml_diamonds",
+    "title": "diamonds",
+    "openml_id": 42225,
+    "version": "1.0.0",
+    "license": "public domain",
+    "source": "https://www.openml.org/d/42225",
+    "target": "price",
+    "row_id": null,
+    "ignore": null,
+    "rows": 53940,
+    "columns": 10,
+    "file": {
+      "name": "data.arff",
+      "size": 2597095,
+      "shake256": "c78fb9289bf45000b07a9576d31f093331d45d30cd19dc1a1b7c59be7f998151",
+      "md5": "ad048e0eed26e539e61d209f4f99cb14",
+      "url": "https://openml.org/data/v1/download/21792853/diamonds.arff"
+    }
+  },
+  {
+    "name": "openml_ecoli",
+    "title": "ecoli",
+    "openml_id": 39,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/39",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 336,
+    "columns": 8,
+    "file": {
+      "name": "data.arff",
+      "size": 15730,
+      "shake256": "33d870728ab438dcc9e193be05bb9db0bd8d03384d10ecaeebc797b6ef06e9c1",
+      "md5": "0b6e3ebb06a12f1b6e867c715bd1793d",
+      "url": "https://openml.org/data/v1/download/39/ecoli.arff"
+    }
+  },
+  {
+    "name": "openml_electricity",
+    "title": "electricity",
+    "openml_id": 151,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/151",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 45312,
+    "columns": 9,
+    "file": {
+      "name": "data.arff",
+      "size": 3092013,
+      "shake256": "3aa384f7bcd70e7136b2377ddbf903109238aa6ac503c70fa4ceeaa57bf30411",
+      "md5": "8ca97867d960ae029ae3a9ac2c923d34",
+      "url": "https://openml.org/data/v1/download/2419/electricity.arff"
+    }
+  },
+  {
+    "name": "openml_elusage",
+    "title": "elusage",
+    "openml_id": 228,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/228",
+    "target": "average_electricity_usage",
+    "row_id": null,
+    "ignore": null,
+    "rows": 55,
+    "columns": 3,
+    "file": {
+      "name": "data.arff",
+      "size": 1062,
+      "shake256": "5bd4d3cea233b9575e3220e8465e041e34bdc8ac4725f16fa7c464b07477a911",
+      "md5": "71db6f725a3d12d1029691a97c19e913",
+      "url": "https://openml.org/data/v1/download/3665/elusage.arff"
+    }
+  },
+  {
+    "name": "openml_eucalyptus",
+    "title": "eucalyptus",
+    "openml_id": 188,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/188",
+    "target": "Utility",
+    "row_id": null,
+    "ignore": null,
+    "rows": 736,
+    "columns": 20,
+    "file": {
+      "name": "data.arff",
+      "size": 78938,
+      "shake256": "cb7dcb1c8613b02e86f7e9438949496a2d851b47a59707a93bf5706f6181d1ce",
+      "md5": "adaf2938bd76922c010d3d32592bdb80",
+      "url": "https://openml.org/data/v1/download/3625/eucalyptus.arff"
+    }
+  },
+  {
+    "name": "openml_fishcatch",
+    "title": "fishcatch",
+    "openml_id": 232,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/232",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 158,
+    "columns": 8,
+    "file": {
+      "name": "data.arff",
+      "size": 9066,
+      "shake256": "409f39d3306dabcddefa3012fd453688639586daa3fee41a2c87cdaa4a9de09d",
+      "md5": "c22bc998b76237f090c1fc760f61eae7",
+      "url": "https://openml.org/data/v1/download/3669/fishcatch.arff"
+    }
+  },
+  {
+    "name": "openml_flags",
+    "title": "flags",
+    "openml_id": 285,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/285",
+    "target": "religion",
+    "row_id": "name",
+    "ignore": null,
+    "rows": 194,
+    "columns": 30,
+    "file": {
+      "name": "data.arff",
+      "size": 21318,
+      "shake256": "20801a670e4fcc2bc0c0f18669b499a77de90db3c7d215e5d4ff03df2f1b2bd7",
+      "md5": "9c99f57e2cb27621b9520dcd6ace60cf",
+      "url": "https://openml.org/data/v1/download/49810/flags.arff"
+    }
+  },
+  {
+    "name": "openml_fruitfly",
+    "title": "fruitfly",
+    "openml_id": 199,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/199",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 125,
+    "columns": 5,
+    "file": {
+      "name": "data.arff",
+      "size": 8732,
+      "shake256": "12deee2eea6babbb189a1c12c5ed3c08eee8471e5f88de36fb7cc34bd64964ac",
+      "md5": "7cc9ff041dfe3f02a5fe9f3afa899f2a",
+      "url": "https://openml.org/data/v1/download/3636/fruitfly.arff"
+    }
+  },
+  {
+    "name": "openml_glass",
+    "title": "glass",
+    "openml_id": 41,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/41",
+    "target": "Type",
+    "row_id": null,
+    "ignore": null,
+    "rows": 214,
+    "columns": 10,
+    "file": {
+      "name": "data.arff",
+      "size": 17823,
+      "shake256": "61740b825a23f99d0ce524673c17de80c40e9dbcf0744bd564a56a3d018d1ada",
+      "md5": "d38f2d5484e30ec447bbd8b6d3354460",
+      "url": "https://openml.org/data/v1/download/41/glass.arff"
+    }
+  },
+  {
+    "name": "openml_grub_damage",
+    "title": "grub-damage",
+    "openml_id": 338,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/338",
+    "target": "GG_new",
+    "row_id": null,
+    "ignore": null,
+    "rows": 155,
+    "columns": 9,
+    "file": {
+      "name": "data.arff",
+      "size": 5840,
+      "shake256": "8bf604c6fe6e1643560c1439f08b712152fb3ad50471f5e249c471b401f77630",
+      "md5": "336109917bf3b95f1cb08439f04e544f",
+      "url": "https://openml.org/data/v1/download/52241/grub-damage.arff"
+    }
+  },
+  {
+    "name": "openml_haberman",
+    "title": "haberman",
+    "openml_id": 43,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/43",
+    "target": "Survival_status",
+    "row_id": null,
+    "ignore": null,
+    "rows": 306,
+    "columns": 4,
+    "file": {
+      "name": "data.arff",
+      "size": 4881,
+      "shake256": "aacddae1a75d72e5e1a16e566900ae7b8f2429656e6a1a7e47ee94c335b1822b",
+      "md5": "fe063732e696d8e7aa79746032f0191b",
+      "url": "https://openml.org/data/v1/download/43/haberman.arff"
+    }
+  },
+  {
+    "name": "openml_hayes_roth",
+    "title": "hayes-roth",
+    "openml_id": 329,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/329",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 160,
+    "columns": 5,
+    "file": {
+      "name": "data.arff",
+      "size": 8552,
+      "shake256": "09a110322b9f497e4d8b31c359d8bd822319276abd1591d77bb3ed077dd344c2",
+      "md5": "b7423d0a202a679ac9ba8fe7966481da",
+      "url": "https://openml.org/data/v1/download/52233/hayes-roth.arff"
+    }
+  },
+  {
+    "name": "openml_heart_c",
+    "title": "heart-c",
+    "openml_id": 49,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/49",
+    "target": "num",
+    "row_id": null,
+    "ignore": null,
+    "rows": 303,
+    "columns": 14,
+    "file": {
+      "name": "data.arff",
+      "size": 35596,
+      "shake256": "86e9efce7ea7cce045aa2ab8cb7c9e3188ef19a5e032afc35dcf319420f9b0f7",
+      "md5": "f255fbfe272738f3da960f63a451ca0a",
+      "url": "https://openml.org/data/v1/download/49/heart-c.arff"
+    }
+  },
+  {
+    "name": "openml_hepatitis",
+    "title": "hepatitis",
+    "openml_id": 55,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/55",
+    "target": "Class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 155,
+    "columns": 20,
+    "file": {
+      "name": "data.arff",
+      "size": 17175,
+      "shake256": "03869fa66f904ed6b4da9cce163c87a79538b8a03380f86ebfc476d028e9854d",
+      "md5": "7d82e0f546eaaf1c5cc128825fe5a0fb",
+      "url": "https://openml.org/data/v1/download/55/hepatitis.arff"
+    }
+  },
+  {
+    "name": "openml_ionosphere",
+    "title": "ionosphere",
+    "openml_id": 59,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/59",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 351,
+    "columns": 35,
+    "file": {
+      "name": "data.arff",
+      "size": 80455,
+      "shake256": "c96832b3a70307b5d3ef351a161f1edd2b6a9fe498449a95d6dcb0c68d318dfd",
+      "md5": "23dd3c8b5693e2848901fd1a0248ef42",
+      "url": "https://openml.org/data/v1/download/59/ionosphere.arff"
+    }
+  },
+  {
+    "name": "openml_irish",
+    "title": "irish",
+    "openml_id": 451,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/451",
+    "target": "Leaving_Certificate",
+    "row_id": null,
+    "ignore": null,
+    "rows": 500,
+    "columns": 6,
+    "file": {
+      "name": "data.arff",
+      "size": 39678,
+      "shake256": "e416eee4721cba02fa77eeead157890d10095c81bcc5fcd3ab1327ef4c9742d2",
+      "md5": "b7f36a00bc8f9e2ab73d530b6f3ccb3d",
+      "url": "https://openml.org/data/v1/download/52563/irish.arff"
+    }
+  },
+  {
+    "name": "openml_japanesevowels",
+    "title": "JapaneseVowels",
+    "openml_id": 375,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/375",
+    "target": "speaker",
+    "row_id": null,
+    "ignore": null,
+    "rows": 9961,
+    "columns": 15,
+    "file": {
+      "name": "data.arff",
+      "size": 1225033,
+      "shake256": "920d256b804fef79a927174f96675c5b8fa6a76904a14f03cc48199fbaced7c7",
+      "md5": "8b59d000ae5310afb26ec66e97fc7724",
+      "url": "https://openml.org/data/v1/download/52415/JapaneseVowels.arff"
+    }
+  },
+  {
+    "name": "openml_kin8nm",
+    "title": "kin8nm",
+    "openml_id": 189,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/189",
+    "target": "y",
+    "row_id": null,
+    "ignore": null,
+    "rows": 8192,
+    "columns": 9,
+    "file": {
+      "name": "data.arff",
+      "size": 1131204,
+      "shake256": "23f21a0a2a9dfbe51ab05d8d212166352a548c66f00494147de8a5aa93070a18",
+      "md5": "b36414070701ab8bc985104c3ebd9b77",
+      "url": "https://openml.org/data/v1/download/3626/kin8nm.arff"
+    }
+  },
+  {
+    "name": "openml_kr_vs_kp",
+    "title": "kr-vs-kp",
+    "openml_id": 3,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/3",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 3196,
+    "columns": 37,
+    "file": {
+      "name": "data.arff",
+      "size": 489987,
+      "shake256": "0b54097c398693a18e0bc00de14e0b2759aab6dc535aa5aab74cf8b593fc7a5e",
+      "md5": "ad6eb32b7492524d4382a40e23cdbb8e",
+      "url": "https://openml.org/data/v1/download/3/kr-vs-kp.arff"
+    }
+  },
+  {
+    "name": "openml_kropt",
+    "title": "kropt",
+    "openml_id": 184,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/184",
+    "target": "game",
+    "row_id": null,
+    "ignore": null,
+    "rows": 28056,
+    "columns": 7,
+    "file": {
+      "name": "data.arff",
+      "size": 532547,
+      "shake256": "84db5d66e055b7058a7479be3992e97078ba0f407d05830b2637bd53fdd395f6",
+      "md5": "301f10b922085d8f7a1aeacf6391f0dd",
+      "url": "https://openml.org/data/v1/download/3621/kropt.arff"
+    }
+  },
+  {
+    "name": "openml_labor",
+    "title": "labor",
+    "openml_id": 4,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/4",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 57,
+    "columns": 17,
+    "file": {
+      "name": "data.arff",
+      "size": 8244,
+      "shake256": "1e72bced6bb96bee2c552d6c437094c707e0183e7ff1a16d650838a1780b38ee",
+      "md5": "e013a5e0acb7e141d169198a55b22c51",
+      "url": "https://openml.org/data/v1/download/4/labor.arff"
+    }
+  },
+  {
+    "name": "openml_letter",
+    "title": "letter",
+    "openml_id": 6,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/6",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 20000,
+    "columns": 17,
+    "file": {
+      "name": "data.arff",
+      "size": 720419,
+      "shake256": "3a53f218aa3dda7ef5e95693e6c6624078ae38327b11c0e916f53a12b29958bb",
+      "md5": "9d8a79dccd72f429b67b88387e994db8",
+      "url": "https://openml.org/data/v1/download/6/letter.arff"
+    }
+  },
+  {
+    "name": "openml_libras_move",
+    "title": "libras_move",
+    "openml_id": 299,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/299",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 360,
+    "columns": 91,
+    "file": {
+      "name": "data.arff",
+      "size": 262192,
+      "shake256": "fc0255d700ee2c5390fee9deb35fc3ca661a84f88d85864584ff95be893e2d4b",
+      "md5": "eb7046152c872db48e42c99e461649cd",
+      "url": "https://openml.org/data/v1/download/52200/libras_move.arff"
+    }
+  },
+  {
+    "name": "openml_liver_disorders",
+    "title": "liver-disorders",
+    "openml_id": 8,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/8",
+    "target": "drinks",
+    "row_id": null,
+    "ignore": "selector",
+    "rows": 345,
+    "columns": 7,
+    "file": {
+      "name": "data.arff",
+      "size": 8944,
+      "shake256": "a46110ccf82bfccb71765e1449fcfed94f00c29fb7969397fdc1103e05d35edb",
+      "md5": "e4905a8be9c1eeedb0d41304239155a8",
+      "url": "https://openml.org/data/v1/download/8/liver-disorders.arff"
+    }
+  },
+  {
+    "name": "openml_lowbwt",
+    "title": "lowbwt",
+    "openml_id": 203,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/203",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 189,
+    "columns": 10,
+    "file": {
+      "name": "data.arff",
+      "size": 9058,
+      "shake256": "679a291969bc469034e33157aed0de8b6cbcd469be8870de44ff1bf00fd27c3c",
+      "md5": "f4a1a8578d9ac3ce0d003b4ed50dc9d2",
+      "url": "https://openml.org/data/v1/download/3640/lowbwt.arff"
+    }
+  },
+  {
+    "name": "openml_lymph",
+    "title": "lymph",
+    "openml_id": 10,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/10",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 148,
+    "columns": 19,
+    "file": {
+      "name": "data.arff",
+      "size": 22513,
+      "shake256": "c292511b9ac0351c46d98401b8292ca80bff15718145e1105085c483d210de4d",
+      "md5": "f91f03d0535d532c8795787a51005caf",
+      "url": "https://openml.org/data/v1/download/10/lymph.arff"
+    }
+  },
+  {
+    "name": "openml_machine_cpu",
+    "title": "machine_cpu",
+    "openml_id": 230,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/230",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 209,
+    "columns": 7,
+    "file": {
+      "name": "data.arff",
+      "size": 6052,
+      "shake256": "3f37fd596a625c2fb323079bc496ee8a0dd9ce96b3d8f04ea47ac5ab2280aded",
+      "md5": "e26d62e83069b74dff6cf492e06868a0",
+      "url": "https://openml.org/data/v1/download/3667/machine_cpu.arff"
+    }
+  },
+  {
+    "name": "openml_mammography",
+    "title": "mammography",
+    "openml_id": 310,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/310",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 11183,
+    "columns": 7,
+    "file": {
+      "name": "data.arff",
+      "size": 828751,
+      "shake256": "a8e5b56c2cddab8eaac1f86385a865d192bbfbed8b58ed0dbe9f28a168079011",
+      "md5": "5feded5bcc067a737ec94f50ad42e93a",
+      "url": "https://openml.org/data/v1/download/52214/mammography.arff"
+    }
+  },
+  {
+    "name": "openml_mbagrade",
+    "title": "mbagrade",
+    "openml_id": 190,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/190",
+    "target": "grade_point_average",
+    "row_id": null,
+    "ignore": null,
+    "rows": 61,
+    "columns": 3,
+    "file": {
+      "name": "data.arff",
+      "size": 1015,
+      "shake256": "246f7b532fd225f653de2f65843e83d20c1f21f3d2e0876f78e2edc1b7c7b5a1",
+      "md5": "e9395ccfd63dfcc9ca19eac8e285b10e",
+      "url": "https://openml.org/data/v1/download/3627/mbagrade.arff"
+    }
+  },
+  {
+    "name": "openml_molecular_biology_promoters",
+    "title": "molecular-biology_promoters",
+    "openml_id": 164,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/164",
+    "target": "class",
+    "row_id": "instance",
+    "ignore": null,
+    "rows": 106,
+    "columns": 59,
+    "file": {
+      "name": "data.arff",
+      "size": 20846,
+      "shake256": "2d86be1d3c613a665bac36e64795490a15be32c95bdb4a2579f6b456aeade42c",
+      "md5": "51cdf7757673b47cadc65d6fbd223fd7",
+      "url": "https://openml.org/data/v1/download/3585/molecular-biology_promoters.arff"
+    }
+  },
+  {
+    "name": "openml_mushroom",
+    "title": "mushroom",
+    "openml_id": 24,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/24",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 8124,
+    "columns": 23,
+    "file": {
+      "name": "data.arff",
+      "size": 751225,
+      "shake256": "3e85ba968062203cd375d248bb5cec1db9e545852b8afd502766ccfdd9cf2c34",
+      "md5": "c8e898e453167e76d617eff67d198579",
+      "url": "https://openml.org/data/v1/download/24/mushroom.arff"
+    }
+  },
+  {
+    "name": "openml_nursery",
+    "title": "nursery",
+    "openml_id": 26,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/26",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 12960,
+    "columns": 9,
+    "file": {
+      "name": "data.arff",
+      "size": 1064303,
+      "shake256": "f772421cd0f50965c7fd417aef6e6cdf02a2887d0cd45b22795fe3a2525bb923",
+      "md5": "3692a2f250a1e9d9bed0a503a7adebdb",
+      "url": "https://openml.org/data/v1/download/26/nursery.arff"
+    }
+  },
+  {
+    "name": "openml_oil_spill",
+    "title": "oil_spill",
+    "openml_id": 311,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/311",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 937,
+    "columns": 50,
+    "file": {
+      "name": "data.arff",
+      "size": 235501,
+      "shake256": "64521362f0ad9ec4f302d357547ac921e940b28a08e319f37b5f42ae0662da7e",
+      "md5": "c236facd7285fb3357922a6918aef8dd",
+      "url": "https://openml.org/data/v1/download/52215/oil_spill.arff"
+    }
+  },
+  {
+    "name": "openml_optdigits",
+    "title": "optdigits",
+    "openml_id": 28,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/28",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 5620,
+    "columns": 65,
+    "file": {
+      "name": "data.arff",
+      "size": 832899,
+      "shake256": "7357f55f4792a0291e0dd8f62791d3492d07a78899f010d7a0322b4856582305",
+      "md5": "d9d357ab8cfb6732853109e472d9cfce",
+      "url": "https://openml.org/data/v1/download/28/optdigits.arff"
+    }
+  },
+  {
+    "name": "openml_ozone_level",
+    "title": "ozone_level",
+    "openml_id": 301,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/301",
+    "target": "Class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 2536,
+    "columns": 73,
+    "file": {
+      "name": "data.arff",
+      "size": 1320665,
+      "shake256": "848d21162515ccddfef3a3cbf2c7baad8f4cbb1d03dedbb3b72fa5745f39f015",
+      "md5": "cc4ed09e5be4b6a78dcb12d6809861c9",
+      "url": "https://openml.org/data/v1/download/52202/ozone_level.arff"
+    }
+  },
+  {
+    "name": "openml_page_blocks",
+    "title": "page-blocks",
+    "openml_id": 30,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/30",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 5473,
+    "columns": 11,
+    "file": {
+      "name": "data.arff",
+      "size": 242322,
+      "shake256": "67d6fcb703a79ec7519f0c793d8204def89fcd70bddcbcc5804ccb36ca872e0e",
+      "md5": "7883524a483cd354918d3e20c0b5842d",
+      "url": "https://openml.org/data/v1/download/30/page-blocks.arff"
+    }
+  },
+  {
+    "name": "openml_pah",
+    "title": "pah",
+    "openml_id": 424,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/424",
+    "target": "oz113",
+    "row_id": null,
+    "ignore": null,
+    "rows": 80,
+    "columns": 113,
+    "file": {
+      "name": "data.arff",
+      "size": 78132,
+      "shake256": "55c1489622acb22b5a44bf4309f9f025827bf4fbc91b8cb32e3f2b5e106b7b3b",
+      "md5": "8d017fa73cc272dadeed6787dae2178d",
+      "url": "https://openml.org/data/v1/download/52536/pah.arff"
+    }
+  },
+  {
+    "name": "openml_pbc",
+    "title": "pbc",
+    "openml_id": 200,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/200",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 418,
+    "columns": 19,
+    "file": {
+      "name": "data.arff",
+      "size": 32954,
+      "shake256": "2858bddc4a1c3bdb44e05b605c3f214fbddf124187b3cc40d76664c9bfe052c8",
+      "md5": "173be63cc24294e384f95f66913b5e18",
+      "url": "https://openml.org/data/v1/download/3637/pbc.arff"
+    }
+  },
+  {
+    "name": "openml_pendigits",
+    "title": "pendigits",
+    "openml_id": 32,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/32",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 10992,
+    "columns": 17,
+    "file": {
+      "name": "data.arff",
+      "size": 742221,
+      "shake256": "f5bb7e59ecd139ef6b5bc76fad795160573aec30f48a8fe5728f1e41445a748d",
+      "md5": "6e472ab352f3f62cc4087dc78eda8d3d",
+      "url": "https://openml.org/data/v1/download/32/pendigits.arff"
+    }
+  },
+  {
+    "name": "openml_pharynx",
+    "title": "pharynx",
+    "openml_id": 213,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/213",
+    "target": "class",
+    "row_id": null,
+    "ignore": "Entry",
+    "rows": 195,
+    "columns": 12,
+    "file": {
+      "name": "data.arff",
+      "size": 13471,
+      "shake256": "d4f3a2a431902862d13b24081d820041a18f7d165383804b19d3622f38af3f0e",
+      "md5": "0bdc5060f67578a2f715e541ee5d0138",
+      "url": "https://openml.org/data/v1/download/3650/pharynx.arff"
+    }
+  },
+  {
+    "name": "openml_pol",
+    "title": "pol",
+    "openml_id": 201,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/201",
+    "target": "foo",
+    "row_id": null,
+    "ignore": null,
+    "rows": 15000,
+    "columns": 49,
+    "file": {
+      "name": "data.arff",
+      "size": 1726721,
+      "shake256": "ea0f24c7cb68ef4e4d40866fe8f53e4ed740d9ce8dde17b4809e87ac06676f5c",
+      "md5": "d4f09062c182b5a5f911c6a59ed51fb0",
+      "url": "https://openml.org/data/v1/download/3638/pol.arff"
+    }
+  },
+  {
+    "name": "openml_postoperative_patient_data",
+    "title": "postoperative-patient-data",
+    "openml_id": 34,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/34",
+    "target": "decision",
+    "row_id": null,
+    "ignore": null,
+    "rows": 90,
+    "columns": 9,
+    "file": {
+      "name": "data.arff",
+      "size": 7680,
+      "shake256": "006cb641187038441404ee285996788e909b40e5864b651363c86363d5488489",
+      "md5": "7eeea6a11ed5cdc859d8db4ab44f6094",
+      "url": "https://openml.org/data/v1/download/34/postoperative-patient-data.arff"
+    }
+  },
+  {
+    "name": "openml_primary_tumor",
+    "title": "primary-tumor",
+    "openml_id": 171,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/171",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 339,
+    "columns": 18,
+    "file": {
+      "name": "data.arff",
+      "size": 34126,
+      "shake256": "61c7b1da5184bbcda5a675b3d5192872b549aab9ea1c0246b9d851351151c8e6",
+      "md5": "c7b45f72e50ee7b572d87f42cff6a24e",
+      "url": "https://openml.org/data/v1/download/3594/primary-tumor.arff"
+    }
+  },
+  {
+    "name": "openml_prnn_crabs",
+    "title": "prnn_crabs",
+    "openml_id": 446,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/446",
+    "target": "sp",
+    "row_id": null,
+    "ignore": null,
+    "rows": 200,
+    "columns": 8,
+    "file": {
+      "name": "data.arff",
+      "size": 13381,
+      "shake256": "a78830d1db80bb17085c9cb1658658b35f9456f3794540aa40612e76be9a79ed",
+      "md5": "577ca6c1986c45300b744fac0316dea0",
+      "url": "https://openml.org/data/v1/download/52558/prnn_crabs.arff"
+    }
+  },
+  {
+    "name": "openml_pyrim",
+    "title": "pyrim",
+    "openml_id": 217,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/217",
+    "target": "activity",
+    "row_id": null,
+    "ignore": null,
+    "rows": 74,
+    "columns": 28,
+    "file": {
+      "name": "data.arff",
+      "size": 16014,
+      "shake256": "85d84418291edce71486ea1034c07b1256a51597ecadce89b9ec88c41891ff41",
+      "md5": "fc25a974e30bf00fe1fd46fbf4af2d07",
+      "url": "https://openml.org/data/v1/download/3654/pyrim.arff"
+    }
+  },
+  {
+    "name": "openml_quake",
+    "title": "quake",
+    "openml_id": 209,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/209",
+    "target": "richter",
+    "row_id": null,
+    "ignore": null,
+    "rows": 2178,
+    "columns": 4,
+    "file": {
+      "name": "data.arff",
+      "size": 44449,
+      "shake256": "15416f9368eaa20388e9b112c505da8f7573ff54123abc00ddfa42514c494289",
+      "md5": "7ede4fd775db9eae5586b2f55c6d98c6",
+      "url": "https://openml.org/data/v1/download/3646/quake.arff"
+    }
+  },
+  {
+    "name": "openml_satimage",
+    "title": "satimage",
+    "openml_id": 182,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/182",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 6430,
+    "columns": 37,
+    "file": {
+      "name": "data.arff",
+      "size": 2218190,
+      "shake256": "4db6d971ef990455cab537516b95b74faec4403fafc274c68efc31b5b0ce0005",
+      "md5": "72857195d1f6c4c2171c386594f870b2",
+      "url": "https://openml.org/data/v1/download/3619/satimage.arff"
+    }
+  },
+  {
+    "name": "openml_segment",
+    "title": "segment",
+    "openml_id": 36,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/36",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 2310,
+    "columns": 20,
+    "file": {
+      "name": "data.arff",
+      "size": 306054,
+      "shake256": "b9681ee3add10c56b823b0e389c3539b3362d8aaee608949f205ab0beb2dda74",
+      "md5": "037621812203bfd85c8dab1d7f16ebc6",
+      "url": "https://openml.org/data/v1/download/36/segment.arff"
+    }
+  },
+  {
+    "name": "openml_sick",
+    "title": "sick",
+    "openml_id": 38,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/38",
+    "target": "Class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 3772,
+    "columns": 30,
+    "file": {
+      "name": "data.arff",
+      "size": 305843,
+      "shake256": "335f6cd4b86261db608ab57a8c55923fa221df339b727602b3e35e457781ac5f",
+      "md5": "ee5cb4b7f41a5f44b0cd234f675ab492",
+      "url": "https://openml.org/data/v1/download/38/sick.arff"
+    }
+  },
+  {
+    "name": "openml_sleep",
+    "title": "sleep",
+    "openml_id": 205,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/205",
+    "target": "danger_index",
+    "row_id": null,
+    "ignore": null,
+    "rows": 62,
+    "columns": 8,
+    "file": {
+      "name": "data.arff",
+      "size": 3842,
+      "shake256": "a56560e44f13f8fc177459e3b557c35742120fd61581b6f43c300041351ffc37",
+      "md5": "a45c303e3a998ef235987422baecb5ae",
+      "url": "https://openml.org/data/v1/download/3642/sleep.arff"
+    }
+  },
+  {
+    "name": "openml_sonar",
+    "title": "sonar",
+    "openml_id": 40,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/40",
+    "target": "Class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 208,
+    "columns": 61,
+    "file": {
+      "name": "data.arff",
+      "size": 94706,
+      "shake256": "63414b8e5fbd3532ccc4a5f17c474c26e7d99cde12ca0e6aa49474a6ec30bd43",
+      "md5": "3ab630fbbfe25ab48b9bb47ce5759203",
+      "url": "https://openml.org/data/v1/download/40/sonar.arff"
+    }
+  },
+  {
+    "name": "openml_soybean",
+    "title": "soybean",
+    "openml_id": 42,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/42",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 683,
+    "columns": 36,
+    "file": {
+      "name": "data.arff",
+      "size": 203007,
+      "shake256": "f2c32c15f92570d8edcd341e42ad0ed3f36abeb49c46b226092fd7263c0d4272",
+      "md5": "39fa77494bb23a6bc09ca36ede1184a2",
+      "url": "https://openml.org/data/v1/download/42/soybean.arff"
+    }
+  },
+  {
+    "name": "openml_spambase",
+    "title": "spambase",
+    "openml_id": 44,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/44",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 4601,
+    "columns": 58,
+    "file": {
+      "name": "data.arff",
+      "size": 706994,
+      "shake256": "d0ac05ac3876568f37cf1f7320a7719d20413aca15c47a1fc66267cca9af2884",
+      "md5": "d9ace01aeac3461e326a8e1b2d53fd84",
+      "url": "https://openml.org/data/v1/download/44/spambase.arff"
+    }
+  },
+  {
+    "name": "openml_spect",
+    "title": "SPECT",
+    "openml_id": 336,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/336",
+    "target": "OVERALL_DIAGNOSIS",
+    "row_id": null,
+    "ignore": null,
+    "rows": 267,
+    "columns": 23,
+    "file": {
+      "name": "data.arff",
+      "size": 16745,
+      "shake256": "e035b385ca3b1dca34ebaa0fa2669f2179b5109e122429030d192ce996f476bc",
+      "md5": "5213445c1404c370719a03de0686b31b",
+      "url": "https://openml.org/data/v1/download/52239/SPECT.arff"
+    }
+  },
+  {
+    "name": "openml_spectrometer",
+    "title": "spectrometer",
+    "openml_id": 313,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/313",
+    "target": "LRS-class",
+    "row_id": null,
+    "ignore": "LRS-name",
+    "rows": 531,
+    "columns": 103,
+    "file": {
+      "name": "data.arff",
+      "size": 519682,
+      "shake256": "fd03eabcba186e69426f3fd2e3b052072c3ae6d560162f0ebbd246f108b45868",
+      "md5": "991baa25921a6bc2f25c9cea5c46a5d1",
+      "url": "https://openml.org/data/v1/download/52217/spectrometer.arff"
+    }
+  },
+  {
+    "name": "openml_splice",
+    "title": "splice",
+    "openml_id": 46,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/46",
+    "target": "Class",
+    "row_id": null,
+    "ignore": "Instance_name",
+    "rows": 3190,
+    "columns": 62,
+    "file": {
+      "name": "data.arff",
+      "size": 524138,
+      "shake256": "7c9f56ac8df3a8751b86751dfc62726ade4d3053747a0d90e2f123f292510abd",
+      "md5": "21a60c8d1b14bbf0f146b4afeda39287",
+      "url": "https://openml.org/data/v1/download/46/splice.arff"
+    }
+  },
+  {
+    "name": "openml_stock",
+    "title": "stock",
+    "openml_id": 223,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/223",
+    "target": "company10",
+    "row_id": null,
+    "ignore": null,
+    "rows": 950,
+    "columns": 10,
+    "file": {
+      "name": "data.arff",
+      "size": 57028,
+      "shake256": "ec322b520b9850cb2115b78422744485810c1362f615d33a731dbf37cd598b99",
+      "md5": "377519665dd60a3a2f18908a96e9b5b0",
+      "url": "https://openml.org/data/v1/download/3660/stock.arff"
+    }
+  },
+  {
+    "name": "openml_synthetic_control",
+    "title": "synthetic_control",
+    "openml_id": 377,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/377",
+    "target": "class",
+    "row_id": "index",
+    "ignore": null,
+    "rows": 600,
+    "columns": 62,
+    "file": {
+      "name": "data.arff",
+      "size": 299973,
+      "shake256": "c6f807654d947788abe5b4e5972c9166f1f948bbcddfa8ec180e70907837b75b",
+      "md5": "8762c53ac2c0a8f584915b06ed044611",
+      "url": "https://openml.org/data/v1/download/52417/synthetic_control.arff"
+    }
+  },
+  {
+    "name": "openml_tae",
+    "title": "tae",
+    "openml_id": 48,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/48",
+    "target": "Class_attribute",
+    "row_id": null,
+    "ignore": null,
+    "rows": 151,
+    "columns": 6,
+    "file": {
+      "name": "data.arff",
+      "size": 4132,
+      "shake256": "309904eb533119958a60a5acee2e1051e6db0f4f35a927e3342e354a373e9757",
+      "md5": "75b565e37610e0d8ee961c41ebf87e8b",
+      "url": "https://openml.org/data/v1/download/48/tae.arff"
+    }
+  },
+  {
+    "name": "openml_tic_tac_toe",
+    "title": "tic-tac-toe",
+    "openml_id": 50,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/50",
+    "target": "Class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 958,
+    "columns": 10,
+    "file": {
+      "name": "data.arff",
+      "size": 29762,
+      "shake256": "6c8fdaa851bb53120ea35b339741e6e622114163d5d1517e055074ec53344f36",
+      "md5": "34b2992c41e5e23c42769817e96305ac",
+      "url": "https://openml.org/data/v1/download/50/tic-tac-toe.arff"
+    }
+  },
+  {
+    "name": "openml_triazines",
+    "title": "triazines",
+    "openml_id": 206,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/206",
+    "target": "activity",
+    "row_id": null,
+    "ignore": null,
+    "rows": 186,
+    "columns": 61,
+    "file": {
+      "name": "data.arff",
+      "size": 82105,
+      "shake256": "67d3d28018f621a9eef9a04d4e0bc3120c23624262b2f7871fcf6d084a7bb71a",
+      "md5": "247b1ececf935a519a3f3e9669939795",
+      "url": "https://openml.org/data/v1/download/3643/triazines.arff"
+    }
+  },
+  {
+    "name": "openml_us_crime",
+    "title": "us_crime",
+    "openml_id": 315,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/315",
+    "target": "ViolentCrimesPerPop",
+    "row_id": null,
+    "ignore": null,
+    "rows": 1994,
+    "columns": 128,
+    "file": {
+      "name": "data.arff",
+      "size": 1108696,
+      "shake256": "39bfda5a642dd94b8d7eb9d8f6d5bb1f481fd0cfb860eea84023a49192582854",
+      "md5": "13ac9c9c721efbb9cda84fd7183ac691",
+      "url": "https://openml.org/data/v1/download/52219/us_crime.arff"
+    }
+  },
+  {
+    "name": "openml_vehicle",
+    "title": "vehicle",
+    "openml_id": 54,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/54",
+    "target": "Class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 846,
+    "columns": 19,
+    "file": {
+      "name": "data.arff",
+      "size": 63838,
+      "shake256": "4aaf19582cd93ec5d906fd1b42ed45fe655dc41934904384de78da9b0e70bc73",
+      "md5": "fbba18157b188f309d772f9ca4e578f5",
+      "url": "https://openml.org/data/v1/download/54/vehicle.arff"
+    }
+  },
+  {
+    "name": "openml_vineyard",
+    "title": "vineyard",
+    "openml_id": 192,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/192",
+    "target": "lugs_1991",
+    "row_id": "row_number",
+    "ignore": null,
+    "rows": 52,
+    "columns": 4,
+    "file": {
+      "name": "data.arff",
+      "size": 1163,
+      "shake256": "77c3741f4fb3663de356e682555442e4450203334c1b3695fea1bbc89f4173e8",
+      "md5": "b261b616bccee824fb531e85007f2f90",
+      "url": "https://openml.org/data/v1/download/3629/vineyard.arff"
+    }
+  },
+  {
+    "name": "openml_vote",
+    "title": "vote",
+    "openml_id": 56,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/56",
+    "target": "Class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 435,
+    "columns": 17,
+    "file": {
+      "name": "data.arff",
+      "size": 40261,
+      "shake256": "d5d7b0556e71433bec6e12f6eb8c4fa4c3e768a765cc08e6489950bd254b0d1c",
+      "md5": "3c16059c5b92f6551f720f97d0eccc09",
+      "url": "https://openml.org/data/v1/download/56/vote.arff"
+    }
+  },
+  {
+    "name": "openml_vowel",
+    "title": "vowel",
+    "openml_id": 307,
+    "version": "2.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/307",
+    "target": "Class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 990,
+    "columns": 13,
+    "file": {
+      "name": "data.arff",
+      "size": 78659,
+      "shake256": "ea6b40d2559173917144963776d0ee803c5858a956dcbdc3ee721332ecd2a838",
+      "md5": "9c82432df30166fc62353fe4f8bb237a",
+      "url": "https://openml.org/data/v1/download/52210/vowel.arff"
+    }
+  },
+  {
+    "name": "openml_waveform_5000",
+    "title": "waveform-5000",
+    "openml_id": 60,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/60",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 5000,
+    "columns": 41,
+    "file": {
+      "name": "data.arff",
+      "size": 1080193,
+      "shake256": "b15495ee1ee0c4d1a1ed71bd2d15f8ab17067d50aa88005bb7f5a947e7f5c9e4",
+      "md5": "996d42ae027122265c642efb845897ef",
+      "url": "https://openml.org/data/v1/download/60/waveform-5000.arff"
+    }
+  },
+  {
+    "name": "openml_white_clover",
+    "title": "white-clover",
+    "openml_id": 343,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/343",
+    "target": "WhiteClover-94",
+    "row_id": null,
+    "ignore": null,
+    "rows": 63,
+    "columns": 32,
+    "file": {
+      "name": "data.arff",
+      "size": 14832,
+      "shake256": "95772d19079b355bc39e5d565c58967c5eeda2a68cb8579893b5ce43488ae2ef",
+      "md5": "a4c195083afc88c04aef32e96c2fcaf9",
+      "url": "https://openml.org/data/v1/download/52246/white-clover.arff"
+    }
+  },
+  {
+    "name": "openml_wine",
+    "title": "wine",
+    "openml_id": 187,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/187",
+    "target": "class",
+    "row_id": null,
+    "ignore": null,
+    "rows": 178,
+    "columns": 14,
+    "file": {
+      "name": "data.arff",
+      "size": 14558,
+      "shake256": "5d40d1ad600b96965cccdccb9c9969541eb25d55da0736a6208b2681ef2354ed",
+      "md5": "08d4b124160b36215c9d0e3605598caa",
+      "url": "https://openml.org/data/v1/download/3624/wine.arff"
+    }
+  },
+  {
+    "name": "openml_yeast",
+    "title": "yeast",
+    "openml_id": 181,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/181",
+    "target": "class_protein_localization",
+    "row_id": null,
+    "ignore": null,
+    "rows": 1484,
+    "columns": 9,
+    "file": {
+      "name": "data.arff",
+      "size": 65603,
+      "shake256": "ea2bb9a3449aff2e8240ef1f079382c6b38a54049819bf768dfc4a4c573bc663",
+      "md5": "6408a46d338dcfb92f617ad3d2a328a0",
+      "url": "https://openml.org/data/v1/download/3616/yeast.arff"
+    }
+  },
+  {
+    "name": "openml_zoo",
+    "title": "zoo",
+    "openml_id": 62,
+    "version": "1.0.0",
+    "license": "Public",
+    "source": "https://www.openml.org/d/62",
+    "target": "type",
+    "row_id": null,
+    "ignore": "animal",
+    "rows": 101,
+    "columns": 18,
+    "file": {
+      "name": "data.arff",
+      "size": 11408,
+      "shake256": "7c06a75ea603801b592ecbbf2f09857b6b52508ce3373efbb9e368ea409f7321",
+      "md5": "a84cd1e10cc766cd32fd329c2ada36ac",
+      "url": "https://openml.org/data/v1/download/52352/zoo.arff"
+    }
+  }
+]

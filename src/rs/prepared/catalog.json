@@ -1,0 +1,727 @@
+[
+ {
+  "name": "aeslc",
+  "splits": {
+   "test": 1906,
+   "train": 14436,
+   "validation": 1960
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "aflw2k3d",
+  "splits": {
+   "train": 2000
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "answer_equivalence",
+  "splits": {
+   "ae_dev": 4446,
+   "ae_test": 9724,
+   "dev_bidaf": 7522,
+   "dev_luke": 4590,
+   "dev_xlnet": 7932,
+   "train": 9090
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "asqa",
+  "splits": {
+   "dev": 948,
+   "train": 4353
+  },
+  "version": "2.0.0"
+ },
+ {
+  "name": "assin2",
+  "splits": {
+   "test": 2448,
+   "train": 6500,
+   "validation": 500
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "binarized_mnist",
+  "splits": {
+   "test": 10000,
+   "train": 50000,
+   "validation": 10000
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "binary_alpha_digits",
+  "splits": {
+   "train": 1404
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "caltech_birds2010",
+  "splits": {
+   "test": 3033,
+   "train": 3000
+  },
+  "version": "0.1.1"
+ },
+ {
+  "name": "cassava",
+  "splits": {
+   "test": 1885,
+   "train": 5656,
+   "validation": 1889
+  },
+  "version": "0.1.0"
+ },
+ {
+  "name": "celeb_a",
+  "splits": {
+   "test": 19962,
+   "train": 162770,
+   "validation": 19867
+  },
+  "version": "2.1.0"
+ },
+ {
+  "name": "cherry_blossoms",
+  "splits": {
+   "train": 1215
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "cifar100_n",
+  "splits": {
+   "test": 10000,
+   "train": 50000
+  },
+  "version": "1.0.1"
+ },
+ {
+  "name": "cifar10_h",
+  "splits": {
+   "test": 10000,
+   "train": 50000
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "cifar10_n",
+  "splits": {
+   "test": 10000,
+   "train": 50000
+  },
+  "version": "1.0.4"
+ },
+ {
+  "name": "citrus_leaves",
+  "splits": {
+   "train": 594
+  },
+  "version": "0.1.2"
+ },
+ {
+  "name": "clic",
+  "splits": {
+   "test": 428,
+   "train": 1633,
+   "validation": 102
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "clinc_oos",
+  "splits": {
+   "test": 4500,
+   "test_oos": 1000,
+   "train": 15000,
+   "train_oos": 100,
+   "validation": 3000,
+   "validation_oos": 100
+  },
+  "version": "0.1.0"
+ },
+ {
+  "name": "cnn_dailymail",
+  "splits": {
+   "test": 11490,
+   "train": 287113,
+   "validation": 13368
+  },
+  "version": "3.4.0"
+ },
+ {
+  "name": "coil100",
+  "splits": {
+   "train": 7200
+  },
+  "version": "2.0.0"
+ },
+ {
+  "name": "colorectal_histology_large",
+  "splits": {
+   "test": 10
+  },
+  "version": "2.0.0"
+ },
+ {
+  "name": "coqa",
+  "splits": {
+   "test": 500,
+   "train": 7199
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "corr2cause",
+  "splits": {
+   "dev": 2246,
+   "test": 2246,
+   "train": 411452
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "cos_e",
+  "splits": {
+   "train": 9741,
+   "validation": 1221
+  },
+  "version": "0.0.1"
+ },
+ {
+  "name": "cosmos_qa",
+  "splits": {
+   "test": 6963,
+   "train": 25262,
+   "validation": 2985
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "covid19",
+  "splits": {
+   "train": 11266422
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "criteo",
+  "splits": {
+   "train": 13979592
+  },
+  "version": "1.0.1"
+ },
+ {
+  "name": "cs_restaurants",
+  "splits": {
+   "test": 842,
+   "train": 3569,
+   "validation": 781
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "dart",
+  "splits": {
+   "test": 12552,
+   "train": 62659,
+   "validation": 6980
+  },
+  "version": "0.1.0"
+ },
+ {
+  "name": "databricks_dolly",
+  "splits": {
+   "train": 15014
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "deep1b",
+  "splits": {
+   "database": 9990000,
+   "test": 10000
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "diamonds",
+  "splits": {
+   "train": 53940
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "doc_nli",
+  "splits": {
+   "test": 267086,
+   "train": 942314,
+   "validation": 234258
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "dolphin_number_word",
+  "splits": {
+   "test": 3507,
+   "train": 864
+  },
+  "version": "0.0.3"
+ },
+ {
+  "name": "drop",
+  "splits": {
+   "dev": 9536,
+   "train": 77409
+  },
+  "version": "2.0.0"
+ },
+ {
+  "name": "dsprites",
+  "splits": {
+   "train": 737280
+  },
+  "version": "2.1.0"
+ },
+ {
+  "name": "duke_ultrasound",
+  "splits": {
+   "A": 1362,
+   "B": 1194,
+   "MARK": 420,
+   "test": 438,
+   "train": 2556,
+   "validation": 278
+  },
+  "version": "2.0.0"
+ },
+ {
+  "name": "eraser_multi_rc",
+  "splits": {
+   "test": 4848,
+   "train": 24029,
+   "validation": 3214
+  },
+  "version": "0.1.1"
+ },
+ {
+  "name": "esnli",
+  "splits": {
+   "test": 9824,
+   "train": 549367,
+   "validation": 9842
+  },
+  "version": "0.1.0"
+ },
+ {
+  "name": "gap",
+  "splits": {
+   "test": 2000,
+   "train": 2000,
+   "validation": 454
+  },
+  "version": "0.1.1"
+ },
+ {
+  "name": "geirhos_conflict_stimuli",
+  "splits": {
+   "test": 1280
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "gigaword",
+  "splits": {
+   "test": 1951,
+   "train": 3803957,
+   "validation": 189651
+  },
+  "version": "1.2.0"
+ },
+ {
+  "name": "glove100_angular",
+  "splits": {
+   "database": 1183514,
+   "test": 10000
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "gsm8k",
+  "splits": {
+   "test": 1319,
+   "test_socratic": 1319,
+   "train": 7473,
+   "train_socratic": 7473
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "gtzan_music_speech",
+  "splits": {
+   "train": 128
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "hellaswag",
+  "splits": {
+   "test": 10003,
+   "test_ind_activitynet": 1870,
+   "test_ind_wikihow": 3132,
+   "test_ood_activitynet": 1651,
+   "test_ood_wikihow": 3350,
+   "train": 39905,
+   "train_activitynet": 14740,
+   "train_wikihow": 25165,
+   "validation": 10042,
+   "validation_ind_activitynet": 1809,
+   "validation_ind_wikihow": 3192,
+   "validation_ood_activitynet": 1434,
+   "validation_ood_wikihow": 3607
+  },
+  "version": "1.1.0"
+ },
+ {
+  "name": "higgs",
+  "splits": {
+   "train": 11000000
+  },
+  "version": "2.0.0"
+ },
+ {
+  "name": "hillstrom",
+  "splits": {
+   "train": 64000
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "howell",
+  "splits": {
+   "train": 544
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "irc_disentanglement",
+  "splits": {
+   "test": 10,
+   "train": 153,
+   "validation": 10
+  },
+  "version": "2.0.0"
+ },
+ {
+  "name": "kddcup99",
+  "splits": {
+   "test": 311029,
+   "train": 4898431
+  },
+  "version": "1.0.1"
+ },
+ {
+  "name": "lambada",
+  "splits": {
+   "test": 5153,
+   "train": 4869
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "librispeech_lm",
+  "splits": {
+   "train": 40418260
+  },
+  "version": "0.1.0"
+ },
+ {
+  "name": "mctaco",
+  "splits": {
+   "test": 9442,
+   "validation": 3783
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "movie_rationales",
+  "splits": {
+   "test": 199,
+   "train": 1600,
+   "validation": 200
+  },
+  "version": "0.1.0"
+ },
+ {
+  "name": "multi_news",
+  "splits": {
+   "test": 5622,
+   "train": 44972,
+   "validation": 5622
+  },
+  "version": "2.1.0"
+ },
+ {
+  "name": "natural_instructions",
+  "splits": {
+   "train": 5040134
+  },
+  "version": "1.0.1"
+ },
+ {
+  "name": "natural_questions_open",
+  "splits": {
+   "train": 87925,
+   "validation": 3610
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "ogbg_molpcba",
+  "splits": {
+   "test": 43793,
+   "train": 350343,
+   "validation": 43793
+  },
+  "version": "0.1.3"
+ },
+ {
+  "name": "opinosis",
+  "splits": {
+   "train": 51
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "pet_finder",
+  "splits": {
+   "test": 14465,
+   "train": 58311
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "plant_leaves",
+  "splits": {
+   "train": 4502
+  },
+  "version": "0.1.1"
+ },
+ {
+  "name": "plantae_k",
+  "splits": {
+   "train": 2153
+  },
+  "version": "0.1.0"
+ },
+ {
+  "name": "q_re_cc",
+  "splits": {
+   "test": 16451,
+   "train": 63501
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "qasc",
+  "splits": {
+   "test": 920,
+   "train": 8134,
+   "validation": 926
+  },
+  "version": "0.1.0"
+ },
+ {
+  "name": "quac",
+  "splits": {
+   "train": 83568,
+   "validation": 7354
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "reddit",
+  "splits": {
+   "train": 3848330
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "s3o4d",
+  "splits": {
+   "bunny_test": 20000,
+   "bunny_train": 80000,
+   "dragon_test": 20000,
+   "dragon_train": 80000
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "scene_parse150",
+  "splits": {
+   "test": 2000,
+   "train": 20210
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "schema_guided_dialogue",
+  "splits": {
+   "dev": 2482,
+   "test": 4201,
+   "train": 16142
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "sci_tail",
+  "splits": {
+   "test": 2126,
+   "train": 23097,
+   "validation": 1304
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "scicite",
+  "splits": {
+   "test": 1859,
+   "train": 8194,
+   "validation": 916
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "sentiment140",
+  "splits": {
+   "test": 498,
+   "train": 1600000
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "shapes3d",
+  "splits": {
+   "train": 480000
+  },
+  "version": "2.0.0"
+ },
+ {
+  "name": "sift1m",
+  "splits": {
+   "database": 1000000,
+   "test": 10000
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "snli",
+  "splits": {
+   "test": 10000,
+   "train": 550152,
+   "validation": 10000
+  },
+  "version": "1.1.0"
+ },
+ {
+  "name": "stanford_online_products",
+  "splits": {
+   "test": 60502,
+   "train": 59551
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "symmetric_solids",
+  "splits": {
+   "test": 40000,
+   "train": 360000
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "ted_multi_translate",
+  "splits": {
+   "test": 7213,
+   "train": 258098,
+   "validation": 6049
+  },
+  "version": "1.1.0"
+ },
+ {
+  "name": "the300w_lp",
+  "splits": {
+   "train": 61225
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "trec",
+  "splits": {
+   "test": 500,
+   "train": 5452
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "unnatural_instructions",
+  "splits": {
+   "train": 66010
+  },
+  "version": "0.0.1"
+ },
+ {
+  "name": "web_nlg",
+  "splits": {
+   "test_all": 4928,
+   "test_unseen": 2433,
+   "train": 18102,
+   "validation": 2268
+  },
+  "version": "0.1.0"
+ },
+ {
+  "name": "wiki_bio",
+  "splits": {
+   "test": 72831,
+   "train": 582659,
+   "validation": 72831
+  },
+  "version": "0.1.0"
+ },
+ {
+  "name": "wiki_table_questions",
+  "splits": {
+   "split-1-dev": 2810,
+   "split-1-train": 11321,
+   "split-2-dev": 2838,
+   "split-2-train": 11312,
+   "split-3-dev": 2838,
+   "split-3-train": 11311,
+   "test": 4344,
+   "train": 14149
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "wiki_table_text",
+  "splits": {
+   "test": 2000,
+   "train": 10000,
+   "validation": 1318
+  },
+  "version": "1.0.0"
+ },
+ {
+  "name": "wsc273",
+  "splits": {
+   "test": 273
+  },
+  "version": "1.0.0"
+ }
+]

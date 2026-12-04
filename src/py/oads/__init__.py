@@ -2,17 +2,19 @@
 
 pack is the transport layer: manifests, OA_DATA_DIR cache resolution, fetch,
 and SHAKE256-256 verification. Typed loaders, grouped under audio, image,
-text, and video, materialize their pack and expose an oa.data-compatible
-sample contract. Fetch and decode run in Rust through the compiled
-`oads._native` extension; the Python layer owns dataset semantics and
-matrix upload.
+tabular, text, time_series, trajectory, and video, materialize their pack and expose
+an oa.data-compatible sample contract. Fetch and decode run in Rust through
+the compiled `oads._native` extension; the Python layer owns dataset
+semantics and matrix upload.
 """
 
-from . import audio, dataset, image, pack, tabular, text, video
-from .audio import CremaD, Groove, Gtzan, Librispeech, Libritts, LjSpeech, Maestro, MiniSpeechCommands, Nsynth, SpeechCommands, Vctk, WavesYesno
-from .image import Beans, Cars196, CatsVsDogs, Cifar10, Cifar100, Coco, CocoCaptions, Cub200, Dtd, Emnist, Eurosat, FashionMnist, Food101, HorsesOrHumans, Imagenette, Imagewang, KMnist, Kitti, Lfw, Mnist, Omniglot, OxfordFlowers102, OxfordIiitPet, PatchCamelyon, Places365Small, Quickdraw, RockPaperScissors, Smallnorb, StanfordDogs, Stl10, Svhn, UcMerced, Voc2007, Voc2012, WiderFace
-from .tabular import Adult, Covertype, ForestFires, GermanCredit, Iris, Movielens100k, Movielens1m, Titanic
-from .text import AgNews, AnliR1, AnliR2, AnliR3, ArcChallenge, ArcEasy, Cfq, Dbpedia, Enwik8, Flores101, GlueCola, GlueMnli, GlueQnli, GlueQqp, GlueRte, GlueSst2, GlueStsb, GlueWnli, GoEmotions, Imdb, Lm1b, MathDataset, MultiNli, Openbookqa, Piqa, Scan, SquadV1, SquadV2, SuperglueBoolq, SuperglueCb, SuperglueCopa, SuperglueMultirc, SuperglueRecord, SuperglueRte, SuperglueWic, SuperglueWsc, TinyShakespeare, TriviaQa, Wiki40B, Winogrande, Xnli, Xsum, YelpPolarity, YelpReviewFull
+from . import audio, dataset, image, pack, tabular, text, time_series, trajectory, video
+from .audio import CremaD, Esc50, Groove, Gtzan, Librispeech, Libritts, LjSpeech, Maestro, MiniSpeechCommands, Nsynth, RavdessSpeech, SpeechCommands, SpokenDigit, Vctk, WavesYesno
+from .image import Bccd, Beans, Cars196, CatsVsDogs, Cifar10, Cifar100, Cmaterdb, Coco, CocoCaptions, ColorectalHistology, Cub200, Dtd, Emnist, Eurosat, FashionMnist, Food101, HorsesOrHumans, Imagenette, Imagewang, KMnist, Kitti, Lfw, Malaria, Mnist, Omniglot, OxfordFlowers102, OxfordIiitPet, PatchCamelyon, Places365Small, PneumoniaMnist, Quickdraw, RockPaperScissors, Smallnorb, StanfordDogs, Stl10, Svhn, TfFlowers, UcMerced, Voc2007, Voc2012, WiderFace
+from .tabular import Adult, Covertype, EfronMorris75, ForestFires, GermanCredit, Iris, Movielens100k, Movielens1m, Penguins, Titanic, WineQualityRed, WineQualityWhite
+from .text import AgNews, AnliR1, AnliR2, AnliR3, ArcChallenge, ArcEasy, BillSum, Cfq, Dbpedia, DefinitePronounResolution, E2eCleaned, Enwik8, Flores101, GlueCola, GlueMnli, GlueQnli, GlueQqp, GlueRte, GlueSst2, GlueStsb, GlueWnli, GoEmotions, Imdb, Lm1b, MathDataset, MathQa, MultiNli, Openbookqa, Piqa, Scan, SquadV1, SquadV2, SuperglueBoolq, SuperglueCb, SuperglueCopa, SuperglueMultirc, SuperglueRecord, SuperglueRte, SuperglueWic, SuperglueWsc, TinyShakespeare, TriviaQa, WebQuestions, Wiki40B, Winogrande, Xnli, Xsum, YelpPolarity, YelpReviewFull
+from .time_series import SmartwatchGestures
+from .trajectory import RobomimicPhLiftLowDim
 from .video import MovingMnist
 
 __all__ = [
@@ -23,21 +25,29 @@ __all__ = [
 	"AnliR3",
 	"ArcChallenge",
 	"ArcEasy",
+	"Bccd",
 	"Beans",
+	"BillSum",
 	"Cars196",
 	"CatsVsDogs",
 	"Cfq",
 	"Cifar10",
 	"Cifar100",
+	"Cmaterdb",
 	"Coco",
 	"CocoCaptions",
+	"ColorectalHistology",
 	"Covertype",
 	"CremaD",
 	"Cub200",
 	"Dbpedia",
+	"DefinitePronounResolution",
 	"Dtd",
+	"E2eCleaned",
+	"EfronMorris75",
 	"Emnist",
 	"Enwik8",
+	"Esc50",
 	"Eurosat",
 	"FashionMnist",
 	"Flores101",
@@ -68,7 +78,9 @@ __all__ = [
 	"LjSpeech",
 	"Lm1b",
 	"Maestro",
+	"Malaria",
 	"MathDataset",
+	"MathQa",
 	"MiniSpeechCommands",
 	"Mnist",
 	"Movielens100k",
@@ -81,13 +93,19 @@ __all__ = [
 	"OxfordFlowers102",
 	"OxfordIiitPet",
 	"PatchCamelyon",
+	"Penguins",
 	"Piqa",
 	"Places365Small",
+	"PneumoniaMnist",
 	"Quickdraw",
+	"RavdessSpeech",
+	"RobomimicPhLiftLowDim",
 	"RockPaperScissors",
 	"Scan",
 	"Smallnorb",
+	"SmartwatchGestures",
 	"SpeechCommands",
+	"SpokenDigit",
 	"SquadV1",
 	"SquadV2",
 	"StanfordDogs",
@@ -101,6 +119,7 @@ __all__ = [
 	"SuperglueWic",
 	"SuperglueWsc",
 	"Svhn",
+	"TfFlowers",
 	"TinyShakespeare",
 	"Titanic",
 	"TriviaQa",
@@ -109,8 +128,11 @@ __all__ = [
 	"Voc2007",
 	"Voc2012",
 	"WavesYesno",
+	"WebQuestions",
 	"WiderFace",
 	"Wiki40B",
+	"WineQualityRed",
+	"WineQualityWhite",
 	"Winogrande",
 	"Xnli",
 	"Xsum",
@@ -122,6 +144,8 @@ __all__ = [
 	"pack",
 	"tabular",
 	"text",
+	"time_series",
+	"trajectory",
 	"video",
 ]
-__version__ = "0.6.0"
+__version__ = "0.7.0"

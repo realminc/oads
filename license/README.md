@@ -111,6 +111,26 @@ itself.
 | `covertype` | UCI Covertype forest cover (Blackard & Dean) | CC BY 4.0 | [covertype/provenance.txt](covertype/provenance.txt) |
 | `quickdraw` | Quick, Draw! 28x28 grayscale bitmaps (Google Creative Lab) | CC BY 4.0 | [quickdraw/provenance.txt](quickdraw/provenance.txt) |
 | `coco_captions` | MS COCO 2017 captions (Lin et al.) | COCO terms | [coco_captions/provenance.txt](coco_captions/provenance.txt) |
+| `wine_quality_red` | Cortez et al. / UCI Wine Quality (winequality-red.csv) | CC BY 4.0 | [wine_quality_red/CC-BY-4.0.txt](wine_quality_red/CC-BY-4.0.txt) |
+| `wine_quality_white` | Cortez et al. / UCI Wine Quality (winequality-white.csv) | CC BY 4.0 | [wine_quality_white/CC-BY-4.0.txt](wine_quality_white/CC-BY-4.0.txt) |
+| `spoken_digit` | Jakobovski/free-spoken-digit-dataset v1.0.9 | CC BY-SA 4.0 | [spoken_digit/provenance.txt](spoken_digit/provenance.txt) |
+| `billsum` | FiscalNote BillSum v3, canonical TFDS archive | unspecified | [billsum/provenance.txt](billsum/provenance.txt) |
+| `robomimic_ph_lift_low_dim` | ARISE Initiative / Stanford SVL robomimic Lift PH low-dim | MIT | [robomimic_ph_lift_low_dim/provenance.txt](robomimic_ph_lift_low_dim/provenance.txt) |
+| `smartwatch_gestures` | Technologies of Vision (FBK) SmartWatch Gestures dataset | research or academic use only | [smartwatch_gestures/provenance.txt](smartwatch_gestures/provenance.txt) |
+| `pneumonia_mnist` | MedMNIST PneumoniaMNIST (Yang et al.), Zenodo record 10519652 | CC BY 4.0 | [pneumonia_mnist/CC-BY-4.0.txt](pneumonia_mnist/CC-BY-4.0.txt) |
+| `penguins` | Palmer Penguins (Horst, Hill & Gorman), TFDS `penguins/processed` | CC0 1.0 | [penguins/CC0-1.0.txt](penguins/CC0-1.0.txt) |
+| `cmaterdb` | CMATERdb handwritten Indic numerals (prabhuomkar mirror), TFDS `cmaterdb` | CC BY 4.0 | [cmaterdb/CC-BY-4.0.txt](cmaterdb/CC-BY-4.0.txt) |
+| `bccd` | BCCD blood-cell detection (Shenggan/BCCD_Dataset v1.0), TFDS `bccd` | MIT | [bccd/MIT.txt](bccd/MIT.txt) |
+| `tf_flowers` | TensorFlow flower_photos (Flickr CC images), TFDS `tf_flowers` | CC BY 2.0 | [tf_flowers/CC-BY-2.0.txt](tf_flowers/CC-BY-2.0.txt) |
+| `malaria` | NIH/NLM segmented cell images (Rajaraman et al.), TFDS `malaria` | public domain | [malaria/public-domain.txt](malaria/public-domain.txt) |
+| `colorectal_histology` | Kather et al. colorectal cancer texture tiles, Zenodo 53169, TFDS `colorectal_histology` | CC BY 4.0 | [colorectal_histology/CC-BY-4.0.txt](colorectal_histology/CC-BY-4.0.txt) |
+| `esc50` | ESC-50 environmental sounds (Piczak, ACM MM 2015), GitHub @33c8ce9 | CC BY-NC 3.0 | [esc50/CC-BY-NC-3.0.txt](esc50/CC-BY-NC-3.0.txt) |
+| `efron_morris75` | Efron & Morris 1975 baseball batting table (pymc-examples mirror) | unspecified | [efron_morris75/provenance.txt](efron_morris75/provenance.txt) |
+| `web_questions` | WebQuestions semantic-parsing QA (Berant et al. 2013), CodaLab bundles | CC BY 4.0 | [web_questions/CC-BY-4.0.txt](web_questions/CC-BY-4.0.txt) |
+| `definite_pronoun_resolution` | Definite Pronoun Resolution (Rahman & Ng, EMNLP 2012), HF datasets S3 | unspecified | [definite_pronoun_resolution/provenance.txt](definite_pronoun_resolution/provenance.txt) |
+| `ravdess_speech` | RAVDESS speech audio (Livingstone & Russo 2018), Zenodo 1188976 | CC BY-NC-SA 4.0 | [ravdess_speech/CC-BY-NC-SA-4.0.txt](ravdess_speech/CC-BY-NC-SA-4.0.txt) |
+| `math_qa` | MathQA math word problems (AQUA-RAT, Amini et al. 2019) | unspecified | [math_qa/provenance.txt](math_qa/provenance.txt) |
+| `e2e_cleaned` | E2E NLG cleaned corpus (Dusek et al. 2019), e2e-cleaning repo | CC BY-SA 4.0 | [e2e_cleaned/CC-BY-SA-4.0.txt](e2e_cleaned/CC-BY-SA-4.0.txt) |
 
 The `tensorflow_datasets/` entry below is code attribution, not a dataset pack.
 
@@ -122,3 +142,5 @@ CC BY-SA 3.0 requires attribution and share-alike redistribution of the data
 or derivatives; keep notices with any republished corpus. MIT requires the
 notice to ride along with copies. Each pack manifest carries its license
 identifier, so loaders can report it programmatically.
+
+OpenML license labels and upstream dataset pages appear in the [dataset catalog](../docs/datasets.md). The manifest records the label supplied by OpenML.

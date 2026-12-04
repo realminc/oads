@@ -1,0 +1,15 @@
+pack: web_questions
+source: WebQuestions
+url: https://worksheets.codalab.org/rest/bundles/0x4a763f8cde224c2da592b75f29e2f5c2/contents/blob/ (train)
+     https://worksheets.codalab.org/rest/bundles/0xe7bac352fce7448c9ef238fb0a297ec2/contents/blob/ (test)
+fetched: 2026-12-04
+license: see license/README.md label for web_questions
+
+WebQuestions semantic-parsing QA set (Berant, Chou, Frostig & Liang,
+EMNLP 2013) — CodaLab bundle JSON arrays used by the TFDS
+web_questions 1.0.0 builder; both members match the published TFDS
+sha256s. 3,778 train / 2,032 test records {url, targetValue,
+utterance}; targetValue is a Freebase answer s-expression.
+
+License: CC BY 4.0 per the upstream WebQuestions distribution; the
+attached CC-BY-4.0.txt reproduces the license text.

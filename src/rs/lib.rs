@@ -5,11 +5,14 @@
 //! `OA_DATA_DIR` cache resolution, resumable fetch, SHAKE256-256
 //! verification, host-side [`decode`], and the internal format readers.
 //! Each typed loader — grouped by domain under [`audio`], [`image`],
-//! [`tabular`], [`text`], and [`video`] — materializes its pack and
-//! implements [`oa::data::Dataset`], so [`oa::data::DataLoader`],
-//! [`oa::data::collate`], and subset/split operations work unchanged.
+//! [`tabular`], [`text`], [`time_series`], [`trajectory`], and [`video`] — materializes
+//! its pack and implements [`oa::data::Dataset`].
+//! [`oa::data::DataLoader`], [`oa::data::collate`], and subset/split
+//! operations work unchanged.
 
 pub mod core;
+pub mod openml;
+pub mod prepared;
 
 pub use core::{decode, pack};
 
@@ -17,15 +20,17 @@ pub mod audio;
 pub mod image;
 pub mod tabular;
 pub mod text;
+pub mod time_series;
+pub mod trajectory;
 pub mod video;
 
 pub use audio::{
 	CLIP_SAMPLE_RATE, CLIP_SAMPLES, COMMANDS, CremaD, CremaDConfig, CremaDSplit, DEFAULT_SEQ_LEN,
-	FAMILIES, Groove, GrooveConfig, GrooveSplit, Gtzan, GtzanConfig, Librispeech, LibrispeechConfig,
-	Libritts, LibrittsConfig, LjSpeech, LjSpeechConfig, Maestro, MaestroConfig, MaestroSplit,
-	MiniSpeechCommands, MiniSpeechCommandsConfig, Nsynth, NsynthConfig, SAMPLE_RATE, SpeechCommands,
-	SpeechCommandsConfig, SpeechCommandsSplit, Vctk, VctkConfig, VctkMic, WavesYesno,
-	WavesYesnoConfig,
+	Esc50, Esc50Config, FAMILIES, Groove, GrooveConfig, GrooveSplit, Gtzan, GtzanConfig, Librispeech,
+	LibrispeechConfig, Libritts, LibrittsConfig, LjSpeech, LjSpeechConfig, Maestro, MaestroConfig,
+	MaestroSplit, MiniSpeechCommands, MiniSpeechCommandsConfig, Nsynth, NsynthConfig, RavdessSpeech,
+	RavdessSpeechConfig, SAMPLE_RATE, SpeechCommands, SpeechCommandsConfig, SpeechCommandsSplit,
+	SpokenDigit, SpokenDigitConfig, Vctk, VctkConfig, VctkMic, WavesYesno, WavesYesnoConfig,
 };
 pub use core::IdxSplit;
 pub use core::pack::{
@@ -33,50 +38,58 @@ pub use core::pack::{
 	ensure_pack_with_progress, hash_file,
 };
 pub use image::{
-	Beans, BeansConfig, BeansSplit, Cars196, Cars196Config, Cars196Split, CatsVsDogs,
-	CatsVsDogsConfig, Cifar10, Cifar10Config, Cifar10Split, Cifar100, Cifar100Config, Cifar100Split,
-	Coco, CocoCaptions, CocoCaptionsConfig, CocoCaptionsSplit, CocoConfig, CocoSplit, Cub200,
-	Cub200Config, Dtd, DtdConfig, DtdSplit, Emnist, EmnistConfig, EmnistSplit, EmnistVariant,
-	Eurosat, EurosatConfig, FashionMnist, FashionMnistConfig, FashionMnistSplit, Food101,
-	Food101Config, Food101Split, HorsesOrHumans, HorsesOrHumansConfig, HorsesOrHumansSplit,
-	Imagenette, ImagenetteConfig, ImagenetteSplit, Imagewang, ImagewangConfig, ImagewangSplit,
-	KMnist, KMnistConfig, KMnistSplit, Kitti, KittiConfig, KittiSplit, Lfw, LfwConfig, Mnist,
-	MnistConfig, MnistSplit, NAMES, Omniglot, OmniglotConfig, OmniglotSplit, OxfordFlowers102,
-	OxfordFlowers102Config, OxfordFlowers102Split, OxfordIiitPet, OxfordIiitPetConfig, PatchCamelyon,
-	PatchCamelyonConfig, PatchCamelyonSplit, Places365Small, Places365SmallConfig,
-	Places365SmallSplit, Quickdraw, QuickdrawConfig, RockPaperScissors, RockPaperScissorsConfig,
-	RockPaperScissorsSplit, Smallnorb, SmallnorbConfig, SmallnorbSplit, StanfordDogs,
-	StanfordDogsConfig, Stl10, Stl10Config, Stl10Split, Svhn, SvhnConfig, SvhnSplit, UcMerced,
-	UcMercedConfig, Voc2007, Voc2007Config, Voc2007Split, Voc2012, Voc2012Config, Voc2012Split,
-	WiderFace, WiderFaceConfig, WiderFaceSplit,
+	Bccd, BccdConfig, BccdSplit, Beans, BeansConfig, BeansSplit, Cars196, Cars196Config,
+	Cars196Split, CatsVsDogs, CatsVsDogsConfig, Cifar10, Cifar10Config, Cifar10Split, Cifar100,
+	Cifar100Config, Cifar100Split, Cmaterdb, CmaterdbConfig, CmaterdbScript, CmaterdbSplit, Coco,
+	CocoCaptions, CocoCaptionsConfig, CocoCaptionsSplit, CocoConfig, CocoSplit, ColorectalHistology,
+	ColorectalHistologyConfig, Cub200, Cub200Config, Dtd, DtdConfig, DtdSplit, Emnist, EmnistConfig,
+	EmnistSplit, EmnistVariant, Eurosat, EurosatConfig, FashionMnist, FashionMnistConfig,
+	FashionMnistSplit, Food101, Food101Config, Food101Split, HorsesOrHumans, HorsesOrHumansConfig,
+	HorsesOrHumansSplit, Imagenette, ImagenetteConfig, ImagenetteSplit, Imagewang, ImagewangConfig,
+	ImagewangSplit, KMnist, KMnistConfig, KMnistSplit, Kitti, KittiConfig, KittiSplit, Lfw,
+	LfwConfig, Malaria, MalariaConfig, Mnist, MnistConfig, MnistSplit, NAMES, Omniglot,
+	OmniglotConfig, OmniglotSplit, OxfordFlowers102, OxfordFlowers102Config, OxfordFlowers102Split,
+	OxfordIiitPet, OxfordIiitPetConfig, OxfordIiitPetSplit, PatchCamelyon, PatchCamelyonConfig,
+	PatchCamelyonSplit, Places365Small, Places365SmallConfig, Places365SmallSplit, PneumoniaMnist,
+	PneumoniaMnistConfig, PneumoniaMnistSplit, Quickdraw, QuickdrawConfig, RockPaperScissors,
+	RockPaperScissorsConfig, RockPaperScissorsSplit, Smallnorb, SmallnorbConfig, SmallnorbSplit,
+	StanfordDogs, StanfordDogsConfig, Stl10, Stl10Config, Stl10Split, Svhn, SvhnConfig, SvhnSplit,
+	TfFlowers, TfFlowersConfig, UcMerced, UcMercedConfig, Voc2007, Voc2007Config, Voc2007Split,
+	Voc2012, Voc2012Config, Voc2012Split, WiderFace, WiderFaceConfig, WiderFaceSplit,
 };
 pub use tabular::{
-	Adult, AdultConfig, AdultSplit, CLASSES, Covertype, CovertypeConfig, ForestFires,
-	ForestFiresConfig, GermanCredit, GermanCreditConfig, Iris, IrisConfig, Movielens1m,
-	Movielens1mConfig, Movielens100k, Movielens100kConfig, Movielens100kSplit, Titanic,
-	TitanicConfig,
+	Adult, AdultConfig, AdultSplit, CLASSES, Covertype, CovertypeConfig, EfronMorris75,
+	EfronMorris75Config, ForestFires, ForestFiresConfig, GermanCredit, GermanCreditConfig, Iris,
+	IrisConfig, Movielens1m, Movielens1mConfig, Movielens100k, Movielens100kConfig,
+	Movielens100kSplit, Penguins, PenguinsConfig, SPECIES, Titanic, TitanicConfig, WineQualityRed,
+	WineQualityRedConfig, WineQualityWhite, WineQualityWhiteConfig,
 };
 pub use text::{
 	AgNews, AgNewsConfig, AgNewsSplit, AnliR1, AnliR1Config, AnliR1Split, AnliR2, AnliR2Config,
 	AnliR2Split, AnliR3, AnliR3Config, AnliR3Split, ArcChallenge, ArcChallengeConfig,
-	ArcChallengeSplit, ArcEasy, ArcEasyConfig, ArcEasySplit, Cfq, CfqConfig, CfqSplit, Dbpedia,
-	DbpediaConfig, DbpediaSplit, Enwik8, Enwik8Config, Enwik8Split, Flores101, Flores101Config,
-	Flores101Split, GlueCola, GlueColaConfig, GlueColaSplit, GlueMnli, GlueMnliConfig, GlueMnliSplit,
-	GlueQnli, GlueQnliConfig, GlueQnliSplit, GlueQqp, GlueQqpConfig, GlueQqpSplit, GlueRte,
-	GlueRteConfig, GlueRteSplit, GlueSst2, GlueSst2Config, GlueSst2Split, GlueStsb, GlueStsbConfig,
-	GlueStsbSplit, GlueWnli, GlueWnliConfig, GlueWnliSplit, GoEmotions, GoEmotionsConfig,
-	GoEmotionsSplit, Imdb, ImdbConfig, ImdbSplit, Lm1b, Lm1bConfig, Lm1bSplit, MathDataset,
-	MathDatasetConfig, MathDatasetSplit, MultiNli, MultiNliConfig, MultiNliSplit, Openbookqa,
-	OpenbookqaConfig, OpenbookqaSplit, Piqa, PiqaConfig, PiqaSplit, Scan, ScanConfig, ScanSplit,
-	SquadV1, SquadV1Config, SquadV1Split, SquadV2, SquadV2Config, SquadV2Split, SuperglueBoolq,
-	SuperglueBoolqConfig, SuperglueBoolqSplit, SuperglueCb, SuperglueCbConfig, SuperglueCbSplit,
-	SuperglueCopa, SuperglueCopaConfig, SuperglueCopaSplit, SuperglueMultirc, SuperglueMultircConfig,
-	SuperglueMultircSplit, SuperglueRecord, SuperglueRecordConfig, SuperglueRecordSplit,
-	SuperglueRte, SuperglueRteConfig, SuperglueRteSplit, SuperglueWic, SuperglueWicConfig,
-	SuperglueWicSplit, SuperglueWsc, SuperglueWscConfig, SuperglueWscSplit, TinyShakespeare,
-	TinyShakespeareConfig, TriviaQa, TriviaQaConfig, TriviaQaSplit, Wiki40B, Wiki40BConfig,
-	Wiki40BSplit, Winogrande, WinograndeConfig, WinograndeSplit, Xnli, XnliConfig, XnliSplit, Xsum,
-	XsumConfig, XsumSplit, YelpPolarity, YelpPolarityConfig, YelpPolaritySplit, YelpReviewFull,
-	YelpReviewFullConfig, YelpReviewFullSplit,
+	ArcChallengeSplit, ArcEasy, ArcEasyConfig, ArcEasySplit, BillSum, BillSumConfig, BillSumSplit,
+	Cfq, CfqConfig, CfqSplit, Dbpedia, DbpediaConfig, DbpediaSplit, DefinitePronounResolution,
+	DefinitePronounResolutionConfig, DefinitePronounResolutionSplit, E2eCleaned, E2eCleanedConfig,
+	E2eCleanedSplit, Enwik8, Enwik8Config, Enwik8Split, Flores101, Flores101Config, Flores101Split,
+	GlueCola, GlueColaConfig, GlueColaSplit, GlueMnli, GlueMnliConfig, GlueMnliSplit, GlueQnli,
+	GlueQnliConfig, GlueQnliSplit, GlueQqp, GlueQqpConfig, GlueQqpSplit, GlueRte, GlueRteConfig,
+	GlueRteSplit, GlueSst2, GlueSst2Config, GlueSst2Split, GlueStsb, GlueStsbConfig, GlueStsbSplit,
+	GlueWnli, GlueWnliConfig, GlueWnliSplit, GoEmotions, GoEmotionsConfig, GoEmotionsSplit, Imdb,
+	ImdbConfig, ImdbSplit, Lm1b, Lm1bConfig, Lm1bSplit, MathDataset, MathDatasetConfig,
+	MathDatasetSplit, MathQa, MathQaConfig, MathQaSplit, MultiNli, MultiNliConfig, MultiNliSplit,
+	Openbookqa, OpenbookqaConfig, OpenbookqaSplit, Piqa, PiqaConfig, PiqaSplit, Scan, ScanConfig,
+	ScanSplit, SquadV1, SquadV1Config, SquadV1Split, SquadV2, SquadV2Config, SquadV2Split,
+	SuperglueBoolq, SuperglueBoolqConfig, SuperglueBoolqSplit, SuperglueCb, SuperglueCbConfig,
+	SuperglueCbSplit, SuperglueCopa, SuperglueCopaConfig, SuperglueCopaSplit, SuperglueMultirc,
+	SuperglueMultircConfig, SuperglueMultircSplit, SuperglueRecord, SuperglueRecordConfig,
+	SuperglueRecordSplit, SuperglueRte, SuperglueRteConfig, SuperglueRteSplit, SuperglueWic,
+	SuperglueWicConfig, SuperglueWicSplit, SuperglueWsc, SuperglueWscConfig, SuperglueWscSplit,
+	TinyShakespeare, TinyShakespeareConfig, TriviaQa, TriviaQaConfig, TriviaQaSplit, WebQuestions,
+	WebQuestionsConfig, WebQuestionsSplit, Wiki40B, Wiki40BConfig, Wiki40BSplit, Winogrande,
+	WinograndeConfig, WinograndeSplit, Xnli, XnliConfig, XnliSplit, Xsum, XsumConfig, XsumSplit,
+	YelpPolarity, YelpPolarityConfig, YelpPolaritySplit, YelpReviewFull, YelpReviewFullConfig,
+	YelpReviewFullSplit,
 };
+pub use time_series::{SmartwatchGestures, SmartwatchGesturesConfig};
+pub use trajectory::{RobomimicPhLiftLowDim, RobomimicPhLiftLowDimConfig};
 pub use video::{MovingMnist, MovingMnistConfig};

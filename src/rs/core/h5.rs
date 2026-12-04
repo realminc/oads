@@ -1,8 +1,8 @@
 //! Minimal HDF5 reader for pack datasets.
 //!
 //! Scope is deliberately narrow — enough to walk a version-0 superblock,
-//! resolve a dataset path through symbol-table groups (v1 B-tree nodes +
-//! local heaps), and read a dataset stored contiguous or chunked
+//! resolve a group or dataset path through symbol-table groups (v1 B-tree
+//! nodes + local heaps), and read a dataset stored contiguous or chunked
 //! (optionally through the deflate pipeline filter). Compact/dense groups
 //! and object headers beyond version 1 fail with a clear `data_loss`
 //! naming the unsupported feature.
@@ -20,15 +20,27 @@ use oa::{Error, Result};
 const SUPERBLOCK_SIG: &[u8; 8] = b"\x89HDF\r\n\x1a\n";
 const UNDEFINED: u64 = u64::MAX;
 
+/// Primitive dataset element class resolved from the datatype message.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum Element {
+	/// Fixed-point integer without the sign bit.
+	Unsigned,
+	/// Fixed-point integer with the sign bit.
+	Signed,
+	/// IEEE floating-point value.
+	Float,
+	/// Fixed-width byte string.
+	String,
+}
+
 /// One resolved HDF5 dataset: shape plus raw little-endian element bytes.
 pub(crate) struct Dataset {
 	/// Dataspace dimensions, outermost first.
 	pub shape: Vec<u64>,
 	/// Element size in bytes.
 	pub element_size: u64,
-	/// True when the datatype message declares an unsigned fixed-point
-	/// class (the only class this reader decodes).
-	pub unsigned: bool,
+	/// Primitive element class.
+	pub element: Element,
 	storage: Storage,
 }
 
@@ -78,22 +90,52 @@ impl Reader {
 /// # Errors
 ///
 /// Returns I/O errors, `data_loss` for malformed or unsupported HDF5
-/// structures (non-symbol-table groups, non-integer datatypes), and
+/// structures (non-symbol-table groups, unsupported datatype classes), and
 /// `invalid_argument` when `path` does not resolve.
 pub(crate) fn open_dataset(file: &Path, path: &str) -> Result<Dataset> {
 	let mut reader = Reader {
 		file: File::open(file).map_err(|error| Error::io("open hdf5 file", error))?,
 		offset_size: 8,
 	};
-	let root = superblock(&mut reader)?;
-	let mut object = root;
+	let object = resolve_path(&mut reader, path)?;
+	dataset_header(&mut reader, object)
+}
+
+/// Return the link names of the symbol-table group at `path`, in HDF5
+/// B-tree key order.
+///
+/// # Errors
+///
+/// Returns I/O errors, `data_loss` for malformed or unsupported HDF5
+/// structures, and `invalid_argument` when `path` does not resolve.
+pub(crate) fn group_names(file: &Path, path: &str) -> Result<Vec<String>> {
+	let mut reader = Reader {
+		file: File::open(file).map_err(|error| Error::io("open hdf5 file", error))?,
+		offset_size: 8,
+	};
+	let object = resolve_path(&mut reader, path)?;
+	let messages = object_header(&mut reader, object)?;
+	let table = messages
+		.iter()
+		.find(|message| message.kind == 0x0011)
+		.ok_or_else(|| Error::data_loss("hdf5 group lacks a symbol table message"))?;
+	let btree = u64::from_le_bytes(table.data[..8].try_into().unwrap_or_default());
+	let heap = u64::from_le_bytes(table.data[8..16].try_into().unwrap_or_default());
+	let heap_data = heap_data_segment(&mut reader, heap)?;
+	let mut names = Vec::new();
+	btree_names(&mut reader, btree, heap_data, &mut names)?;
+	Ok(names)
+}
+
+fn resolve_path(reader: &mut Reader, path: &str) -> Result<u64> {
+	let mut object = superblock(reader)?;
 	for segment in path.trim_matches('/').split('/') {
 		if segment.is_empty() {
 			continue;
 		}
-		object = group_link(&mut reader, object, segment)?;
+		object = group_link(reader, object, segment)?;
 	}
-	dataset_header(&mut reader, object)
+	Ok(object)
 }
 
 /// Read up to `rows` outermost slices of `dataset` from `file` into a
@@ -379,16 +421,59 @@ fn snod_link(reader: &mut Reader, snod: u64, name: &str, heap: u64) -> Result<Op
 		let entry = snod + 8 + index * 40;
 		let name_offset = reader.u64_at(entry)?;
 		let object = reader.u64_at(entry + 8)?;
-		let mut bytes = [0u8; 256];
-		reader.read_at(heap + name_offset, &mut bytes)?;
-		let end = bytes.iter().position(|&b| b == 0).unwrap_or(bytes.len());
-		let link = std::str::from_utf8(&bytes[..end])
-			.map_err(|_| Error::data_loss("hdf5 link name is not valid UTF-8"))?;
+		let link = link_name(reader, heap, name_offset)?;
 		if link == name {
 			return Ok(Some(object));
 		}
 	}
 	Ok(None)
+}
+
+/// Collect every group link name in B-tree key order.
+fn btree_names(reader: &mut Reader, node: u64, heap: u64, names: &mut Vec<String>) -> Result<()> {
+	let mut head = [0u8; 24];
+	reader.read_at(node, &mut head)?;
+	if &head[..4] != b"TREE" || head[4] != 0 {
+		return Err(Error::data_loss("hdf5 group b-tree signature missing"));
+	}
+	let level = head[5];
+	let entries = u16::from_le_bytes(head[6..8].try_into().unwrap_or_default()) as u64;
+	for index in 0..entries {
+		let child = reader.u64_at(node + 24 + index * 16 + 8)?;
+		if child == 0 || child == UNDEFINED {
+			continue;
+		}
+		if level > 0 {
+			btree_names(reader, child, heap, names)?;
+		} else {
+			snod_names(reader, child, heap, names)?;
+		}
+	}
+	Ok(())
+}
+
+/// Append every link name in one symbol-table node.
+fn snod_names(reader: &mut Reader, snod: u64, heap: u64, names: &mut Vec<String>) -> Result<()> {
+	let mut head = [0u8; 8];
+	reader.read_at(snod, &mut head)?;
+	if &head[..4] != b"SNOD" {
+		return Err(Error::data_loss("hdf5 snod signature missing"));
+	}
+	let entries = u16::from_le_bytes(head[6..8].try_into().unwrap_or_default()) as u64;
+	for index in 0..entries {
+		let name_offset = reader.u64_at(snod + 8 + index * 40)?;
+		names.push(link_name(reader, heap, name_offset)?);
+	}
+	Ok(())
+}
+
+fn link_name(reader: &mut Reader, heap: u64, name_offset: u64) -> Result<String> {
+	let mut bytes = [0u8; 256];
+	reader.read_at(heap + name_offset, &mut bytes)?;
+	let end = bytes.iter().position(|&b| b == 0).unwrap_or(bytes.len());
+	let text = std::str::from_utf8(&bytes[..end])
+		.map_err(|_| Error::data_loss("hdf5 link name is not valid UTF-8"))?;
+	Ok(text.to_owned())
 }
 
 /// Extract shape, datatype, and storage layout from a dataset object
@@ -397,16 +482,16 @@ fn dataset_header(reader: &mut Reader, address: u64) -> Result<Dataset> {
 	let messages = object_header(reader, address)?;
 	let mut shape = None;
 	let mut element_size = None;
-	let mut unsigned = None;
+	let mut element = None;
 	let mut layout = None;
 	let mut deflated = false;
 	for message in &messages {
 		match message.kind {
 			0x0001 => shape = Some(dataspace(&message.data)?),
 			0x0003 => {
-				let (size, uns) = datatype(&message.data)?;
+				let (size, kind) = datatype(&message.data)?;
 				element_size = Some(size);
-				unsigned = Some(uns);
+				element = Some(kind);
 			}
 			0x0008 => layout = Some(data_layout(&message.data)?),
 			0x000B => deflated = filter_deflate(&message.data)?,
@@ -415,7 +500,7 @@ fn dataset_header(reader: &mut Reader, address: u64) -> Result<Dataset> {
 	}
 	let shape = shape.ok_or_else(|| Error::data_loss("hdf5 dataset lacks dataspace"))?;
 	let element_size = element_size.ok_or_else(|| Error::data_loss("hdf5 dataset lacks datatype"))?;
-	let unsigned = unsigned.unwrap_or(false);
+	let element = element.ok_or_else(|| Error::data_loss("hdf5 dataset lacks datatype"))?;
 	let layout = layout.ok_or_else(|| Error::data_loss("hdf5 dataset lacks data layout"))?;
 	let storage = match layout {
 		RawLayout::Contiguous { address } => {
@@ -435,7 +520,7 @@ fn dataset_header(reader: &mut Reader, address: u64) -> Result<Dataset> {
 	Ok(Dataset {
 		shape,
 		element_size,
-		unsigned,
+		element,
 		storage,
 	})
 }
@@ -460,20 +545,25 @@ fn dataspace(data: &[u8]) -> Result<Vec<u64>> {
 }
 
 /// Datatype message: class-and-version byte, class bit field, size.
-/// Returns `(element_size, unsigned)` for fixed-point class 0.
-fn datatype(data: &[u8]) -> Result<(u64, bool)> {
+/// Returns the element size and primitive class. Supported classes are
+/// fixed-point (0), IEEE floating-point (1), and fixed-width string (3).
+fn datatype(data: &[u8]) -> Result<(u64, Element)> {
 	if data.len() < 8 {
 		return Err(Error::data_loss("hdf5 datatype message truncated"));
 	}
-	let class = data[0] & 0x0f;
-	if class != 0 {
-		return Err(Error::data_loss(
-			"hdf5 non-fixed-point datatypes are unsupported",
-		));
-	}
-	let unsigned = data[1] & 0x08 == 0;
 	let size = u32::from_le_bytes(data[4..8].try_into().unwrap_or_default()) as u64;
-	Ok((size, unsigned))
+	let element = match data[0] & 0x0f {
+		0 if data[1] & 0x08 == 0 => Element::Unsigned,
+		0 => Element::Signed,
+		1 => Element::Float,
+		3 => Element::String,
+		class => {
+			return Err(Error::data_loss(format!(
+				"hdf5 datatype class {class} is unsupported"
+			)));
+		}
+	};
+	Ok((size, element))
 }
 
 /// Data layout message v3: version, class. Class 1 = contiguous

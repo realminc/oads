@@ -1,0 +1,14 @@
+Kather colorectal histology texture tiles
+(Kather_texture_2016_image_tiles_5000.zip)
+
+Source: https://zenodo.org/records/53169/files/Kather_texture_2016_image_tiles_5000.zip
+Upstream: Kather JN et al., "Multi-class texture analysis in
+colorectal cancer histology", Scientific Reports 6:27988 (2016) —
+Zenodo record 53169. TFDS builder colorectal_histology 2.0.0.
+
+5,000 TIFF tiles (150x150 px) in eight class directories —
+01_TUMOR, 02_STROMA, 03_COMPLEX, 04_LYMPHO, 05_DEBRIS, 06_MUCOSA,
+07_ADIPOSE, 08_EMPTY — 625 per class.
+
+License: CC BY 4.0 per the Zenodo record; the attached
+CC-BY-4.0.txt reproduces the license text.

@@ -14,23 +14,53 @@ pub(crate) const OXFORD_IIIT_PET_PACK: Pack = Pack {
 	name: "oxford_iiit_pet",
 	version: "3.2.0",
 	license: "unspecified",
-	files: &[PackFile {
-		name: "images.tar.gz",
-		size: 791_918_971,
-		shake256: "f2c0d057c6bcd11402b7ce07921857b2205ae1e29fd0602d7afe3ca256950440",
-		urls: &["https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz"],
-	}],
+	files: &[
+		PackFile {
+			name: "images.tar.gz",
+			size: 791_918_971,
+			shake256: "f2c0d057c6bcd11402b7ce07921857b2205ae1e29fd0602d7afe3ca256950440",
+			urls: &["https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz"],
+		},
+		PackFile {
+			name: "annotations.tar.gz",
+			size: 19_173_078,
+			shake256: "3d0903ad7dff3d2a4ea8c34b41904f1231150a625f9564740089a4cbaed49a6d",
+			urls: &["https://www.robots.ox.ac.uk/~vgg/data/pets/data/annotations.tar.gz"],
+		},
+	],
 };
 
+/// Official Oxford-IIIT split selection; TFDS `train` reads upstream `trainval.txt`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum OxfordIiitPetSplit {
+	/// `trainval.txt` members (3,680 images).
+	#[default]
+	Train,
+	/// `test.txt` members (3,669 images).
+	Test,
+}
+
 /// Load options for [`OxfordIiitPet`][crate::image::oxford_iiit_pet::OxfordIiitPet].
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug)]
 pub struct OxfordIiitPetConfig {
+	/// Which official split to materialize.
+	pub split: OxfordIiitPetSplit,
 	/// Resize each decoded image to `(width, height)` via bilinear
 	/// sampling; `None` keeps the native extent per sample.
 	pub size: Option<(u32, u32)>,
 	/// Cache root override. `None` resolves `OA_DATA_DIR`, then the platform
 	/// cache directory; see [`data_root`](crate::pack::data_root).
 	pub cache_dir: Option<PathBuf>,
+}
+
+impl Default for OxfordIiitPetConfig {
+	fn default() -> Self {
+		Self {
+			split: OxfordIiitPetSplit::Train,
+			size: None,
+			cache_dir: None,
+		}
+	}
 }
 
 impl OxfordIiitPetConfig {
@@ -93,11 +123,11 @@ impl super::OxfordIiitPet {
 /// `config.size` when set. `labels()` is the resident `[N]` F32 class
 /// index matrix into [`classes`](Self::classes).
 pub struct OxfordIiitPet {
-	paths: Vec<PathBuf>,
-	labels: Matrix,
-	classes: Vec<String>,
-	size: Option<(u32, u32)>,
-	engine: Runtime,
+	pub(crate) paths: Vec<PathBuf>,
+	pub(crate) labels: Matrix,
+	pub(crate) classes: Vec<String>,
+	pub(crate) size: Option<(u32, u32)>,
+	pub(crate) engine: Runtime,
 }
 
 impl OxfordIiitPet {
@@ -229,7 +259,7 @@ impl OxfordIiitPet {
 		if done.exists() {
 			return Ok(extracted);
 		}
-		let members: &[&str] = &["images.tar.gz"];
+		let members: &[&str] = &["images.tar.gz", "annotations.tar.gz"];
 		for member in members {
 			folder::extract_images(&dir.join(member), &extracted)?;
 		}
@@ -241,7 +271,10 @@ impl OxfordIiitPet {
 	fn index_of(config: &OxfordIiitPetConfig, extracted: &Path) -> Result<ImageIndex> {
 		let index_root = extracted.join("images");
 		let index = super::index(&index_root, config)?;
-		let split_key = "all";
+		let split_key = match config.split {
+			OxfordIiitPetSplit::Train => "train",
+			OxfordIiitPetSplit::Test => "test",
+		};
 		let classes = extracted.join(format!(".classes_{split_key}"));
 		if !classes.exists() {
 			std::fs::create_dir_all(extracted)

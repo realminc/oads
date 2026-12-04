@@ -1,0 +1,14 @@
+pack: math_qa
+source: MathQA / AQUA-RAT
+url: https://math-qa.github.io/data/MathQA.zip
+fetched: 2026-12-04
+license: see license/README.md label for math_qa
+
+MathQA dataset (Amini, Gabriel, Lin, Koncel-Kedziorski, Choi &
+Hajishirzi, "MathQA: Towards Interpretable Math Word Problem Solving
+with Operation-Based Formalisms", NAACL 2019) — gathered from the
+AQUA-RAT corpus. `MathQA.zip` (7,302,821 bytes) carries
+{train,dev,test,challenge_test}.json arrays of {Problem, Rationale,
+options, correct, annotated_formula, linear_formula, category}
+records; this pack serves train 29,837 / dev 4,475 / test 2,985.
+Bytes match the TFDS math_qa 1.0.0 checksum.

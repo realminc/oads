@@ -13,6 +13,7 @@ use pyo3::prelude::*;
 use pyo3::types::{PyBytes, PyDict, PyList};
 
 mod error;
+mod prepared;
 
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
@@ -21,7 +22,9 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
 	module.add_function(wrap_pyfunction!(hash_file, module)?)?;
 	module.add_function(wrap_pyfunction!(ensure_pack, module)?)?;
 	module.add_function(wrap_pyfunction!(pack_manifest, module)?)?;
+	module.add_function(wrap_pyfunction!(openml_catalog, module)?)?;
 	module.add_function(wrap_pyfunction!(load, module)?)?;
+	prepared::register(module)?;
 	Ok(())
 }
 
@@ -69,6 +72,27 @@ fn ensure_pack(
 fn pack_manifest(py: Python<'_>, name: &str) -> PyResult<Py<PyDict>> {
 	let pack = oads::decode::manifest(name).map_err(error::python_error)?;
 	Ok(manifest_to_dict(py, pack)?.unbind())
+}
+
+/// List the OpenML pack IDs and source metadata.
+#[pyfunction]
+fn openml_catalog(py: Python<'_>) -> PyResult<Py<PyDict>> {
+	let catalog = PyDict::new(py);
+	for entry in oads::openml::catalog() {
+		let fields = PyDict::new(py);
+		fields.set_item("openml_id", entry.openml_id)?;
+		fields.set_item("title", entry.title)?;
+		fields.set_item("source", entry.source)?;
+		fields.set_item("version", entry.manifest.version)?;
+		fields.set_item("license", entry.manifest.license)?;
+		fields.set_item("target", entry.target)?;
+		fields.set_item("row_id", entry.row_id)?;
+		fields.set_item("ignore", entry.ignore)?;
+		fields.set_item("rows", entry.rows)?;
+		fields.set_item("columns", entry.columns)?;
+		catalog.set_item(entry.manifest.name, fields)?;
+	}
+	Ok(catalog.unbind())
 }
 
 /// Decode a registered pack on the host.

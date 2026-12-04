@@ -1,5 +1,5 @@
 {
- "comment": "oads dataset pack schema \u2014 tool/gen/ds/generate.py emits manifests, configs, dispatch, facades, Python wrappers, and license/doc tables from this file. Decode bodies and custom Dataset impls stay handwritten in src/rs/<domain>/<name>.rs.",
+ "comment": "oads dataset pack schema — tool/gen/ds/generate.py emits manifests, configs, dispatch, facades, Python wrappers, and license/doc tables from this file. Decode bodies and custom Dataset impls stay handwritten in src/rs/<domain>/<name>.rs.",
  "domains": {
   "audio": {
    "doc": "Audio datasets: clip archives decoded to PCM sample matrices and MIDI\n//! performances decoded to `(pitch, step, duration)` event matrices.\n//!\n//! Waveform loaders upload a `[N, 1, S]` F32 sample matrix and a `[N]` F32\n//! label matrix, so per-sample slices collate through [`oa::data`] the same\n//! way image batches do. Sequence loaders expose fixed-length event windows\n//! as device slices, so batches collate without padding.",
@@ -26,12 +26,21 @@
    "py_doc": "Video datasets: frame-sequence corpora.\n\nLoaders upload a [N, T, C, H, W] f32 frame matrix; per-sample slices\ncollate to NTCHW batches through `oa.data`."
   },
   "tabular": {
-   "doc": "Tabular datasets: fixed-width numeric feature matrices with class labels.\n//!\n//! Every loader uploads a `[N, F]` F32 feature matrix and a `[N]` F32\n//! label matrix, so per-sample slices collate to `[B, F]` batches through\n//! [`oa::data`]. Packs arrive unsplit; partition with\n//! [`oa::data::random_split`].",
-   "py_doc": "Tabular datasets: fixed-width numeric feature matrices with class labels.\n\nEvery loader uploads a [N, F] f32 feature matrix and a [N] f32 label\nmatrix, so per-sample slices collate to [B, F] batches through `oa.data`.\nPacks arrive unsplit; partition with `oa.data.random_split`.",
+   "doc": "Tabular datasets: fixed-width numeric feature matrices with class indices or numeric targets.\n//!\n//! Every loader uploads a `[N, F]` F32 feature matrix and a `[N]` F32\n//! label matrix, so per-sample slices collate to `[B, F]` batches through\n//! [`oa::data`]. Packs arrive unsplit; partition with\n//! [`oa::data::random_split`].",
+   "py_doc": "Tabular datasets: fixed-width numeric feature matrices with class indices or numeric targets.\n\nEvery loader uploads a [N, F] f32 feature matrix and a [N] f32 label\nmatrix, so per-sample slices collate to [B, F] batches through `oa.data`.\nPacks arrive unsplit; partition with `oa.data.random_split`.",
    "internal_modules": [
     "scale",
-    "ratings"
+    "ratings",
+    "wine_quality"
    ]
+  },
+  "time_series": {
+   "doc": "Time-series datasets: variable-length multichannel sequences.\n//!\n//! Loaders upload one flat `[T, C]` F32 event matrix plus `[N]` sequence-length\n//! and label matrices. Per-sample `[L, C]` device slices preserve variable\n//! lengths; batching requires an explicit padding or windowing policy.",
+   "py_doc": "Time-series datasets: variable-length multichannel sequences.\n\nLoaders upload one flat [T, C] f32 event matrix plus [N] sequence-length\nand label matrices. Per-sample [L, C] device slices preserve variable\nlengths; batching requires an explicit padding or windowing policy."
+  },
+  "trajectory": {
+   "doc": "Trajectory datasets: variable-length robot demonstration episodes.\n//!\n//! Loaders upload flat `[T, *]` F32 observation, action, reward, flag, and\n//! state matrices plus `[N]` episode metadata. Per-sample slices preserve\n//! variable horizons; batching requires an explicit padding policy.",
+   "py_doc": "Trajectory datasets: variable-length robot demonstration episodes.\n\nLoaders upload flat [T, *] f32 observation, action, reward, flag, and\nstate matrices plus [N] episode metadata. Per-sample slices preserve\nvariable horizons; batching requires an explicit padding policy."
   }
  },
  "packs": [
@@ -411,7 +420,7 @@
     "consts": [
      "COMMANDS"
     ],
-    "doc": "Google mini Speech Commands; see `oads.dataset.MatrixDataset`.\n\nsamples is [N, 1, 16000] f32 mono PCM at 16 kHz \u2014 shorter clips are\nzero-padded \u2014 and labels is [N] f32 class indices into COMMANDS. The pack\nhas no official split; shuffle and partition through oa.data."
+    "doc": "Google mini Speech Commands; see `oads.dataset.MatrixDataset`.\n\nsamples is [N, 1, 16000] f32 mono PCM at 16 kHz — shorter clips are\nzero-padded — and labels is [N] f32 class indices into COMMANDS. The pack\nhas no official split; shuffle and partition through oa.data."
    },
    "doc": {
     "samples": "8,000 clips",
@@ -1039,7 +1048,7 @@
    "python": {
     "contract": "matrix",
     "feature": "samples",
-    "doc": "Google Speech Commands v0.02; see `oads.dataset.MatrixDataset`.\n\nsamples is [N, 1, 16000] f32 mono PCM at 16 kHz \u2014 shorter clips are\nzero-padded \u2014 and labels is [N] f32 class indices into COMMANDS.",
+    "doc": "Google Speech Commands v0.02; see `oads.dataset.MatrixDataset`.\n\nsamples is [N, 1, 16000] f32 mono PCM at 16 kHz — shorter clips are\nzero-padded — and labels is [N] f32 class indices into COMMANDS.",
     "feature_doc": "Full [N, 1, 16000] f32 waveform matrix; alias of `x`.",
     "consts": [
      "COMMANDS"
@@ -1257,7 +1266,7 @@
     "contract": "matrix",
     "feature": "features",
     "unsplit": true,
-    "doc": "Titanic passenger survival table; see `oads.dataset.MatrixDataset`.\n\nfeatures is [891, 9] f32 \u2014 pclass, sex, age, sibsp, parch, fare, and\none-hot embarked \u2014 and labels is [891] f32 survival flags. Missing age\nfills with the column median; missing embarked fills S. The pack carries\nall 891 rows unsplit; partition with oa.data.random_split.",
+    "doc": "Titanic passenger survival table; see `oads.dataset.MatrixDataset`.\n\nfeatures is [891, 9] f32 — pclass, sex, age, sibsp, parch, fare, and\none-hot embarked — and labels is [891] f32 survival flags. Missing age\nfills with the column median; missing embarked fills S. The pack carries\nall 891 rows unsplit; partition with oa.data.random_split.",
     "feature_doc": "Full [891, 9] f32 feature matrix; alias of `x`.",
     "load_doc": "Fetch, verify, decode, and upload all 891 rows.\n\nnormalize=True scales each column to [0, 1] by its min-max range;\nnormalize=False keeps encoded units. progress=True renders the\ndownload bar."
    },
@@ -1697,7 +1706,7 @@
     "consts": [
      "CLASSES"
     ],
-    "doc": "Microsoft Kaggle cats vs dogs \u2014 25,000 pet photos under `PetImages/{Cat,Dog}`.\n\nA few upstream members are corrupt JPEGs (documented Kaggle issue); the\nindex includes them and decode errors surface lazily on access. No\nofficial split \u2014 partition with `oa.data.random_split`."
+    "doc": "Microsoft Kaggle cats vs dogs — 25,000 pet photos under `PetImages/{Cat,Dog}`.\n\nA few upstream members are corrupt JPEGs (documented Kaggle issue); the\nindex includes them and decode errors surface lazily on access. No\nofficial split — partition with `oa.data.random_split`."
    },
    "consts": [
     {
@@ -1795,7 +1804,7 @@
    "python": {
     "contract": "imagefolder",
     "consts": [],
-    "doc": "Rock-paper-scissors hand gestures \u2014 2,520 train + 372 test 300x300 PNGs."
+    "doc": "Rock-paper-scissors hand gestures — 2,520 train + 372 test 300x300 PNGs."
    },
    "consts": [],
    "doc": {
@@ -1893,7 +1902,7 @@
    "python": {
     "contract": "imagefolder",
     "consts": [],
-    "doc": "Horses or humans \u2014 1,027 train + 256 validation 300x300 PNGs."
+    "doc": "Horses or humans — 1,027 train + 256 validation 300x300 PNGs."
    },
    "consts": [],
    "doc": {
@@ -1930,7 +1939,25 @@
    "upstream": "University of Oxford VGG (Parkhi et al.)",
    "upstream_short": "robots.ox.ac.uk",
    "progress": true,
-   "split": null,
+   "split": {
+    "kind": "enum",
+    "doc": "Official Oxford-IIIT split selection; TFDS `train` reads upstream `trainval.txt`.",
+    "variants": [
+     {
+      "name": "Train",
+      "doc": "`trainval.txt` members (3,680 images).",
+      "default": true
+     },
+     {
+      "name": "Test",
+      "doc": "`test.txt` members (3,669 images)."
+     }
+    ],
+    "dispatch": {
+     "Train": "Train",
+     "Test": "Test"
+    }
+   },
    "imagefolder": {
     "labels": "custom",
     "roots": {
@@ -1938,6 +1965,13 @@
     }
    },
    "config": [
+    {
+     "name": "split",
+     "type": "OxfordIiitPetSplit",
+     "generic": "split",
+     "default": "OxfordIiitPetSplit::Train",
+     "doc": "Which official split to materialize."
+    },
     {
      "name": "size",
      "type": "Option<(u32, u32)>",
@@ -1955,13 +1989,13 @@
     }
    ],
    "python": {
-    "contract": "imagefolder",
-    "doc": "Oxford-IIIT pet breeds \u2014 7,390 images over 37 cat/dog breeds.\n\nBreed labels derive from the `<Breed>_<n>.jpg` filename stem. The\nupstream trainval/test lists live in `annotations.tar.gz`, which this\npack does not carry \u2014 partition with `oa.data.random_split`."
+    "contract": "custom",
+    "doc": "Oxford-IIIT pet breeds — official trainval/test split, species,\nfilenames, trimaps, and head boxes.\n\nTFDS `train` reads the upstream `trainval.txt` list (3,680 images) and\n`test` reads `test.txt` (3,669). Labels are the canonical 37-breed\nindices; species is 0 for cats and 1 for dogs."
    },
    "consts": [],
    "doc": {
-    "samples": "7,390 images over 37 breeds",
-    "shape": "lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels"
+    "samples": "3,680 train + 3,669 test images over 37 breeds",
+    "shape": "lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels, species, trimaps, head boxes"
    },
    "files": [
     {
@@ -1970,6 +2004,14 @@
      "shake256": "f2c0d057c6bcd11402b7ce07921857b2205ae1e29fd0602d7afe3ca256950440",
      "urls": [
       "https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz"
+     ]
+    },
+    {
+     "name": "annotations.tar.gz",
+     "size": 19173078,
+     "shake256": "3d0903ad7dff3d2a4ea8c34b41904f1231150a625f9564740089a4cbaed49a6d",
+     "urls": [
+      "https://www.robots.ox.ac.uk/~vgg/data/pets/data/annotations.tar.gz"
      ]
     }
    ]
@@ -2011,7 +2053,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Stanford dogs \u2014 20,580 images over 120 ImageNet synset directories.\n\nLabels are the `n<wnid>-<breed>` directory names. The upstream split\nlives in the annotation tar, which this pack does not carry \u2014\npartition with `oa.data.random_split`."
+    "doc": "Stanford dogs — 20,580 images over 120 ImageNet synset directories.\n\nLabels are the `n<wnid>-<breed>` directory names. The upstream split\nlives in the annotation tar, which this pack does not carry —\npartition with `oa.data.random_split`."
    },
    "consts": [],
    "doc": {
@@ -2092,7 +2134,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Imagenette 320px \u2014 9,469 train + 3,925 validation JPEGs over\n10 ImageNet synset directories."
+    "doc": "Imagenette 320px — 9,469 train + 3,925 validation JPEGs over\n10 ImageNet synset directories."
    },
    "consts": [],
    "doc": {
@@ -2173,7 +2215,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Imagewang 320px \u2014 14,669 train + 3,929 validation JPEGs over\n20 synset directories. The upstream `unsup/` member tree is not\nindexed."
+    "doc": "Imagewang 320px — 14,669 train + 3,929 validation JPEGs over\n20 synset directories. The upstream `unsup/` member tree is not\nindexed."
    },
    "consts": [],
    "doc": {
@@ -2228,7 +2270,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "CUB-200-2011 \u2014 11,788 bird images over 200 `NNN.Name`\nspecies directories. The upstream tar scatters class 187\nunder a top-level `images/` tree; the index covers both\nroots. `train_test_split.txt` is not applied \u2014 partition\nwith `oa.data.random_split`."
+    "doc": "CUB-200-2011 — 11,788 bird images over 200 `NNN.Name`\nspecies directories. The upstream tar scatters class 187\nunder a top-level `images/` tree; the index covers both\nroots. `train_test_split.txt` is not applied — partition\nwith `oa.data.random_split`."
    },
    "consts": [],
    "doc": {
@@ -2283,7 +2325,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "EuroSAT Sentinel-2 land use \u2014 27,000 64x64 JPEGs over 10\nclasses. The upstream dataset ships no official split \u2014\npartition with `oa.data.random_split`."
+    "doc": "EuroSAT Sentinel-2 land use — 27,000 64x64 JPEGs over 10\nclasses. The upstream dataset ships no official split —\npartition with `oa.data.random_split`."
    },
    "consts": [],
    "doc": {
@@ -2364,7 +2406,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Food-101 \u2014 75,750 train + 25,250 test JPEGs over 101 dish\nclasses. The official split is assigned by `meta/{train,test}.txt`."
+    "doc": "Food-101 — 75,750 train + 25,250 test JPEGs over 101 dish\nclasses. The official split is assigned by `meta/{train,test}.txt`."
    },
    "consts": [],
    "doc": {
@@ -2462,7 +2504,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Beans leaf disease \u2014 1,034 train + 133 validation + 128 test\nJPEGs over 3 classes (`angular_leaf_spot`, `bean_rust`, `healthy`)."
+    "doc": "Beans leaf disease — 1,034 train + 133 validation + 128 test\nJPEGs over 3 classes (`angular_leaf_spot`, `bean_rust`, `healthy`)."
    },
    "consts": [],
    "doc": {
@@ -2565,7 +2607,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Describable Textures Dataset \u2014 5,640 JPEGs over 47 texture\nclasses. Splits follow the upstream fold-1 lists\n(`labels/{train,val,test}1.txt`)."
+    "doc": "Describable Textures Dataset — 5,640 JPEGs over 47 texture\nclasses. Splits follow the upstream fold-1 lists\n(`labels/{train,val,test}1.txt`)."
    },
    "consts": [],
    "doc": {
@@ -2621,7 +2663,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Labeled Faces in the Wild (funneled) \u2014 13,233 JPEGs over\n5,749 identity directories. Upstream ships no official\nclassification split \u2014 partition with `oa.data.random_split`."
+    "doc": "Labeled Faces in the Wild (funneled) — 13,233 JPEGs over\n5,749 identity directories. Upstream ships no official\nclassification split — partition with `oa.data.random_split`."
    },
    "consts": [],
    "doc": {
@@ -2676,7 +2718,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "UC Merced land use \u2014 2,100 256x256 aerial TIFFs over 21\nclasses. Upstream ships no official split \u2014 partition with\n`oa.data.random_split`."
+    "doc": "UC Merced land use — 2,100 256x256 aerial TIFFs over 21\nclasses. Upstream ships no official split — partition with\n`oa.data.random_split`."
    },
    "consts": [],
    "doc": {
@@ -2766,7 +2808,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Oxford 102-category flowers \u2014 8,189 photos, official\n`setid.mat` train/validation/test split (1,020/1,020/6,149).\nClass names follow the published Oxford VGG ordering."
+    "doc": "Oxford 102-category flowers — 8,189 photos, official\n`setid.mat` train/validation/test split (1,020/1,020/6,149).\nClass names follow the published Oxford VGG ordering."
    },
    "consts": [],
    "doc": {
@@ -2871,7 +2913,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Places365-standard small (256x256) \u2014 1,821,710 scene photos\nover 365 classes, official train/validation split. The 25 GB\ntar extracts ~1.8M members; indexing stays lazy over the\nextracted paths."
+    "doc": "Places365-standard small (256x256) — 1,821,710 scene photos\nover 365 classes, official train/validation split. The 25 GB\ntar extracts ~1.8M members; indexing stays lazy over the\nextracted paths."
    },
    "consts": [],
    "doc": {
@@ -2960,7 +3002,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Stanford Cars-196 \u2014 16,185 car photos over 196 make/model\nclasses, official train/test split. Classes derive from\n`NNNNN_<Make>_<Model>_<Year>.jpg` filename stems."
+    "doc": "Stanford Cars-196 — 16,185 car photos over 196 make/model\nclasses, official train/test split. Classes derive from\n`NNNNN_<Make>_<Model>_<Year>.jpg` filename stems."
    },
    "consts": [],
    "doc": {
@@ -4018,7 +4060,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Omniglot handwritten characters \u2014 19,280 background +\n13,180 evaluation images over 1,623 classes.\n\nClasses are `<Alphabet>/<character>` pairs; the alphabet name is\nthe prefix of each class name."
+    "doc": "Omniglot handwritten characters — 19,280 background +\n13,180 evaluation images over 1,623 classes.\n\nClasses are `<Alphabet>/<character>` pairs; the alphabet name is\nthe prefix of each class name."
    },
    "doc": {
     "samples": "19,280 train / 13,180 test images",
@@ -7071,16 +7113,16 @@
     "variants": [
      {
       "name": "Train",
-      "doc": "`ImageSets/Main/train.txt` \u2014 2,501 ids.",
+      "doc": "`ImageSets/Main/train.txt` — 2,501 ids.",
       "default": true
      },
      {
       "name": "Validation",
-      "doc": "`ImageSets/Main/val.txt` \u2014 2,510 ids."
+      "doc": "`ImageSets/Main/val.txt` — 2,510 ids."
      },
      {
       "name": "Test",
-      "doc": "`ImageSets/Main/test.txt` \u2014 4,952 ids."
+      "doc": "`ImageSets/Main/test.txt` — 4,952 ids."
      }
     ],
     "dispatch": {
@@ -7144,7 +7186,7 @@
    ],
    "python": {
     "contract": "detection",
-    "doc": "PASCAL VOC 2007 detection \u2014 20 classes, official\nid lists; lazy images plus `[x1,y1,x2,y2,class]` boxes."
+    "doc": "PASCAL VOC 2007 detection — 20 classes, official\nid lists; lazy images plus `[x1,y1,x2,y2,class]` boxes."
    },
    "doc": {
     "samples": "2,501 train / 2,510 val / 4,952 test images",
@@ -7168,12 +7210,12 @@
     "variants": [
      {
       "name": "Train",
-      "doc": "`ImageSets/Main/train.txt` \u2014 5,717 ids.",
+      "doc": "`ImageSets/Main/train.txt` — 5,717 ids.",
       "default": true
      },
      {
       "name": "Validation",
-      "doc": "`ImageSets/Main/val.txt` \u2014 5,823 ids."
+      "doc": "`ImageSets/Main/val.txt` — 5,823 ids."
      }
     ],
     "dispatch": {
@@ -7224,7 +7266,7 @@
    ],
    "python": {
     "contract": "detection",
-    "doc": "PASCAL VOC 2012 detection \u2014 20 classes, official\nid lists; lazy images plus `[x1,y1,x2,y2,class]` boxes. Test\nannotations are eval-server gated and ship no labels."
+    "doc": "PASCAL VOC 2012 detection — 20 classes, official\nid lists; lazy images plus `[x1,y1,x2,y2,class]` boxes. Test\nannotations are eval-server gated and ship no labels."
    },
    "doc": {
     "samples": "5,717 train / 5,823 val images",
@@ -7248,12 +7290,12 @@
     "variants": [
      {
       "name": "Train",
-      "doc": "`training/image_2` \u2014 7,481 labeled images.",
+      "doc": "`training/image_2` — 7,481 labeled images.",
       "default": true
      },
      {
       "name": "Test",
-      "doc": "`testing/image_2` \u2014 7,518 unlabeled images."
+      "doc": "`testing/image_2` — 7,518 unlabeled images."
      }
     ],
     "dispatch": {
@@ -7313,7 +7355,7 @@
    ],
    "python": {
     "contract": "detection",
-    "doc": "KITTI 2D detection \u2014 driving-scene classes, `label_2` records\nwith `DontCare` rows skipped; lazy images plus `[x1,y1,x2,y2,class]`\nboxes. Test ships no labels."
+    "doc": "KITTI 2D detection — driving-scene classes, `label_2` records\nwith `DontCare` rows skipped; lazy images plus `[x1,y1,x2,y2,class]`\nboxes. Test ships no labels."
    },
    "doc": {
     "samples": "7,481 train / 7,518 test images",
@@ -7337,12 +7379,12 @@
     "variants": [
      {
       "name": "Train",
-      "doc": "`train2017` \u2014 118,287 labeled images.",
+      "doc": "`train2017` — 118,287 labeled images.",
       "default": true
      },
      {
       "name": "Validation",
-      "doc": "`val2017` \u2014 5,000 labeled images."
+      "doc": "`val2017` — 5,000 labeled images."
      }
     ],
     "dispatch": {
@@ -7411,7 +7453,7 @@
    ],
    "python": {
     "contract": "detection",
-    "doc": "MS COCO 2017 detection \u2014 80 categories in category-id order,\n`iscrowd` rows skipped; lazy images plus `[x1,y1,x2,y2,class]` boxes."
+    "doc": "MS COCO 2017 detection — 80 categories in category-id order,\n`iscrowd` rows skipped; lazy images plus `[x1,y1,x2,y2,class]` boxes."
    },
    "doc": {
     "samples": "118,287 train / 5,000 val images",
@@ -7435,16 +7477,16 @@
     "variants": [
      {
       "name": "Train",
-      "doc": "`WIDER_train` \u2014 12,880 labeled images.",
+      "doc": "`WIDER_train` — 12,880 labeled images.",
       "default": true
      },
      {
       "name": "Validation",
-      "doc": "`WIDER_val` \u2014 3,226 labeled images."
+      "doc": "`WIDER_val` — 3,226 labeled images."
      },
      {
       "name": "Test",
-      "doc": "`WIDER_test` \u2014 16,097 unlabeled images."
+      "doc": "`WIDER_test` — 16,097 unlabeled images."
      }
     ],
     "dispatch": {
@@ -7527,7 +7569,7 @@
    ],
    "python": {
     "contract": "detection",
-    "doc": "WIDER FACE detection \u2014 single `face` class, `invalid` ground\ntruth rows skipped; lazy images plus `[x1,y1,x2,y2,class]` boxes.\nTest ships a filelist only."
+    "doc": "WIDER FACE detection — single `face` class, `invalid` ground\ntruth rows skipped; lazy images plus `[x1,y1,x2,y2,class]` boxes.\nTest ships a filelist only."
    },
    "doc": {
     "samples": "12,880 train / 3,226 val / 16,097 test images",
@@ -11303,6 +11345,1385 @@
      ]
     }
    ]
+  },
+  {
+   "name": "wine_quality_red",
+   "domain": "tabular",
+   "class": "WineQualityRed",
+   "version": "1.0.0",
+   "license": "CC-BY-4.0",
+   "license_label": "CC BY 4.0",
+   "license_file": "CC-BY-4.0.txt",
+   "upstream": "Cortez et al. / UCI Wine Quality (winequality-red.csv)",
+   "upstream_short": "UCI Wine Quality (DOI 10.24432/C56S3T)",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "normalize",
+     "type": "bool",
+     "generic": "normalize",
+     "default": "true",
+     "doc": "Scale each feature column to `[0, 1]` by its min-max range. Scores stay on the original 0–10 scale."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override; `None` resolves `OA_DATA_DIR`, then the platform\ncache."
+    }
+   ],
+   "consts": [
+    {
+     "name": "FEATURE_COUNT",
+     "type": "usize",
+     "value": "11",
+     "doc": "Number of physicochemical measurements per sample.",
+     "export": false
+    },
+    {
+     "name": "ROW_COUNT",
+     "type": "usize",
+     "value": "1599",
+     "doc": "Number of rows in the upstream file.",
+     "export": false
+    }
+   ],
+   "python": {
+    "contract": "matrix",
+    "feature": "features",
+    "unsplit": true,
+    "doc": "UCI red Wine Quality. features is [1599, 11] f32 and labels holds the original quality scores on a 0–10 scale. The pack has no official splits.",
+    "feature_doc": "Full [1599, 11] f32 feature matrix.",
+    "load_doc": "Fetch, verify, decode, and upload the full dataset. normalize scales feature columns only."
+   },
+   "doc": {
+    "samples": "1,599 unsplit rows",
+    "shape": "`[N, 11]` F32 features + `[N]` F32 quality scores"
+   },
+   "files": [
+    {
+     "name": "winequality-red.csv",
+     "size": 84199,
+     "shake256": "b6a1c41e5437b333279dbd12b7c21b1a6ef33f1b0169b098b1cbdf2388d5aa62",
+     "urls": [
+      "https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-red.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wine_quality_white",
+   "domain": "tabular",
+   "class": "WineQualityWhite",
+   "version": "1.0.0",
+   "license": "CC-BY-4.0",
+   "license_label": "CC BY 4.0",
+   "license_file": "CC-BY-4.0.txt",
+   "upstream": "Cortez et al. / UCI Wine Quality (winequality-white.csv)",
+   "upstream_short": "UCI Wine Quality (DOI 10.24432/C56S3T)",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "normalize",
+     "type": "bool",
+     "generic": "normalize",
+     "default": "true",
+     "doc": "Scale each feature column to `[0, 1]` by its min-max range. Scores stay on the original 0–10 scale."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override; `None` resolves `OA_DATA_DIR`, then the platform\ncache."
+    }
+   ],
+   "consts": [
+    {
+     "name": "FEATURE_COUNT",
+     "type": "usize",
+     "value": "11",
+     "doc": "Number of physicochemical measurements per sample.",
+     "export": false
+    },
+    {
+     "name": "ROW_COUNT",
+     "type": "usize",
+     "value": "4898",
+     "doc": "Number of rows in the upstream file.",
+     "export": false
+    }
+   ],
+   "python": {
+    "contract": "matrix",
+    "feature": "features",
+    "unsplit": true,
+    "doc": "UCI white Wine Quality. features is [4898, 11] f32 and labels holds the original quality scores on a 0–10 scale. The pack has no official splits.",
+    "feature_doc": "Full [4898, 11] f32 feature matrix.",
+    "load_doc": "Fetch, verify, decode, and upload the full dataset. normalize scales feature columns only."
+   },
+   "doc": {
+    "samples": "4,898 unsplit rows",
+    "shape": "`[N, 11]` F32 features + `[N]` F32 quality scores"
+   },
+   "files": [
+    {
+     "name": "winequality-white.csv",
+     "size": 264426,
+     "shake256": "176c43ebd2908f30d33898d2ec395cb8454efb24237501f25869c81c8eb25edd",
+     "urls": [
+      "https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-white.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "spoken_digit",
+   "domain": "audio",
+   "class": "SpokenDigit",
+   "version": "1.0.9",
+   "license": "CC-BY-SA-4.0",
+   "license_label": "CC BY-SA 4.0",
+   "license_file": "provenance.txt",
+   "upstream": "Jakobovski/free-spoken-digit-dataset v1.0.9",
+   "upstream_short": "Free Spoken Digit Dataset v1.0.9",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [
+    {
+     "name": "SAMPLE_RATE",
+     "type": "u32",
+     "value": "8_000",
+     "doc": "Source sample rate in hertz.",
+     "export": false
+    }
+   ],
+   "doc": {
+    "samples": "2,500 clips in the TFDS train split",
+    "shape": "`[N, 1, T]` padded F32 PCM + `[N]` lengths and digit labels + filenames"
+   },
+   "files": [
+    {
+     "name": "free-spoken-digit-dataset-1.0.9.tar.gz",
+     "size": 11975353,
+     "shake256": "652391c07ab382578ee52c43c62ff12c93245c1745d2a1d00447f2796ecc1edd",
+     "urls": [
+      "https://github.com/Jakobovski/free-spoken-digit-dataset/archive/v1.0.9.tar.gz",
+      "https://codeload.github.com/Jakobovski/free-spoken-digit-dataset/tar.gz/refs/tags/v1.0.9"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "billsum",
+   "domain": "text",
+   "class": "BillSum",
+   "version": "3.0.0",
+   "license": "UNSPECIFIED",
+   "license_label": "unspecified",
+   "license_file": "provenance.txt",
+   "upstream": "FiscalNote BillSum v3, canonical TFDS archive",
+   "upstream_short": "FiscalNote / TFDS BillSum v3",
+   "progress": true,
+   "split": {
+    "kind": "enum",
+    "doc": "Official BillSum v3 splits.",
+    "variants": [
+     {
+      "name": "Train",
+      "doc": "US Congressional training split (18,949 rows).",
+      "default": true
+     },
+     {
+      "name": "Test",
+      "doc": "US Congressional test split (3,269 rows)."
+     },
+     {
+      "name": "CaTest",
+      "doc": "California test split (1,237 rows)."
+     }
+    ],
+    "dispatch": {
+     "Train": "Train",
+     "Test": "Test",
+     "Validation": "CaTest"
+    }
+   },
+   "config": [
+    {
+     "name": "count",
+     "type": "Option<usize>",
+     "generic": "count",
+     "default": "None",
+     "doc": "Limit the number of rows read from the start of the split."
+    },
+    {
+     "name": "split",
+     "type": "BillSumSplit",
+     "generic": "split",
+     "default": "BillSumSplit::Train",
+     "doc": "Official BillSum v3 split."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [],
+   "doc": {
+    "samples": "18,949 train / 3,269 test / 1,237 ca_test",
+    "shape": "UTF-8 document, summary, and title; per-sample U8 upload"
+   },
+   "files": [
+    {
+     "name": "billsum_v3.zip",
+     "size": 67260676,
+     "shake256": "bcdf45822d6a26b6d32b2822eb2cfe8a9dcf232538c4e44379c8706cfddbe2e5",
+     "urls": [
+      "https://drive.usercontent.google.com/download?id=1g89WgFHMRbr4QrvA0ngh26PY081Nv3lx&export=download&confirm=t"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "robomimic_ph_lift_low_dim",
+   "domain": "trajectory",
+   "class": "RobomimicPhLiftLowDim",
+   "version": "1.0.1",
+   "license": "MIT",
+   "license_label": "MIT",
+   "license_file": "provenance.txt",
+   "upstream": "ARISE Initiative / Stanford SVL robomimic Lift PH low-dim",
+   "upstream_short": "Stanford CS downloads / TFDS robomimic_ph",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [
+    {
+     "name": "EPISODE_COUNT",
+     "type": "usize",
+     "value": "200",
+     "doc": "Number of lift PH low-dim demonstration episodes.",
+     "export": false
+    },
+    {
+     "name": "OBSERVATION_WIDTH",
+     "type": "usize",
+     "value": "55",
+     "doc": "Flattened low-dim observation columns.",
+     "export": false
+    },
+    {
+     "name": "ACTION_WIDTH",
+     "type": "usize",
+     "value": "7",
+     "doc": "Action columns per step.",
+     "export": false
+    },
+    {
+     "name": "STATE_WIDTH",
+     "type": "usize",
+     "value": "32",
+     "doc": "MuJoCo simulator state columns per step.",
+     "export": false
+    },
+    {
+     "name": "CONFIG_HORIZON",
+     "type": "usize",
+     "value": "400",
+     "doc": "TFDS-configured maximum episode horizon.",
+     "export": false
+    },
+    {
+     "name": "OBSERVATION_FIELDS",
+     "type": "[&str; 11]",
+     "value": "[\"object\", \"robot0_eef_pos\", \"robot0_eef_quat\", \"robot0_eef_vel_ang\", \"robot0_eef_vel_lin\", \"robot0_gripper_qpos\", \"robot0_gripper_qvel\", \"robot0_joint_pos\", \"robot0_joint_pos_cos\", \"robot0_joint_pos_sin\", \"robot0_joint_vel\"]",
+     "doc": "Low-dim observation field names in flattened column order.",
+     "export": false
+    },
+    {
+     "name": "OBSERVATION_WIDTHS",
+     "type": "[usize; 11]",
+     "value": "[10, 3, 4, 3, 3, 2, 2, 7, 7, 7, 7]",
+     "doc": "Column width of each flattened observation field.",
+     "export": false
+    },
+    {
+     "name": "MASK_NAMES",
+     "type": "[&str; 8]",
+     "value": "[\"train\", \"valid\", \"20_percent\", \"20_percent_train\", \"20_percent_valid\", \"50_percent\", \"50_percent_train\", \"50_percent_valid\"]",
+     "doc": "Episode mask names in matrix column order.",
+     "export": false
+    }
+   ],
+   "doc": {
+    "samples": "200 variable-length Lift PH episodes",
+    "shape": "flat `[T, 55]` observations, `[T, 7]` actions, `[T]` rewards/discounts, `[T, 3]` flags, `[T, 32]` states, and `[N]`/mask metadata"
+   },
+   "files": [
+    {
+     "name": "low_dim.hdf5",
+     "size": 18548952,
+     "shake256": "005c32774725a14ea4256d3cc4db49cd9b5d1ac1a7f311a8adc4433890e86346",
+     "urls": [
+      "http://downloads.cs.stanford.edu/downloads/rt_benchmark/lift/ph/low_dim.hdf5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "smartwatch_gestures",
+   "domain": "time_series",
+   "class": "SmartwatchGestures",
+   "version": "1.0.0",
+   "license": "research or academic use only",
+   "license_label": "research or academic use only",
+   "license_file": "provenance.txt",
+   "upstream": "Technologies of Vision (FBK) SmartWatch Gestures dataset",
+   "upstream_short": "tev.fbk.eu / TFDS smartwatch_gestures",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [
+    {
+     "name": "SERIES_WIDTH",
+     "type": "usize",
+     "value": "6",
+     "doc": "Elapsed millisecond clock columns plus three accelerometer channels.",
+     "export": false
+    },
+    {
+     "name": "SEQUENCE_COUNT",
+     "type": "usize",
+     "value": "3_251",
+     "doc": "Number of sequences in the TFDS train split.",
+     "export": false
+    },
+    {
+     "name": "GESTURES",
+     "type": "[&str; 20]",
+     "value": "[\"right\", \"left\", \"up\", \"down\", \"circle-clockwise\", \"circle-counter-clockwise\", \"square-clockwise\", \"square-counter-clockwise\", \"up-left\", \"up-right\", \"right-down\", \"left-down\", \"right-v\", \"left-v\", \"right-^\", \"left-^\", \"left-down-squiggle\", \"right-down-squiggle\", \"right-up-squiggle\", \"left-up-squiggle\"]",
+     "doc": "Gesture labels in TFDS class order; label index `i` names `GESTURES[i]`.",
+     "export": false
+    }
+   ],
+   "doc": {
+    "samples": "3,251 variable-length sequences (64,070 rows)",
+    "shape": "flat `[T, 6]` elapsed-ms/acceleration rows + `[N]` lengths, gestures, participants, attempts"
+   },
+   "files": [
+    {
+     "name": "gestures-dataset.zip",
+     "size": 2156283,
+     "shake256": "a68e1e62c932023a310bd9ed4af26a04418e53990171c7f549a5297c4093445c",
+     "urls": [
+      "https://drive.usercontent.google.com/download?id=1nEs-JlAQv6xpuSIqahTKK68TgK37GirP&export=download&confirm=t"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pneumonia_mnist",
+   "domain": "image",
+   "class": "PneumoniaMnist",
+   "version": "1.0.0",
+   "license": "CC-BY-4.0",
+   "license_label": "CC BY 4.0",
+   "license_file": "CC-BY-4.0.txt",
+   "upstream": "MedMNIST PneumoniaMNIST (Yang et al.), Zenodo record 10519652",
+   "upstream_short": "zenodo.org/records/10519652",
+   "progress": true,
+   "split": {
+    "kind": "enum",
+    "doc": "Official MedMNIST PneumoniaMNIST split selection.",
+    "variants": [
+     {
+      "name": "Train",
+      "doc": "`train_images`/`train_labels` members (4,708 images).",
+      "default": true
+     },
+     {
+      "name": "Validation",
+      "doc": "`val_images`/`val_labels` members (524 images)."
+     },
+     {
+      "name": "Test",
+      "doc": "`test_images`/`test_labels` members (624 images)."
+     }
+    ],
+    "dispatch": {
+     "Train": "Train",
+     "Validation": "Validation",
+     "Test": "Test"
+    }
+   },
+   "config": [
+    {
+     "name": "split",
+     "type": "PneumoniaMnistSplit",
+     "generic": "split",
+     "default": "PneumoniaMnistSplit::Train",
+     "doc": "Which official split to decode."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    },
+    {
+     "name": "normalize",
+     "type": "bool",
+     "generic": "normalize",
+     "default": "true",
+     "doc": "Scale pixels into `[0, 1]`; `false` keeps raw `0..=255` values."
+    }
+   ],
+   "python": {
+    "contract": "matrix",
+    "feature": "images",
+    "doc": "MedMNIST PneumoniaMNIST chest X-rays; see `oads.dataset.MatrixDataset`.",
+    "feature_doc": "Full image matrix on the owning engine; alias of `x`.",
+    "consts": [
+     "NAMES"
+    ]
+   },
+   "consts": [
+    {
+     "name": "NAMES",
+     "type": "[&str; 2]",
+     "value": "[\"Normal\", \"Pneumonia\"]",
+     "doc": "Class names in TFDS label-index order.",
+     "export": false
+    }
+   ],
+   "doc": {
+    "samples": "4,708 train / 524 validation / 624 test",
+    "shape": "`[N, 1, 28, 28]` F32 + `[N]` labels"
+   },
+   "files": [
+    {
+     "name": "pneumoniamnist.npz",
+     "size": 4170669,
+     "shake256": "a27a16100d3e366441a427917e0c57ca97cbfdce370c965611551af10833232b",
+     "urls": [
+      "https://zenodo.org/records/10519652/files/pneumoniamnist.npz"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "penguins",
+   "domain": "tabular",
+   "class": "Penguins",
+   "version": "1.0.0",
+   "license": "CC0-1.0",
+   "license_label": "CC0 1.0",
+   "license_file": "CC0-1.0.txt",
+   "upstream": "Palmer Penguins (Horst, Hill & Gorman), TFDS `penguins/processed`",
+   "upstream_short": "allisonhorst.github.io/palmerpenguins",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "consts": [
+    {
+     "name": "SPECIES",
+     "type": "[&str; 3]",
+     "value": "[\"Adelie\", \"Chinstrap\", \"Gentoo\"]",
+     "doc": "Species names in TFDS label-index order; label index `i` names `SPECIES[i]`.",
+     "export": true
+    },
+    {
+     "name": "FEATURE_COUNT",
+     "type": "usize",
+     "value": "4",
+     "doc": "Culmen length/depth, flipper length, and body mass columns.",
+     "export": false
+    }
+   ],
+   "python": {
+    "contract": "matrix",
+    "feature": "features",
+    "unsplit": true,
+    "doc": "Palmer Penguins processed feature table; see `oads.dataset.MatrixDataset`.\n\nfeatures is [334, 4] f32 (min-max normalized culmen length/depth,\nflipper length, body mass) and labels is [334] f32 species indices\ninto SPECIES. The pack carries all 334 rows unsplit; partition with\noa.data.random_split.",
+    "feature_doc": "Full [334, 4] f32 feature matrix; alias of `x`.",
+    "load_doc": "Fetch, verify, decode, and upload all 334 rows.\n\nprogress=True renders the download bar.",
+    "consts": [
+     "SPECIES"
+    ]
+   },
+   "doc": {
+    "samples": "334 rows",
+    "shape": "`[334, 4]` F32 features + `[334]` F32 species labels"
+   },
+   "files": [
+    {
+     "name": "penguins_processed.csv",
+     "size": 25648,
+     "shake256": "bcbad55128ea22cb1093bc2effc364d6b27b4c6eb44e5afd521094c2facc6211",
+     "urls": [
+      "https://storage.googleapis.com/download.tensorflow.org/data/palmer_penguins/penguins_processed.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cmaterdb",
+   "domain": "image",
+   "class": "Cmaterdb",
+   "version": "1.0.0",
+   "license": "CC-BY-4.0",
+   "license_label": "CC BY 4.0",
+   "license_file": "CC-BY-4.0.txt",
+   "upstream": "CMATERdb handwritten Indic numerals (prabhuomkar mirror), TFDS `cmaterdb`",
+   "upstream_short": "github.com/prabhuomkar/CMATERdb",
+   "progress": true,
+   "split": {
+    "kind": "enum",
+    "doc": "Official CMATERdb split selection.",
+    "variants": [
+     {
+      "name": "Train",
+      "doc": "Training npz (5,000 Bangla / 2,500 Devanagari / 2,500 Telugu images).",
+      "default": true
+     },
+     {
+      "name": "Test",
+      "doc": "Testing npz (1,000 Bangla / 500 Devanagari / 500 Telugu images)."
+     }
+    ],
+    "dispatch": {
+     "Train": "Train",
+     "Test": "Test"
+    }
+   },
+   "config": [
+    {
+     "name": "split",
+     "type": "CmaterdbSplit",
+     "generic": "split",
+     "default": "CmaterdbSplit::Train",
+     "doc": "Which official split to decode."
+    },
+    {
+     "name": "script",
+     "type": "super::CmaterdbScript",
+     "generic": null,
+     "dispatch": "crate::image::cmaterdb::CmaterdbScript::Bangla",
+     "default": "super::CmaterdbScript::Bangla",
+     "doc": "Indic script to decode; see [`CmaterdbScript`][super::CmaterdbScript]."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    },
+    {
+     "name": "normalize",
+     "type": "bool",
+     "generic": "normalize",
+     "default": "true",
+     "doc": "Scale pixels into `[0, 1]`; `false` keeps raw `0..=255` values."
+    }
+   ],
+   "python": {
+    "contract": "matrix",
+    "feature": "images",
+    "doc": "CMATERdb handwritten Indic numerals; see `oads.dataset.MatrixDataset`.",
+    "feature_doc": "Full image matrix on the owning engine; alias of `x`."
+   },
+   "doc": {
+    "samples": "5,000 train / 1,000 test (Bangla)",
+    "shape": "`[N, 3, 32, 32]` F32"
+   },
+   "files": [
+    {
+     "name": "bangla-numerals/training-images.npz",
+     "size": 489289,
+     "shake256": "bd5dd12a5c845f1a24eae7d8d07dcb2722e51bb064947de99b97d76df0a77879",
+     "urls": [
+      "https://raw.githubusercontent.com/prabhuomkar/CMATERdb/master/datasets/bangla-numerals/training-images.npz"
+     ]
+    },
+    {
+     "name": "bangla-numerals/testing-images.npz",
+     "size": 98295,
+     "shake256": "a6e37c3b6d0aabe1200338bc1cb81fce52a2bf6bc67e312a665bad876ab5ce47",
+     "urls": [
+      "https://raw.githubusercontent.com/prabhuomkar/CMATERdb/master/datasets/bangla-numerals/testing-images.npz"
+     ]
+    },
+    {
+     "name": "devanagari-numerals/training-images.npz",
+     "size": 234882,
+     "shake256": "00262f3b68bb011a3aad185fe3da4de55e2904cb321702a46b2b09d96195f49e",
+     "urls": [
+      "https://raw.githubusercontent.com/prabhuomkar/CMATERdb/master/datasets/devanagari-numerals/training-images.npz"
+     ]
+    },
+    {
+     "name": "devanagari-numerals/testing-images.npz",
+     "size": 47017,
+     "shake256": "68fd6e5231b628635b7c4d8496572f9213aa1497cf3932d2a3f6026a207993ea",
+     "urls": [
+      "https://raw.githubusercontent.com/prabhuomkar/CMATERdb/master/datasets/devanagari-numerals/testing-images.npz"
+     ]
+    },
+    {
+     "name": "telugu-numerals/training-images.npz",
+     "size": 241764,
+     "shake256": "7f54159ce8cbc75b04cf07094628b53a054e9e0cf355dfba4504aed880dde4b4",
+     "urls": [
+      "https://raw.githubusercontent.com/prabhuomkar/CMATERdb/master/datasets/telugu-numerals/training-images.npz"
+     ]
+    },
+    {
+     "name": "telugu-numerals/testing-images.npz",
+     "size": 48946,
+     "shake256": "8e4826b636a98c3781972135f3eee39730a3e87ab109f9de241bcf0c9f6041ce",
+     "urls": [
+      "https://raw.githubusercontent.com/prabhuomkar/CMATERdb/master/datasets/telugu-numerals/testing-images.npz"
+     ]
+    }
+   ],
+   "extra_exports": [
+    "CmaterdbScript"
+   ]
+  },
+  {
+   "name": "bccd",
+   "domain": "image",
+   "class": "Bccd",
+   "version": "1.0.0",
+   "license": "MIT",
+   "license_label": "MIT",
+   "license_file": "MIT.txt",
+   "upstream": "BCCD blood-cell detection (Shenggan/BCCD_Dataset v1.0), TFDS `bccd`",
+   "upstream_short": "github.com/Shenggan/BCCD_Dataset",
+   "progress": true,
+   "split": {
+    "kind": "enum",
+    "doc": "Official BCCD split list selection.",
+    "variants": [
+     {
+      "name": "Train",
+      "doc": "`ImageSets/Main/train.txt` — 205 images.",
+      "default": true
+     },
+     {
+      "name": "Test",
+      "doc": "`ImageSets/Main/test.txt` — 72 images."
+     }
+    ],
+    "dispatch": {
+     "Train": "Train",
+     "Test": "Test"
+    }
+   },
+   "config": [
+    {
+     "name": "split",
+     "type": "BccdSplit",
+     "generic": "split",
+     "default": "BccdSplit::Train",
+     "doc": "Which official split list to index."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "detection": {
+    "labels": "custom",
+    "roots": {
+     "Train": "BCCD_Dataset-1.0/BCCD",
+     "Test": "BCCD_Dataset-1.0/BCCD"
+    }
+   },
+   "files": [
+    {
+     "name": "BCCD_Dataset-1.0.zip",
+     "size": 7875205,
+     "shake256": "e60364277c0d34fb4b7c7c1fba740728e750b12a8b1dc59b8e16dd6eed0f7559",
+     "urls": [
+      "https://github.com/Shenggan/BCCD_Dataset/archive/v1.0.zip"
+     ]
+    }
+   ],
+   "python": {
+    "contract": "detection",
+    "doc": "BCCD blood-cell detection — RBC/WBC/Platelets, official\nid lists; lazy images plus `[x1,y1,x2,y2,class]` boxes."
+   },
+   "doc": {
+    "samples": "205 train / 72 test images",
+    "shape": "`[T, 5]` F32 boxes + lazy `[3, H, W]` images"
+   }
+  },
+  {
+   "name": "tf_flowers",
+   "domain": "image",
+   "class": "TfFlowers",
+   "version": "3.0.1",
+   "license": "CC-BY-2.0",
+   "license_label": "CC BY 2.0",
+   "license_file": "CC-BY-2.0.txt",
+   "upstream": "TensorFlow flower_photos (Flickr CC images), TFDS `tf_flowers`",
+   "upstream_short": "download.tensorflow.org/example_images",
+   "progress": true,
+   "split": null,
+   "imagefolder": {
+    "labels": "classdirs",
+    "roots": {
+     "_": "flower_photos"
+    }
+   },
+   "config": [
+    {
+     "name": "size",
+     "type": "Option<(u32, u32)>",
+     "generic": null,
+     "dispatch": "None",
+     "default": "None",
+     "doc": "Resize each decoded image to `(width, height)` via bilinear\nsampling; `None` keeps the native extent per sample."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "files": [
+    {
+     "name": "flower_photos.tgz",
+     "size": 228813984,
+     "shake256": "7fe1d4b7c41311c9d7944395157e7b377fa7564753f3a9766637a0bfa8619f41",
+     "urls": [
+      "http://download.tensorflow.org/example_images/flower_photos.tgz",
+      "https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz"
+     ]
+    }
+   ],
+   "python": {
+    "contract": "imagefolder",
+    "doc": "TensorFlow flower_photos — 5 classes, lazy\n`[3, H, W]` images with class-dir labels."
+   },
+   "doc": {
+    "samples": "3,670 images (5 classes)",
+    "shape": "lazy `[1, 3, H, W]` images + `[N]` labels"
+   },
+   "consts": [
+    {
+     "name": "CLASSES",
+     "type": "[&str; 5]",
+     "value": "[\"daisy\", \"dandelion\", \"roses\", \"sunflowers\", \"tulips\"]",
+     "export": false,
+     "doc": "Class names in class-dir order; label index `i` names `CLASSES[i]`."
+    }
+   ]
+  },
+  {
+   "name": "malaria",
+   "domain": "image",
+   "class": "Malaria",
+   "version": "1.0.0",
+   "license": "PUBLIC-DOMAIN",
+   "license_label": "public domain",
+   "license_file": "public-domain.txt",
+   "upstream": "NIH/NLM segmented cell images (Rajaraman et al.), TFDS `malaria`",
+   "upstream_short": "lhncbc.nlm.nih.gov/publication/pub9932",
+   "progress": true,
+   "split": null,
+   "imagefolder": {
+    "labels": "classdirs",
+    "roots": {
+     "_": "cell_images"
+    }
+   },
+   "config": [
+    {
+     "name": "size",
+     "type": "Option<(u32, u32)>",
+     "generic": null,
+     "dispatch": "None",
+     "default": "None",
+     "doc": "Resize each decoded image to `(width, height)` via bilinear\nsampling; `None` keeps the native extent per sample."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "consts": [
+    {
+     "name": "CLASSES",
+     "type": "[&str; 2]",
+     "value": "[\"Parasitized\", \"Uninfected\"]",
+     "export": false,
+     "doc": "Class names in class-dir order; label index `i` names `CLASSES[i]`."
+    }
+   ],
+   "files": [
+    {
+     "name": "cell_images.zip",
+     "size": 353452851,
+     "shake256": "6de32e0b50bacaeb19027affb69499f7f8a68d174719589f37384ff70c3a7f4d",
+     "urls": [
+      "https://data.lhncbc.nlm.nih.gov/public/Malaria/cell_images.zip"
+     ]
+    }
+   ],
+   "python": {
+    "contract": "imagefolder",
+    "doc": "NIH malaria cell images — Parasitized/Uninfected,\nlazy `[3, H, W]` decode with class-dir labels."
+   },
+   "doc": {
+    "samples": "27,558 images (2 classes)",
+    "shape": "lazy `[1, 3, H, W]` images + `[N]` labels"
+   }
+  },
+  {
+   "name": "colorectal_histology",
+   "domain": "image",
+   "class": "ColorectalHistology",
+   "version": "2.0.0",
+   "license": "CC-BY-4.0",
+   "license_label": "CC BY 4.0",
+   "license_file": "CC-BY-4.0.txt",
+   "upstream": "Kather et al. colorectal cancer texture tiles, Zenodo 53169, TFDS `colorectal_histology`",
+   "upstream_short": "zenodo.org/records/53169",
+   "progress": true,
+   "split": null,
+   "imagefolder": {
+    "labels": "classdirs",
+    "roots": {
+     "_": "Kather_texture_2016_image_tiles_5000"
+    }
+   },
+   "config": [
+    {
+     "name": "size",
+     "type": "Option<(u32, u32)>",
+     "generic": null,
+     "dispatch": "None",
+     "default": "None",
+     "doc": "Resize each decoded image to `(width, height)` via bilinear\nsampling; `None` keeps the native extent per sample."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "consts": [
+    {
+     "name": "CLASSES",
+     "type": "[&str; 8]",
+     "value": "[\"01_TUMOR\", \"02_STROMA\", \"03_COMPLEX\", \"04_LYMPHO\", \"05_DEBRIS\", \"06_MUCOSA\", \"07_ADIPOSE\", \"08_EMPTY\"]",
+     "export": false,
+     "doc": "Class names in class-dir order; label index `i` names `CLASSES[i]`."
+    }
+   ],
+   "files": [
+    {
+     "name": "Kather_texture_2016_image_tiles_5000.zip",
+     "size": 258098431,
+     "shake256": "a95840672100592422c51e09c0a3d81b2bbfbe3a0d5794980aac9ca71a07d75d",
+     "urls": [
+      "https://zenodo.org/records/53169/files/Kather_texture_2016_image_tiles_5000.zip",
+      "https://zenodo.org/record/53169/files/Kather_texture_2016_image_tiles_5000.zip"
+     ]
+    }
+   ],
+   "python": {
+    "contract": "imagefolder",
+    "doc": "Colorectal histology texture tiles — 8 classes,\nlazy `[3, H, W]` decode with class-dir labels."
+   },
+   "doc": {
+    "samples": "5,000 images (8 classes)",
+    "shape": "lazy `[1, 3, H, W]` images + `[N]` labels"
+   }
+  },
+  {
+   "name": "esc50",
+   "domain": "audio",
+   "class": "Esc50",
+   "version": "1.0.0",
+   "license": "CC-BY-NC-3.0",
+   "license_label": "CC BY-NC 3.0",
+   "license_file": "CC-BY-NC-3.0.txt",
+   "upstream": "ESC-50 environmental sounds (Piczak, ACM MM 2015), GitHub @33c8ce9",
+   "upstream_short": "github.com/karolpiczak/ESC-50",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "files": [
+    {
+     "name": "ESC-50-33c8ce9.zip",
+     "size": 645832161,
+     "shake256": "aed947eb3ba40382598efe60b4fe81ccdc01139f6f0bc459875dc4cb3f833389",
+     "urls": [
+      "https://github.com/karolpiczak/ESC-50/archive/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6.zip",
+      "https://codeload.github.com/karolpiczak/ESC-50/zip/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6"
+     ]
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "doc": {
+    "samples": "2,000 clips (50 classes x 40, official 5 folds)",
+    "shape": "lazy `[1, T]` F32 mono 44.1 kHz waveform + `[N]` labels/folds"
+   }
+  },
+  {
+   "name": "efron_morris75",
+   "domain": "tabular",
+   "class": "EfronMorris75",
+   "version": "1.0.0",
+   "license": "unspecified",
+   "license_label": "unspecified",
+   "license_file": "provenance.txt",
+   "upstream": "Efron & Morris 1975 baseball batting table (pymc-examples mirror)",
+   "upstream_short": "pymc-devs/pymc-examples",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "files": [
+    {
+     "name": "efron-morris-75-data.tsv",
+     "size": 1008,
+     "shake256": "74eae357585db7b6f53f9145f8ba99fbbaebe62722cdb30cd30531152915cacd",
+     "urls": [
+      "https://raw.githubusercontent.com/pymc-devs/pymc-examples/main/examples/data/efron-morris-75-data.tsv",
+      "https://raw.githubusercontent.com/pymc-devs/pymc-examples/3bbc6e0dd3e2d3e1d146e57a310f7fe560ce5070/examples/data/efron-morris-75-data.tsv"
+     ]
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "doc": {
+    "samples": "18 players",
+    "shape": "`[18, 8]` F32 numeric fields + player names"
+   }
+  },
+  {
+   "name": "web_questions",
+   "domain": "text",
+   "class": "WebQuestions",
+   "version": "1.0.0",
+   "license": "CC-BY-4.0",
+   "license_label": "CC BY 4.0",
+   "license_file": "CC-BY-4.0.txt",
+   "upstream": "WebQuestions semantic-parsing QA (Berant et al. 2013), CodaLab bundles",
+   "upstream_short": "worksheets.codalab.org",
+   "progress": true,
+   "split": {
+    "kind": "enum",
+    "doc": "Split member selection.",
+    "variants": [
+     {
+      "name": "Train",
+      "doc": "`webquestions.train` member (3,778 rows).",
+      "default": true
+     },
+     {
+      "name": "Test",
+      "doc": "`webquestions.test` member (2,032 rows)."
+     }
+    ],
+    "dispatch": {
+     "Train": "Train",
+     "Test": "Test"
+    }
+   },
+   "config": [
+    {
+     "name": "split",
+     "type": "WebQuestionsSplit",
+     "generic": "split",
+     "default": "WebQuestionsSplit::Train",
+     "doc": "Split member selection."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "files": [
+    {
+     "name": "webquestions.train",
+     "size": 825320,
+     "shake256": "35cf9dc6f991d17aed90372178f83f8955e6dfed77663a73ca7aa8ce5b69cf47",
+     "urls": [
+      "https://worksheets.codalab.org/rest/bundles/0x4a763f8cde224c2da592b75f29e2f5c2/contents/blob/"
+     ]
+    },
+    {
+     "name": "webquestions.test",
+     "size": 447645,
+     "shake256": "cf7e60fb21354079cfd6cb713e3b95fc42620c31aec8873396fccaf36e35e587",
+     "urls": [
+      "https://worksheets.codalab.org/rest/bundles/0xe7bac352fce7448c9ef238fb0a297ec2/contents/blob/"
+     ]
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "doc": {
+    "samples": "3,778 train / 2,032 test QA rows",
+    "shape": "`[N, K_i]` F32 byte matrices over `utterance`, `targetValue`, `url` fields"
+   }
+  },
+  {
+   "name": "definite_pronoun_resolution",
+   "domain": "text",
+   "class": "DefinitePronounResolution",
+   "version": "1.1.0",
+   "license": "unspecified",
+   "license_label": "unspecified",
+   "license_file": "provenance.txt",
+   "upstream": "Definite Pronoun Resolution (Rahman & Ng, EMNLP 2012), HF datasets S3",
+   "upstream_short": "datasets.huggingface.co S3",
+   "progress": true,
+   "split": {
+    "kind": "enum",
+    "doc": "Split member selection.",
+    "variants": [
+     {
+      "name": "Train",
+      "doc": "`train.c.txt` member (1,322 records).",
+      "default": true
+     },
+     {
+      "name": "Test",
+      "doc": "`test.c.txt` member (564 records)."
+     }
+    ],
+    "dispatch": {
+     "Train": "Train",
+     "Test": "Test"
+    }
+   },
+   "config": [
+    {
+     "name": "split",
+     "type": "DefinitePronounResolutionSplit",
+     "generic": "split",
+     "default": "DefinitePronounResolutionSplit::Train",
+     "doc": "Split member selection."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "files": [
+    {
+     "name": "train.c.txt",
+     "size": 160408,
+     "shake256": "b38ce9a16f4249be72b336e76cd442131d208d5bb36daf0a8da8dda9c28d8ffc",
+     "urls": [
+      "https://s3.amazonaws.com/datasets.huggingface.co/definite_pronoun_resolution/train.c.txt"
+     ]
+    },
+    {
+     "name": "test.c.txt",
+     "size": 67044,
+     "shake256": "99892f97d98da1af223ad5828f48c78f8fbffe6b44315e69bbc0d93e8d20f38e",
+     "urls": [
+      "https://s3.amazonaws.com/datasets.huggingface.co/definite_pronoun_resolution/test.c.txt"
+     ]
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "doc": {
+    "samples": "1,322 train / 564 test records",
+    "shape": "`[N, K_i]` F32 byte matrices over `sentence`/`pronoun`/two `candidates` + `[N]` labels"
+   }
+  },
+  {
+   "name": "ravdess_speech",
+   "domain": "audio",
+   "class": "RavdessSpeech",
+   "version": "1.0.0",
+   "license": "CC-BY-NC-SA-4.0",
+   "license_label": "CC BY-NC-SA 4.0",
+   "license_file": "CC-BY-NC-SA-4.0.txt",
+   "upstream": "RAVDESS speech audio (Livingstone & Russo 2018), Zenodo 1188976",
+   "upstream_short": "zenodo.org/records/1188976",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "files": [
+    {
+     "name": "Audio_Speech_Actors_01-24.zip",
+     "size": 208468073,
+     "shake256": "04fb37b4caa1fb916caa1ccfb0933db23d2c31840892e38f42bab3b9da12cc7e",
+     "urls": [
+      "https://zenodo.org/api/records/1188976/files/Audio_Speech_Actors_01-24.zip/content",
+      "https://zenodo.org/records/1188976/files/Audio_Speech_Actors_01-24.zip?download=1"
+     ]
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "doc": {
+    "samples": "1,440 clips (24 actors x 60, 8 emotions)",
+    "shape": "lazy `[1, T]` F32 mono 48 kHz waveform + `[N]` emotions/actors/lengths"
+   }
+  },
+  {
+   "name": "math_qa",
+   "domain": "text",
+   "class": "MathQa",
+   "version": "1.0.0",
+   "license": "unspecified",
+   "license_label": "unspecified",
+   "license_file": "provenance.txt",
+   "upstream": "MathQA math word problems (AQUA-RAT, Amini et al. 2019)",
+   "upstream_short": "math-qa.github.io",
+   "progress": true,
+   "split": {
+    "kind": "enum",
+    "doc": "Split member selection inside `MathQA.zip`.",
+    "variants": [
+     {
+      "name": "Train",
+      "doc": "`train.json` member (29,837 problems).",
+      "default": true
+     },
+     {
+      "name": "Validation",
+      "doc": "`dev.json` member (4,475 problems)."
+     },
+     {
+      "name": "Test",
+      "doc": "`test.json` member (2,985 problems)."
+     }
+    ],
+    "dispatch": {
+     "Train": "Train",
+     "Validation": "Validation",
+     "Test": "Test"
+    }
+   },
+   "config": [
+    {
+     "name": "split",
+     "type": "MathQaSplit",
+     "generic": "split",
+     "default": "MathQaSplit::Train",
+     "doc": "Split member selection."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "files": [
+    {
+     "name": "MathQA.zip",
+     "size": 7302821,
+     "shake256": "5e6a9eabec6a4076f2a5b6a2479bb836057caefe074e0ef86ca684421bf3377e",
+     "urls": [
+      "https://math-qa.github.io/data/MathQA.zip"
+     ]
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "doc": {
+    "samples": "29,837 train / 4,475 validation / 2,985 test problems",
+    "shape": "`[N, K_i]` F32 byte matrices over 6 text fields + `[N]` labels (a-e)"
+   }
+  },
+  {
+   "name": "e2e_cleaned",
+   "domain": "text",
+   "class": "E2eCleaned",
+   "version": "1.0.0",
+   "license": "CC-BY-SA-4.0",
+   "license_label": "CC BY-SA 4.0",
+   "license_file": "CC-BY-SA-4.0.txt",
+   "upstream": "E2E NLG cleaned corpus (Dusek et al. 2019), e2e-cleaning repo",
+   "upstream_short": "github.com/tuetschek/e2e-cleaning",
+   "progress": true,
+   "split": {
+    "kind": "enum",
+    "doc": "Split member selection.",
+    "variants": [
+     {
+      "name": "Train",
+      "doc": "`train-fixed.no-ol.csv` member (33,525 rows).",
+      "default": true
+     },
+     {
+      "name": "Validation",
+      "doc": "`devel-fixed.no-ol.csv` member (4,299 rows)."
+     },
+     {
+      "name": "Test",
+      "doc": "`test-fixed.csv` member (4,693 rows)."
+     }
+    ],
+    "dispatch": {
+     "Train": "Train",
+     "Validation": "Validation",
+     "Test": "Test"
+    }
+   },
+   "config": [
+    {
+     "name": "split",
+     "type": "E2eCleanedSplit",
+     "generic": "split",
+     "default": "E2eCleanedSplit::Train",
+     "doc": "Split member selection."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "files": [
+    {
+     "name": "train-fixed.no-ol.csv",
+     "size": 11100744,
+     "shake256": "570a435c4b1d5f88485d19b8f7b4a49c861a46212918dc086fc51d5535e09517",
+     "urls": [
+      "https://github.com/tuetschek/e2e-cleaning/raw/master/cleaned-data/train-fixed.no-ol.csv"
+     ]
+    },
+    {
+     "name": "devel-fixed.no-ol.csv",
+     "size": 1581285,
+     "shake256": "13c8f3b656d56d45a3c484d7d1f8cd8c44f5bbea301c9e411b1da180f5a7bbde",
+     "urls": [
+      "https://github.com/tuetschek/e2e-cleaning/raw/master/cleaned-data/devel-fixed.no-ol.csv"
+     ]
+    },
+    {
+     "name": "test-fixed.csv",
+     "size": 1915378,
+     "shake256": "81f7c11910e0a433cbd5edc1ab146a85b853b3ade15deeb688461c3fb8de39dc",
+     "urls": [
+      "https://github.com/tuetschek/e2e-cleaning/raw/master/cleaned-data/test-fixed.csv"
+     ]
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "doc": {
+    "samples": "33,525 train / 4,299 validation / 4,693 test MR-text rows",
+    "shape": "`[N, K_i]` F32 byte matrices over `mr`/`ref`/`orig_mr` + `[N]` fixed flags"
+   }
   }
  ]
 }

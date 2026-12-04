@@ -1,0 +1,12 @@
+TensorFlow flower_photos (flower_photos.tgz)
+
+Source: http://download.tensorflow.org/example_images/flower_photos.tgz
+Upstream: Creative Commons licensed Flickr photographs distributed
+by the TensorFlow team; TFDS builder tf_flowers 3.0.1.
+
+3,670 JPEGs in five class directories — daisy 633, dandelion 898,
+roses 641, sunflowers 699, tulips 799 — plus LICENSE.txt listing
+per-image photographer credits (preserved inside the archive).
+
+License: CC BY 2.0 per the bundled LICENSE.txt; the attached
+CC-BY-2.0.txt reproduces the license text.

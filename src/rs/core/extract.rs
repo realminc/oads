@@ -464,7 +464,32 @@ pub(crate) fn walk_zip_file(
 /// unsupported compression methods, or a written size that disagrees with
 /// the central directory.
 pub(crate) fn extract_zip_member_to_file(path: &Path, name: &str, out: &Path) -> Result<()> {
-	use std::io::{Seek, SeekFrom, Write};
+	use std::io::Write;
+
+	with_zip_member_reader(path, name, |reader, expected| {
+		let mut writer = std::io::BufWriter::new(
+			File::create(out).map_err(|error| Error::io("create extracted member", error))?,
+		);
+		let written = std::io::copy(reader, &mut writer)
+			.map_err(|error| Error::io("write extracted zip member", error))?;
+		writer
+			.flush()
+			.map_err(|error| Error::io("finish extracted member", error))?;
+		if written != expected {
+			return Err(Error::data_loss("zip member size disagrees"));
+		}
+		Ok(())
+	})
+}
+
+/// Open one named ZIP member as a bounded compressed stream. The consumer
+/// receives the declared uncompressed size and may read only a prefix.
+pub(crate) fn with_zip_member_reader<T>(
+	path: &Path,
+	name: &str,
+	read: impl FnOnce(&mut dyn std::io::Read, u64) -> Result<T>,
+) -> Result<T> {
+	use std::io::{Seek, SeekFrom};
 
 	let mut file = File::open(path).map_err(|error| Error::io("open zip archive", error))?;
 	let entry = zip_entries(&mut file)?
@@ -475,31 +500,14 @@ pub(crate) fn extract_zip_member_to_file(path: &Path, name: &str, out: &Path) ->
 	file
 		.seek(SeekFrom::Start(data_start))
 		.map_err(|error| Error::io("seek zip member data", error))?;
-	let mut writer = std::io::BufWriter::new(
-		File::create(out).map_err(|error| Error::io("create extracted member", error))?,
-	);
 	let mut limited = std::io::Read::take(&mut file, entry.compressed);
-	let written = match entry.method {
-		0 => std::io::copy(&mut limited, &mut writer)
-			.map_err(|error| Error::io("copy stored zip member", error))?,
-		8 => {
-			let mut decoder = DeflateDecoder::new(&mut limited);
-			std::io::copy(&mut decoder, &mut writer)
-				.map_err(|error| Error::io("decompress zip member", error))?
-		}
-		other => {
-			return Err(Error::data_loss(format!(
-				"zip member uses unsupported compression method {other}"
-			)));
-		}
-	};
-	writer
-		.flush()
-		.map_err(|error| Error::io("finish extracted member", error))?;
-	if written != entry.expected {
-		return Err(Error::data_loss("zip member size disagrees"));
+	match entry.method {
+		0 => read(&mut limited, entry.expected),
+		8 => read(&mut DeflateDecoder::new(limited), entry.expected),
+		other => Err(Error::data_loss(format!(
+			"zip member uses unsupported compression method {other}"
+		))),
 	}
-	Ok(())
 }
 
 /// One central-directory record of a zip archive.

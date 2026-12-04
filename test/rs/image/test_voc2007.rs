@@ -28,21 +28,27 @@ fn voc2007_indexes_and_decodes_lazily() -> oa::Result<()> {
 	assert_eq!(dataset.classes().len(), 20);
 	assert_eq!(dataset.classes()[0], "aeroplane");
 
+	// Official train list starts with 000012. Its XML records a 500×333
+	// image and one car box at [156, 97, 351, 270].
+	assert!(dataset.path(0)?.ends_with("000012.jpg"));
 	let sample = dataset.get_sample(0)?;
-	assert_eq!(sample.x.shape().len(), 3);
-	assert_eq!(sample.x.shape()[0], 3);
-	let y_mat = sample.y.expect("detection labels");
-	assert_eq!(y_mat.shape()[1], 5);
-	// Box columns are [x1, y1, x2, y2, class] in pixel space.
-	let y = y_mat.read::<f32>()?;
-	assert!(y.chunks(5).all(|b| b[2] >= b[0] && b[3] >= b[1]));
-	assert!(
-		y.chunks(5)
-			.all(|b| (0.0..20.0).contains(&b[4]) && b[4].fract() == 0.0)
-	);
+	assert_eq!(sample.x.shape(), &[3, 333, 500]);
+	let boxes = sample.y.expect("detection labels");
+	assert_eq!(boxes.shape(), &[1, 5]);
+	assert_eq!(&dataset.classes()[6], "car");
+	assert_eq!(boxes.read::<f32>()?, vec![156.0, 97.0, 351.0, 270.0, 6.0]);
 
-	// Every image in the official train list indexes; test split is larger.
 	let last = dataset.get_sample(2_500)?;
 	assert_eq!(last.y.expect("detection labels").shape()[1], 5);
+	for invalid in [-1, dataset.len()] {
+		assert_eq!(
+			dataset
+				.boxes_at(invalid)
+				.err()
+				.expect("invalid index")
+				.kind(),
+			oa::ErrorKind::OutOfRange,
+		);
+	}
 	Ok(())
 }

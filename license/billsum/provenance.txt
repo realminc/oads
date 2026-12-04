@@ -1,0 +1,7 @@
+BillSum v3, Anastassia Kornilova and Vladimir Eidelman (2019), FiscalNote.
+https://github.com/FiscalNote/BillSum
+https://www.tensorflow.org/datasets/catalog/billsum
+The publisher repository and the pinned archive README provide no explicit
+dataset license. The manifest records UNSPECIFIED. OADS fetches the original
+TFDS archive from Google Drive with the upstream checksum. The payload is
+held in the local pack cache.

@@ -123,11 +123,11 @@ impl super::Omniglot {
 /// `config.size` when set. `labels()` is the resident `[N]` F32 class
 /// index matrix into [`classes`](Self::classes).
 pub struct Omniglot {
-	paths: Vec<PathBuf>,
-	labels: Matrix,
-	classes: Vec<String>,
-	size: Option<(u32, u32)>,
-	engine: Runtime,
+	pub(crate) paths: Vec<PathBuf>,
+	pub(crate) labels: Matrix,
+	pub(crate) classes: Vec<String>,
+	pub(crate) size: Option<(u32, u32)>,
+	pub(crate) engine: Runtime,
 }
 
 impl Omniglot {

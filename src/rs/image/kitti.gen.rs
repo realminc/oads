@@ -170,9 +170,10 @@ impl Kitti {
 		config: &KittiConfig,
 		progress: &mut impl FnMut(FetchProgress) -> bool,
 	) -> Result<Self> {
-		let decoded = Self::decode_with_progress(config, progress)?;
-		let boxes = decoded.upload("boxes", engine)?;
-		let index = Self::index_of(config, &Self::extracted_dir(config)?)?;
+		let extracted = Self::materialize(config, progress)?;
+		let index = Self::index_of(config, &extracted)?;
+		let data = index.boxes()?;
+		let boxes = Matrix::new_from_slice_on(engine, data.shape, &data.values)?;
 		let offsets = index.offsets();
 		Ok(Self {
 			paths: index.paths,
@@ -230,24 +231,13 @@ impl Kitti {
 	/// Returns `out_of_range` for an out-of-range index and the
 	/// matrix slice error for the span.
 	pub fn boxes_at(&self, index: i64) -> Result<Matrix> {
+		self.path(index)?;
 		let start = self.offsets[index as usize];
 		let end = self.offsets[index as usize + 1];
 		if start == end {
 			return Matrix::new_from_f32_on(&self.engine, [0, 5], &[]);
 		}
 		matrix::slice(&self.boxes, 0, start, end)
-	}
-
-	fn pack_dir(config: &KittiConfig) -> Result<PathBuf> {
-		let root = match &config.cache_dir {
-			Some(dir) => dir.clone(),
-			None => pack::data_root()?,
-		};
-		Ok(root.join("kitti").join("1.0.0"))
-	}
-
-	fn extracted_dir(config: &KittiConfig) -> Result<PathBuf> {
-		Ok(Self::pack_dir(config)?.join("extracted"))
 	}
 
 	fn materialize(

@@ -1,0 +1,16 @@
+pack: ravdess_speech
+source: RAVDESS
+url: https://zenodo.org/api/records/1188976/files/Audio_Speech_Actors_01-24.zip/content
+fetched: 2026-12-04
+license: see license/README.md label for ravdess_speech
+
+RAVDESS — The Ryerson Audio-Visual Database of Emotional Speech and
+Song (Steven R. Livingstone & Frank A. Russo, PLoS ONE 2018),
+Zenodo record 1188976. This pack carries the speech-audio subset
+`Audio_Speech_Actors_01-24.zip` (208,468,073 bytes): 1,440 clips —
+24 actors x 60, 8 emotions x 2 statements x 2 intensities x 2
+repetitions, 48 kHz mono PCM16 WAV. Filename coding:
+modality-vocal-emotion-intensity-statement-repetition-actor.wav.
+
+License: CC BY-NC-SA 4.0 per the Zenodo record; the attached
+CC-BY-NC-SA-4.0.txt reproduces the license text.

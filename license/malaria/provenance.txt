@@ -1,0 +1,14 @@
+NIH malaria cell images (cell_images.zip)
+
+Source: https://data.lhncbc.nlm.nih.gov/public/Malaria/cell_images.zip
+Upstream: Rajaraman et al., "Pre-trained convolutional neural
+networks as feature extractors toward improved malaria parasite
+detection in thin blood smear images", PeerJ 6:e4568 (2018) —
+segmented Giemsa-stained thin blood smear cells from the Chittagong
+Medical College Hospital study. TFDS builder malaria 1.0.0.
+
+27,558 PNGs in two class directories — Parasitized 13,779 and
+Uninfected 13,779 — plus two Thumbs.db artifacts skipped on index.
+
+Produced by the U.S. National Library of Medicine; released to the
+public domain for research use per NLM distribution terms.

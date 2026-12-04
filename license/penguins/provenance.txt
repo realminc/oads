@@ -1,0 +1,13 @@
+Palmer Penguins processed feature table (penguins_processed.csv)
+
+Source: https://storage.googleapis.com/download.tensorflow.org/data/palmer_penguins/penguins_processed.csv
+Upstream: palmerpenguins — Horst AM, Hill AP, Gorman KB (2020),
+Palmer Archipelago Penguins Data in the palmerpenguins R Package.
+TFDS builder: penguins/processed 1.0.0 (CSV mirror of
+palmerpenguins::penguins_raw reduced to four normalized numeric
+features and a 3-class species label; n = 334).
+
+Data are released under CC0 1.0 (public domain dedication) by the
+palmerpenguins authors; measurements originate from Palmer Station
+LTER and Dr. Kristen Gorman. The attached CC0-1.0.txt reproduces the
+license text.

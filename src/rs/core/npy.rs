@@ -7,12 +7,58 @@
 
 use oa::{Error, Result};
 
+/// Element dtype accepted by [`read`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum NpyDtype {
+	/// `|u1`/`<u1` unsigned byte elements.
+	U8,
+	/// `<i8` little-endian i64 elements.
+	I64,
+}
+
+impl NpyDtype {
+	const fn element_size(self) -> usize {
+		match self {
+			Self::U8 => 1,
+			Self::I64 => 8,
+		}
+	}
+}
+
 /// Borrowed `.npy` contents.
 pub(crate) struct NpyFile<'a> {
 	/// Logical array shape from the header tuple.
 	pub shape: Vec<usize>,
-	/// Raw C-order payload bytes (u8 elements).
+	/// Element dtype declared by the header.
+	pub dtype: NpyDtype,
+	/// Raw C-order payload bytes (`dtype.element_size()` per element).
 	pub data: &'a [u8],
+}
+
+impl NpyFile<'_> {
+	/// Decode the payload as little-endian i64 values.
+	///
+	/// # Errors
+	///
+	/// Returns `data_loss` when the payload length is not a multiple of
+	/// eight.
+	pub(crate) fn read_i64(&self, pack: &str) -> Result<Vec<i64>> {
+		if !self.data.len().is_multiple_of(8) {
+			return Err(Error::data_loss(format!(
+				"{pack} npy i64 payload holds {} bytes",
+				self.data.len()
+			)));
+		}
+		Ok(
+			self
+				.data
+				.as_chunks::<8>()
+				.0
+				.iter()
+				.map(|chunk| i64::from_le_bytes(*chunk))
+				.collect(),
+		)
+	}
 }
 
 /// Parse the `.npy` header and borrow the u8 payload.
@@ -59,15 +105,20 @@ pub(crate) fn read<'a>(pack: &str, bytes: &'a [u8]) -> Result<NpyFile<'a>> {
 			"{pack} npy member is not C-order"
 		)));
 	}
-	if !header.contains("'descr': '|u1'") && !header.contains("'descr': '<u1'") {
+	let dtype = if header.contains("'descr': '|u1'") || header.contains("'descr': '<u1'") {
+		NpyDtype::U8
+	} else if header.contains("'descr': '<i8'") {
+		NpyDtype::I64
+	} else {
 		return Err(Error::data_loss(format!(
-			"{pack} npy member is not u8 (|u1/<u1)"
+			"{pack} npy member dtype is not u8/i64"
 		)));
-	}
+	};
 	let shape = parse_shape(pack, header)?;
 	let expected = shape
 		.iter()
 		.try_fold(1_usize, |acc, &dim| acc.checked_mul(dim))
+		.and_then(|elems| elems.checked_mul(dtype.element_size()))
 		.ok_or_else(|| Error::data_loss(format!("{pack} npy shape overflows usize")))?;
 	let data = &bytes[dict_end..];
 	if data.len() != expected {
@@ -76,7 +127,7 @@ pub(crate) fn read<'a>(pack: &str, bytes: &'a [u8]) -> Result<NpyFile<'a>> {
 			data.len()
 		)));
 	}
-	Ok(NpyFile { shape, data })
+	Ok(NpyFile { shape, dtype, data })
 }
 
 fn parse_shape(pack: &str, header: &str) -> Result<Vec<usize>> {

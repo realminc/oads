@@ -1,6 +1,6 @@
 <p align="center">
-  <a href="https://realminc.github.io/landing/">
-    <img src="https://realminc.github.io/developer/images/realm/oadsMidnight.webp" width="100%" alt="oads — dataset packs for OA">
+  <a href="https://realminc.github.io/developer/oads">
+    <img src="docs/external/asset/image/oadsMidnight.webp" width="100%" alt="Oa Datasets store at midnight — dataset packs for OA">
   </a>
 </p>
 
@@ -21,13 +21,14 @@ upstream into the oads cache on first load, verified, and uploaded to
 [![PyPI](https://img.shields.io/pypi/v/oadspython?label=pypi&cacheSeconds=300)](https://pypi.org/project/oadspython/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Realm](https://realminc.github.io/landing/) · [OA](https://github.com/realminc/oa) · [Developer guide](https://realminc.github.io/developer/oa)
+[Realm](https://realminc.github.io/landing/) · [OA](https://github.com/realminc/oa) · [Developer guide](https://realminc.github.io/developer/oads)
 
 ## Install
 
 ```toml
 [dependencies]
-oadsrust = "0.2"
+oadsrust = "0.7"
+oarust = "0.21"
 ```
 
 ```bash
@@ -41,7 +42,7 @@ through `oads._native`.
 ## A few lines of MNIST
 
 ```rust
-use oa::data::collate;
+use oa::data::{Dataset, collate};
 use oads::{Mnist, MnistConfig};
 
 // Uploads on this thread's default engine (oa::Runtime::current()).
@@ -77,8 +78,10 @@ inside TensorFlow.
 
 ## Datasets
 
-A selection of the most-used loaders — the full catalog lives in
-[docs/datasets.md](docs/datasets.md):
+The [dataset catalog](docs/datasets.md) lists the manifest-backed loaders
+and the [local prepared TFDS packs](docs/prepared.md). The table below
+shows selected domain-specific loaders. The [OpenML reader](docs/openml.md)
+covers the downloadable dense ARFF packs.
 
 | Domain | Loader | Samples | Shape | Upstream license |
 | --- | --- | --- | --- | --- |
@@ -92,6 +95,8 @@ A selection of the most-used loaders — the full catalog lives in
 | text | `YelpPolarity` | 560,000 train / 38,000 test | `[N, 512]` F32 byte windows | [unspecified](license/yelp_polarity) |
 | text | `TinyShakespeare` | 1,115,394 bytes | `[seq_len]` token windows | [public domain](license/tiny_shakespeare) |
 | video | `MovingMnist` | 10,000 sequences | `[T, 1, 64, 64]` per sample | [CC BY-SA 3.0 (mnist derivative)](license/moving_mnist) |
+| time_series | `SmartwatchGestures` | 3,251 variable-length sequences | flat `[T, 6]` elapsed-ms/acceleration + `[N]` lengths/labels | [research or academic use only](license/smartwatch_gestures) |
+| trajectory | `RobomimicPhLiftLowDim` | 200 variable-length Lift PH episodes | flat `[T, 55]` observations, `[T, 7]` actions, rewards/discounts, flags, states | [MIT](license/robomimic_ph_lift_low_dim) |
 
 Also in the catalog: `KMnist`, `Emnist` (six variants), `Stl10`,
 `MiniSpeechCommands`, `Groove`, `LjSpeech`, `CremaD`, `Vctk`, `Maestro`
@@ -105,7 +110,12 @@ frame apart for next-frame prediction; `TinyShakespeare` returns byte-token
 windows and the window shifted one byte ahead. `Maestro` stores one
 `[E, 3]` (pitch, step, duration) event matrix and returns fixed
 `[seq_len, 3]` device slices paired with the one-event-shifted target —
-the next-event prediction contract.
+the next-event prediction contract. `SmartwatchGestures` stores elapsed
+clock/acceleration rows flat as `[T, 6]` and returns variable-length
+`[L, 6]` sequences; callers choose the padding or windowing policy.
+`RobomimicPhLiftLowDim` stores the same variable-length contract across
+observation, action, reward, flag, and simulator-state matrices and pairs
+each `[L, 55]` observation slice with `[L, 7]` actions.
 
 Detection packs (`Voc2007`, `Voc2012`, `Kitti`, `Coco`, `WiderFace`)
 trade the resident `[N]` label matrix for a resident `[T, 5]` box
@@ -179,7 +189,7 @@ license/   upstream dataset license texts and provenance
 cargo fmt --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --test pack                            # host pack tests
-cargo test --test image|text|video -- --ignored   # Vulkan device loaders
+cargo test --test image|text|time_series|trajectory|video -- --ignored # Vulkan loaders
 python3 -m pytest test/py                         # Python mirrors
 ```
 
@@ -196,6 +206,6 @@ tensorflow/datasets (Apache-2.0), credited in the same index.
 
 <p align="center">
   <a href="https://realminc.github.io/landing/">
-    <img src="https://raw.githubusercontent.com/realminc/oa/main/sdk/asset/docs/readme/realmIdentityAscii.gif" width="100%" alt="Realm ASCII identity">
+    <img src="docs/external/asset/image/realmIdentityAscii.gif" width="100%" alt="Realm animated ASCII identity">
   </a>
 </p>

@@ -1,0 +1,8 @@
+SmartWatch Gestures Dataset, Technologies of Vision (FBK), Costante et al.
+https://tev.fbk.eu/resources/smartwatch
+https://www.tensorflow.org/datasets/catalog/smartwatch_gestures
+The upstream page states that the dataset is provided for research or
+academic purposes only and requests citation of the listed papers. The
+manifest records research or academic use only. OADS fetches the pinned
+TFDS archive from Google Drive with the upstream checksum. The payload is
+held in the local pack cache.

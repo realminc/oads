@@ -120,3 +120,14 @@ mod test_wiki40b;
 mod test_winogrande;
 #[path = "text/test_yelp_review_full.rs"]
 mod test_yelp_review_full;
+
+#[path = "text/test_billsum.rs"]
+mod test_billsum;
+#[path = "text/test_definite_pronoun_resolution.rs"]
+mod test_definite_pronoun_resolution;
+#[path = "text/test_e2e_cleaned.rs"]
+mod test_e2e_cleaned;
+#[path = "text/test_math_qa.rs"]
+mod test_math_qa;
+#[path = "text/test_web_questions.rs"]
+mod test_web_questions;

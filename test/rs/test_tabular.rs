@@ -16,5 +16,11 @@ mod test_forest_fires;
 mod test_adult;
 #[path = "tabular/test_covertype.rs"]
 mod test_covertype;
+#[path = "tabular/test_efron_morris75.rs"]
+mod test_efron_morris75;
 #[path = "tabular/test_german_credit.rs"]
 mod test_german_credit;
+#[path = "tabular/test_penguins.rs"]
+mod test_penguins;
+#[path = "tabular/test_wine_quality.rs"]
+mod test_wine_quality;

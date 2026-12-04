@@ -1,0 +1,9 @@
+robomimic Lift PH low-dim dataset, Stanford Vision and Learning Lab /
+ARISE Initiative.
+https://robomimic.github.io/docs/datasets/robomimic_v0.1.html
+https://github.com/ARISE-Initiative/robomimic
+https://www.tensorflow.org/datasets/catalog/robomimic_ph
+The robomimic project distributes its dataset suite under the MIT License.
+The manifest fetches the pinned TFDS `robomimic_ph` 1.0.1
+`lift_ph_low_dim` HDF5 payload from Stanford CS downloads and verifies the
+upstream bytes by SHAKE256-256. The payload is held in the local pack cache.

@@ -85,6 +85,10 @@ class Voc2007:
 
 	def boxes_at(self, index: int) -> "oa.Matrix":
 		"""[K, 5] f32 box slice for image `index`."""
+		if index < 0:
+			index += len(self)
+		if not 0 <= index < len(self):
+			raise IndexError("detection index is outside the dataset")
 		if self._offsets[index] == self._offsets[index + 1]:
 			return oa.Matrix.new_from_f32([0, 5], [], self._engine)
 		return self._boxes.slice(

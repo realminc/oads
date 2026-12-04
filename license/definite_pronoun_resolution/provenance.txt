@@ -1,0 +1,11 @@
+pack: definite_pronoun_resolution
+source: Definite Pronoun Resolution
+url: https://s3.amazonaws.com/datasets.huggingface.co/definite_pronoun_resolution/{train,test}.c.txt
+fetched: 2026-12-04
+license: see license/README.md label for definite_pronoun_resolution
+
+Definite Pronoun Resolution dataset (Altaf Rahman & Vincent Ng,
+EMNLP 2012) — sentence/pronoun/candidates/correct-antecedent records
+from the Hugging Face datasets S3 mirror used by the TFDS
+definite_pronoun_resolution 1.1.0 builder. Both members match the
+published TFDS sha256s. 1,322 train / 564 test records.

@@ -1,0 +1,12 @@
+pack: e2e_cleaned
+source: E2E NLG Challenge cleaned dataset
+url: https://github.com/tuetschek/e2e-cleaning/raw/master/cleaned-data/{train-fixed.no-ol,devel-fixed.no-ol,test-fixed}.csv
+fetched: 2026-12-04
+license: see license/README.md label for e2e_cleaned
+
+E2E NLG Challenge dataset, cleaned release (Dusek, Howcroft &
+Rieser, INLG 2019) — meaning-representation -> reference text pairs.
+CSV columns mr, ref, fixed, orig_mr; 33,525 train / 4,299 devel /
+4,693 test rows. All three members match the TFDS e2e_cleaned
+checksums. Upstream dataset is released under CC BY-SA 4.0; the
+attached CC-BY-SA-4.0.txt reproduces the license text.

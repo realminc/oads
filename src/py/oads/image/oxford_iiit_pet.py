@@ -1,8 +1,9 @@
-"""Oxford-IIIT pet breeds — 7,390 images over 37 cat/dog breeds.
+"""Oxford-IIIT pet breeds — official trainval/test split, species,
+filenames, trimaps, and head boxes.
 
-Breed labels derive from the `<Breed>_<n>.jpg` filename stem. The
-upstream trainval/test lists live in `annotations.tar.gz`, which this
-pack does not carry — partition with `oa.data.random_split`.
+TFDS `train` reads the upstream `trainval.txt` list (3,680 images) and
+`test` reads `test.txt` (3,669). Labels are the canonical 37-breed
+indices; species is 0 for cats and 1 for dogs.
 """
 
 from array import array
@@ -15,6 +16,25 @@ from .._progress import resolve
 from ..dataset import matrix
 
 PACK = _native.pack_manifest("oxford_iiit_pet")
+
+#: Breed names in label order (upstream class id order, shared by TFDS).
+#: Capitalized names are cat breeds.
+NAMES = [
+	"Abyssinian", "american_bulldog", "american_pit_bull_terrier", "basset_hound",
+	"beagle", "Bengal", "Birman", "Bombay", "boxer", "British_Shorthair",
+	"chihuahua", "Egyptian_Mau", "english_cocker_spaniel", "english_setter",
+	"german_shorthaired", "great_pyrenees", "havanese", "japanese_chin",
+	"keeshond", "leonberger", "Maine_Coon", "miniature_pinscher", "newfoundland",
+	"Persian", "pomeranian", "pug", "Ragdoll", "Russian_Blue", "saint_bernard",
+	"samoyed", "scottish_terrier", "shiba_inu", "Siamese", "Sphynx",
+	"staffordshire_bull_terrier", "wheaten_terrier", "yorkshire_terrier",
+]
+
+#: Species per breed label in TFDS order: 0 is Cat, 1 is Dog.
+SPECIES = [
+	0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1,
+	0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1,
+]
 
 
 class OxfordIiitPet:
@@ -54,7 +74,7 @@ class OxfordIiitPet:
 		root = Path(cache_dir) if cache_dir else Path(_native.data_root())
 		extracted = root / PACK["name"] / PACK["version"] / "extracted"
 		paths = [extracted / line for line in fields["text"].splitlines()]
-		classes = (extracted / ".classes_all").read_text().splitlines()
+		classes = (extracted / f".classes_{split}").read_text().splitlines()
 		label_list = [int(v) for v in array("f", fields["labels"]["data"])]
 		return cls(
 			matrix(fields["labels"], resolved),
@@ -104,3 +124,57 @@ class OxfordIiitPet:
 	def get_sample(self, index: int):
 		"""(image, class label) pair for one row."""
 		return self.get_item(index), self._labels.slice(0, index, index + 1)
+
+	def _stem(self, index: int) -> str:
+		return self._paths[index].stem
+
+	def _annotations(self, index: int) -> Path:
+		return self._paths[index].parent.parent / "annotations"
+
+	def file_name(self, index: int) -> str:
+		"""`<stem>.jpg` filename for row `index`, matching TFDS `file_name`."""
+		return self._stem(index) + ".jpg"
+
+	def species_at(self, index: int) -> int:
+		"""Species for row `index`: 0 is Cat, 1 is Dog.
+
+		Breed determines species one-to-one; the value derives from the
+		canonical breed table rather than the annotation columns.
+		"""
+		breed = self._stem(index).rsplit("_", 1)[0]
+		return SPECIES[NAMES.index(breed)]
+
+	def trimap(self, index: int) -> "oa.Image":
+		"""Lazily decode the trimap for row `index` as a [1, 1, H, W] f32
+		grayscale image at its native size. Pixels carry the upstream
+		annotations in unit scaling; exact indices recover with
+		`round(value * 255)` — 1 is foreground, 2 background, 3 not
+		classified.
+		"""
+		path = self._annotations(index) / "trimaps" / (self._stem(index) + ".png")
+		return oa.image.decode_file(str(path), "gray", self._engine)
+
+	def head_bbox(self, index: int) -> tuple:
+		"""Normalized (ymin, xmin, ymax, xmax) head box for row `index`,
+		matching TFDS `head_bbox`. Rows without an annotation XML — every
+		test row and nine train rows — return zeros.
+		"""
+		path = self._annotations(index) / "xmls" / (self._stem(index) + ".xml")
+		if not path.is_file():
+			return (0.0, 0.0, 0.0, 0.0)
+		text = path.read_text()
+
+		def number(name):
+			open_tag = f"<{name}>"
+			start = text.index(open_tag) + len(open_tag)
+			end = text.index(f"</{name}>", start)
+			return float(text[start:end].strip())
+
+		width = number("width")
+		height = number("height")
+		return (
+			number("ymin") / height,
+			number("xmin") / width,
+			number("ymax") / height,
+			number("xmax") / width,
+		)

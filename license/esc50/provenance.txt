@@ -1,0 +1,17 @@
+pack: esc50
+source: ESC-50
+url: https://github.com/karolpiczak/ESC-50/archive/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6.zip
+fetched: 2026-12-04
+license: see license/README.md label for esc50
+
+ESC-50 dataset for environmental sound classification
+(Karol J. Piczak, "ESC: Dataset for Environmental Sound
+Classification", ACM Multimedia 2015) — GitHub archive pinned at
+commit 33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6 (the repository
+carries no release tags).
+
+2,000 labeled 5-second clips at 44.1 kHz mono, 50 classes x 40
+excerpts, with the official 5-fold cross-validation assignment and
+ESC-10 subset flags in meta/esc50.csv.
+
+License: CC BY-NC 3.0 (repo LICENSE) — non-commercial use only.

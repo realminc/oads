@@ -107,9 +107,33 @@ pub(crate) fn manifest_of(name: &str) -> Result<&'static Pack> {
 		"covertype" => Ok(&crate::tabular::covertype::COVERTYPE_PACK),
 		"quickdraw" => Ok(&crate::image::quickdraw::QUICKDRAW_PACK),
 		"coco_captions" => Ok(&crate::image::coco_captions::COCO_CAPTIONS_PACK),
-		_ => Err(Error::invalid_argument(format!(
-			"unknown dataset pack '{name}'"
-		))),
+		"wine_quality_red" => Ok(&crate::tabular::wine_quality_red::WINE_QUALITY_RED_PACK),
+		"wine_quality_white" => Ok(&crate::tabular::wine_quality_white::WINE_QUALITY_WHITE_PACK),
+		"spoken_digit" => Ok(&crate::audio::spoken_digit::SPOKEN_DIGIT_PACK),
+		"billsum" => Ok(&crate::text::billsum::BILLSUM_PACK),
+		"robomimic_ph_lift_low_dim" => {
+			Ok(&crate::trajectory::robomimic_ph_lift_low_dim::ROBOMIMIC_PH_LIFT_LOW_DIM_PACK)
+		}
+		"smartwatch_gestures" => Ok(&crate::time_series::smartwatch_gestures::SMARTWATCH_GESTURES_PACK),
+		"pneumonia_mnist" => Ok(&crate::image::pneumonia_mnist::PNEUMONIA_MNIST_PACK),
+		"penguins" => Ok(&crate::tabular::penguins::PENGUINS_PACK),
+		"cmaterdb" => Ok(&crate::image::cmaterdb::CMATERDB_PACK),
+		"bccd" => Ok(&crate::image::bccd::BCCD_PACK),
+		"tf_flowers" => Ok(&crate::image::tf_flowers::TF_FLOWERS_PACK),
+		"malaria" => Ok(&crate::image::malaria::MALARIA_PACK),
+		"colorectal_histology" => Ok(&crate::image::colorectal_histology::COLORECTAL_HISTOLOGY_PACK),
+		"esc50" => Ok(&crate::audio::esc50::ESC50_PACK),
+		"efron_morris75" => Ok(&crate::tabular::efron_morris75::EFRON_MORRIS75_PACK),
+		"web_questions" => Ok(&crate::text::web_questions::WEB_QUESTIONS_PACK),
+		"definite_pronoun_resolution" => {
+			Ok(&crate::text::definite_pronoun_resolution::DEFINITE_PRONOUN_RESOLUTION_PACK)
+		}
+		"ravdess_speech" => Ok(&crate::audio::ravdess_speech::RAVDESS_SPEECH_PACK),
+		"math_qa" => Ok(&crate::text::math_qa::MATH_QA_PACK),
+		"e2e_cleaned" => Ok(&crate::text::e2e_cleaned::E2E_CLEANED_PACK),
+		_ => crate::openml::find(name)
+			.map(|pack| &pack.manifest)
+			.ok_or_else(|| Error::invalid_argument(format!("unknown dataset pack '{name}'"))),
 	}
 }
 
@@ -366,6 +390,15 @@ pub(crate) fn load_of(
 		),
 		"oxford_iiit_pet" => crate::image::oxford_iiit_pet::OxfordIiitPet::decode_with_progress(
 			&crate::image::oxford_iiit_pet::OxfordIiitPetConfig {
+				split: match config.split {
+					IdxSplit::Train => crate::image::oxford_iiit_pet::OxfordIiitPetSplit::Train,
+					IdxSplit::Test => crate::image::oxford_iiit_pet::OxfordIiitPetSplit::Test,
+					_ => {
+						return Err(Error::invalid_argument(
+							"oxford_iiit_pet does not carry that IdxSplit variant",
+						));
+					}
+				},
 				size: None,
 				cache_dir: config.cache_dir.clone(),
 			},
@@ -1238,8 +1271,205 @@ pub(crate) fn load_of(
 			},
 			progress,
 		),
-		_ => Err(Error::invalid_argument(format!(
-			"unknown dataset pack '{name}'"
-		))),
+		"wine_quality_red" => crate::tabular::wine_quality_red::WineQualityRed::decode_with_progress(
+			&crate::tabular::wine_quality_red::WineQualityRedConfig {
+				normalize: config.normalize,
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"wine_quality_white" => {
+			crate::tabular::wine_quality_white::WineQualityWhite::decode_with_progress(
+				&crate::tabular::wine_quality_white::WineQualityWhiteConfig {
+					normalize: config.normalize,
+					cache_dir: config.cache_dir.clone(),
+				},
+				progress,
+			)
+		}
+		"spoken_digit" => crate::audio::spoken_digit::SpokenDigit::decode_with_progress(
+			&crate::audio::spoken_digit::SpokenDigitConfig {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"billsum" => crate::text::billsum::BillSum::decode_with_progress(
+			&crate::text::billsum::BillSumConfig {
+				count: config.count,
+				split: match config.split {
+					IdxSplit::Train => crate::text::billsum::BillSumSplit::Train,
+					IdxSplit::Test => crate::text::billsum::BillSumSplit::Test,
+					IdxSplit::Validation => crate::text::billsum::BillSumSplit::CaTest,
+				},
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"robomimic_ph_lift_low_dim" => {
+			crate::trajectory::robomimic_ph_lift_low_dim::RobomimicPhLiftLowDim::decode_with_progress(
+				&crate::trajectory::robomimic_ph_lift_low_dim::RobomimicPhLiftLowDimConfig {
+					cache_dir: config.cache_dir.clone(),
+				},
+				progress,
+			)
+		}
+		"smartwatch_gestures" => {
+			crate::time_series::smartwatch_gestures::SmartwatchGestures::decode_with_progress(
+				&crate::time_series::smartwatch_gestures::SmartwatchGesturesConfig {
+					cache_dir: config.cache_dir.clone(),
+				},
+				progress,
+			)
+		}
+		"pneumonia_mnist" => crate::image::pneumonia_mnist::PneumoniaMnist::decode_with_progress(
+			&crate::image::pneumonia_mnist::PneumoniaMnistConfig {
+				split: match config.split {
+					IdxSplit::Train => crate::image::pneumonia_mnist::PneumoniaMnistSplit::Train,
+					IdxSplit::Validation => crate::image::pneumonia_mnist::PneumoniaMnistSplit::Validation,
+					IdxSplit::Test => crate::image::pneumonia_mnist::PneumoniaMnistSplit::Test,
+				},
+				cache_dir: config.cache_dir.clone(),
+				normalize: config.normalize,
+			},
+			progress,
+		),
+		"penguins" => crate::tabular::penguins::Penguins::decode_with_progress(
+			&crate::tabular::penguins::PenguinsConfig {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"cmaterdb" => crate::image::cmaterdb::Cmaterdb::decode_with_progress(
+			&crate::image::cmaterdb::CmaterdbConfig {
+				split: match config.split {
+					IdxSplit::Train => crate::image::cmaterdb::CmaterdbSplit::Train,
+					IdxSplit::Test => crate::image::cmaterdb::CmaterdbSplit::Test,
+					_ => {
+						return Err(Error::invalid_argument(
+							"cmaterdb does not carry that IdxSplit variant",
+						));
+					}
+				},
+				script: crate::image::cmaterdb::CmaterdbScript::Bangla,
+				cache_dir: config.cache_dir.clone(),
+				normalize: config.normalize,
+			},
+			progress,
+		),
+		"bccd" => crate::image::bccd::Bccd::decode_with_progress(
+			&crate::image::bccd::BccdConfig {
+				split: match config.split {
+					IdxSplit::Train => crate::image::bccd::BccdSplit::Train,
+					IdxSplit::Test => crate::image::bccd::BccdSplit::Test,
+					_ => {
+						return Err(Error::invalid_argument(
+							"bccd does not carry that IdxSplit variant",
+						));
+					}
+				},
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"tf_flowers" => crate::image::tf_flowers::TfFlowers::decode_with_progress(
+			&crate::image::tf_flowers::TfFlowersConfig {
+				size: None,
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"malaria" => crate::image::malaria::Malaria::decode_with_progress(
+			&crate::image::malaria::MalariaConfig {
+				size: None,
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"colorectal_histology" => {
+			crate::image::colorectal_histology::ColorectalHistology::decode_with_progress(
+				&crate::image::colorectal_histology::ColorectalHistologyConfig {
+					size: None,
+					cache_dir: config.cache_dir.clone(),
+				},
+				progress,
+			)
+		}
+		"esc50" => crate::audio::esc50::Esc50::decode_with_progress(
+			&crate::audio::esc50::Esc50Config {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"efron_morris75" => crate::tabular::efron_morris75::EfronMorris75::decode_with_progress(
+			&crate::tabular::efron_morris75::EfronMorris75Config {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"web_questions" => crate::text::web_questions::WebQuestions::decode_with_progress(
+			&crate::text::web_questions::WebQuestionsConfig {
+				split: match config.split {
+					IdxSplit::Train => crate::text::web_questions::WebQuestionsSplit::Train,
+					IdxSplit::Test => crate::text::web_questions::WebQuestionsSplit::Test,
+					_ => {
+						return Err(Error::invalid_argument(
+							"web_questions does not carry that IdxSplit variant",
+						));
+					}
+				},
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"definite_pronoun_resolution" => {
+			crate::text::definite_pronoun_resolution::DefinitePronounResolution::decode_with_progress(
+				&crate::text::definite_pronoun_resolution::DefinitePronounResolutionConfig {
+					split: match config.split {
+						IdxSplit::Train => {
+							crate::text::definite_pronoun_resolution::DefinitePronounResolutionSplit::Train
+						}
+						IdxSplit::Test => {
+							crate::text::definite_pronoun_resolution::DefinitePronounResolutionSplit::Test
+						}
+						_ => {
+							return Err(Error::invalid_argument(
+								"definite_pronoun_resolution does not carry that IdxSplit variant",
+							));
+						}
+					},
+					cache_dir: config.cache_dir.clone(),
+				},
+				progress,
+			)
+		}
+		"ravdess_speech" => crate::audio::ravdess_speech::RavdessSpeech::decode_with_progress(
+			&crate::audio::ravdess_speech::RavdessSpeechConfig {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"math_qa" => crate::text::math_qa::MathQa::decode_with_progress(
+			&crate::text::math_qa::MathQaConfig {
+				split: match config.split {
+					IdxSplit::Train => crate::text::math_qa::MathQaSplit::Train,
+					IdxSplit::Validation => crate::text::math_qa::MathQaSplit::Validation,
+					IdxSplit::Test => crate::text::math_qa::MathQaSplit::Test,
+				},
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"e2e_cleaned" => crate::text::e2e_cleaned::E2eCleaned::decode_with_progress(
+			&crate::text::e2e_cleaned::E2eCleanedConfig {
+				split: match config.split {
+					IdxSplit::Train => crate::text::e2e_cleaned::E2eCleanedSplit::Train,
+					IdxSplit::Validation => crate::text::e2e_cleaned::E2eCleanedSplit::Validation,
+					IdxSplit::Test => crate::text::e2e_cleaned::E2eCleanedSplit::Test,
+				},
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		_ => crate::openml::decode(name, config.cache_dir.as_deref(), progress),
 	}
 }

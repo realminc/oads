@@ -3,9 +3,9 @@
 //! A `.tfrecord` file is a sequence of
 //! `u64 length | u32 length-crc | payload | u32 payload-crc` frames where
 //! each payload is a serialized `tf.train.Example` protobuf. Pack file
-//! integrity is already covered by `sha256` verification in
-//! [`ensure_pack`](crate::core::pack::ensure_pack), so the per-frame CRC
-//! fields are consumed but not recomputed.
+//! integrity for manifest-backed packs comes from SHAKE256 verification in
+//! [`ensure_pack`](crate::core::pack::ensure_pack). The prepared-pack path
+//! instead verifies the header and payload CRC of every frame it reads.
 //!
 //! The protobuf surface is read with the smallest possible scanner:
 //! `Example.features` is a `map<string, Feature>` and only the named
@@ -182,4 +182,49 @@ impl<'a> Fields<'a> {
 		}
 		None
 	}
+}
+
+/// Read one TFRecord frame and verify its masked CRC32C checksums.
+/// `remaining` is the number of file bytes left in the current shard.
+pub(crate) fn read_verified_record(reader: &mut impl Read, remaining: &mut u64) -> Result<Vec<u8>> {
+	let mut header = [0; 12];
+	reader
+		.read_exact(&mut header)
+		.map_err(|error| Error::io("read TFRecord frame header", error))?;
+	verify_crc(
+		&header[..8],
+		header[8..12].try_into().expect("four checksum bytes"),
+	)?;
+	let length = u64::from_le_bytes(header[..8].try_into().expect("eight length bytes"));
+	let frame_size = length
+		.checked_add(16)
+		.filter(|&size| size <= *remaining)
+		.ok_or_else(|| Error::data_loss("TFRecord frame extends past the shard"))?;
+	let length = usize::try_from(length)
+		.map_err(|_| Error::data_loss("TFRecord payload length exceeds the address space"))?;
+	let mut payload = Vec::new();
+	payload
+		.try_reserve_exact(length)
+		.map_err(|_| Error::data_loss("cannot allocate TFRecord payload"))?;
+	payload.resize(length, 0);
+	reader
+		.read_exact(&mut payload)
+		.map_err(|error| Error::io("read TFRecord payload", error))?;
+	let mut crc = [0; 4];
+	reader
+		.read_exact(&mut crc)
+		.map_err(|error| Error::io("read TFRecord payload checksum", error))?;
+	verify_crc(&payload, crc)?;
+	*remaining -= frame_size;
+	Ok(payload)
+}
+
+fn verify_crc(bytes: &[u8], expected: [u8; 4]) -> Result<()> {
+	let actual = crc32c::crc32c(bytes)
+		.rotate_right(15)
+		.wrapping_add(0xa282_ead8);
+	if actual != u32::from_le_bytes(expected) {
+		return Err(Error::data_loss("TFRecord CRC32C mismatch"));
+	}
+	Ok(())
 }

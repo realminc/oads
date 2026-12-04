@@ -1,0 +1,13 @@
+pack: pneumonia_mnist
+source: MedMNIST PneumoniaMNIST (Yang et al., Scientific Data 2023), Zenodo record 10519652
+url: https://zenodo.org/records/10519652
+fetched: 2026-12-04
+license: CC BY 4.0
+
+TFDS `pneumonia_mnist` 1.0.0 reads the single `pneumoniamnist.npz`
+member. The archive contains C-order u8 `.npy` arrays:
+`train_images` [4708, 28, 28], `val_images` [524, 28, 28],
+`test_images` [624, 28, 28], and matching `[N, 1]` label arrays.
+TFDS expands images to HWC and flattens labels; oads uploads the same
+pixels as NCHW `[N, 1, 28, 28]` F32 and labels as `[N]` F32 class
+indices. Class order is `Normal` (0), `Pneumonia` (1).

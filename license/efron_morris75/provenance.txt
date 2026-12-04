@@ -1,0 +1,11 @@
+pack: efron_morris75
+source: Efron & Morris 1975 batting table
+url: https://raw.githubusercontent.com/pymc-devs/pymc-examples/main/examples/data/efron-morris-75-data.tsv
+fetched: 2026-12-04
+license: see license/README.md label for efron_morris75
+
+efron-morris-75-data.tsv (1,008 bytes) — the 18-player batting
+statistics table from Efron & Morris (1977, "Stein's Paradox in
+Statistics"), mirrored in pymc-devs/pymc-examples and used by the TFDS
+efron_morris75 1.0.0 builder. Bytes match the TFDS checksum
+(sha256 0dac7606…).

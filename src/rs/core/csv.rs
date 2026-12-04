@@ -14,6 +14,14 @@ use oa::{Error, Result};
 ///
 /// Returns `data_loss` for invalid UTF-8 or an unterminated quoted field.
 pub(crate) fn parse(pack: &str, bytes: &[u8]) -> Result<Vec<Vec<String>>> {
+	parse_delimited(pack, bytes, ',')
+}
+
+pub(crate) fn parse_delimited(
+	pack: &str,
+	bytes: &[u8],
+	delimiter: char,
+) -> Result<Vec<Vec<String>>> {
 	let text = std::str::from_utf8(bytes)
 		.map_err(|_| Error::data_loss(format!("{pack} csv is not valid UTF-8")))?;
 	let mut records = Vec::new();
@@ -38,7 +46,7 @@ pub(crate) fn parse(pack: &str, bytes: &[u8]) -> Result<Vec<Vec<String>>> {
 		} else {
 			match c {
 				'"' if field.is_empty() && !field_ended => quoted = true,
-				',' => {
+				c if c == delimiter => {
 					fields.push(std::mem::take(&mut field));
 					field_ended = false;
 				}

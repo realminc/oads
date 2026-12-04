@@ -1,0 +1,4 @@
+Wine Quality (red), by Paulo Cortez, A. Cerdeira, Fernando Almeida, Telmo Matos, and J. Reis (2009).
+UCI Machine Learning Repository, DOI 10.24432/C56S3T.
+https://archive.ics.uci.edu/dataset/186/wine+quality
+The upstream CSV is fetched unmodified. OADS optionally scales the feature columns.

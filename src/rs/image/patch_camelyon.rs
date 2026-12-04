@@ -78,12 +78,16 @@ fn decode_split(
 	let x = h5::open_dataset(&x_file, "x")?;
 	let y = h5::open_dataset(&y_file, "y")?;
 	let rows = count.map_or(u64::MAX, |c| c as u64);
-	if x.shape.len() != 4 || x.shape[1..] != [96, 96, 3] || x.element_size != 1 || !x.unsigned {
+	if x.shape.len() != 4
+		|| x.shape[1..] != [96, 96, 3]
+		|| x.element_size != 1
+		|| x.element != h5::Element::Unsigned
+	{
 		return Err(Error::data_loss(format!(
 			"{pack} x dataset is not [N, 96, 96, 3] uint8"
 		)));
 	}
-	if !y.unsigned || y.element_size != 1 {
+	if y.element != h5::Element::Unsigned || y.element_size != 1 {
 		return Err(Error::data_loss(format!("{pack} y dataset is not uint8")));
 	}
 	let n = x.shape[0].min(rows);

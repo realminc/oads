@@ -66,3 +66,38 @@ fn mnist_test_split_has_expected_shape() -> oa::Result<()> {
 	assert_eq!(dataset.images().shape(), &[10_000, 1, 28, 28]);
 	Ok(())
 }
+
+#[test]
+#[ignore = "requires a Vulkan device and network or cached mnist pack"]
+fn mnist_raw_samples_match_tfds_idx_orientation() -> oa::Result<()> {
+	let engine = engine()?;
+	for (split, rows, label, pixels) in [
+		(
+			oads::MnistSplit::Train,
+			60_000,
+			5.0,
+			[253.0, 93.0, 253.0, 241.0, 81.0],
+		),
+		(
+			oads::MnistSplit::Test,
+			10_000,
+			7.0,
+			[0.0, 0.0, 66.0, 0.0, 0.0],
+		),
+	] {
+		let data = oads::Mnist::load_on(
+			&engine,
+			&oads::MnistConfig {
+				split,
+				normalize: false,
+				..Default::default()
+			},
+		)?;
+		assert_eq!(data.len(), rows);
+		let first = data.get_sample(0)?;
+		let image = first.x.read::<f32>()?;
+		assert_eq!([208, 214, 292, 377, 405].map(|i| image[i]), pixels);
+		assert_eq!(first.y.expect("digit label").read::<f32>()?, [label]);
+	}
+	Ok(())
+}

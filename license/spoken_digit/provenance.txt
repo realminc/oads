@@ -1,0 +1,5 @@
+Free Spoken Digit Dataset v1.0.9, Jakobovski and contributors.
+https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.9
+The README in the pinned archive identifies CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+OADS fetches the archive and converts PCM16 to scaled F32 with zero padding.

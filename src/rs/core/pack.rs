@@ -293,6 +293,9 @@ fn ensure_file(
 	progress: &mut impl FnMut(FetchProgress) -> bool,
 ) -> Result<()> {
 	let target = dir.join(file.name);
+	if let Some(parent) = target.parent() {
+		fs::create_dir_all(parent).map_err(|error| Error::io("create pack member directory", error))?;
+	}
 	if let Ok(meta) = fs::metadata(&target) {
 		if meta.len() == file.size {
 			return Ok(());

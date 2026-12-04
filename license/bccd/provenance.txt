@@ -1,0 +1,14 @@
+BCCD blood-cell detection dataset (BCCD_Dataset-1.0.zip)
+
+Source: https://github.com/Shenggan/BCCD_Dataset/archive/v1.0.zip
+Upstream: Shenggan/BCCD_Dataset v1.0 — original images and
+annotations from cosmicad/dataset and akshaylamba/all_CELL_data,
+re-organized into VOC layout (JPEGImages + Annotations +
+ImageSets/Main). TFDS builder: bccd 1.0.0 (train 205 / test 72
+images; val.txt carries 87 additional ids not used by TFDS).
+
+Classes: Platelets, RBC, WBC. Images are 640x480 JPEGs with
+<xmin,ymin,xmax,ymax> object annotations in native pixels.
+
+License: MIT (Copyright 2017 shenggan); MIT.txt is copied verbatim
+from the archive.

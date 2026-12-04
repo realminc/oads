@@ -2,108 +2,132 @@
 
 # Datasets
 
+216 downloadable OADS packs in this development checkout.
+
+## Domain-specific packs (120)
+
 | Domain | Loader | Samples | Shape | Upstream license |
 | --- | --- | --- | --- | --- |
-| image | `Mnist` | 60,000 train / 10,000 test | `[N, 1, 28, 28]` F32 | [CC BY-SA 3.0](../../license/mnist) |
-| image | `FashionMnist` | 60,000 train / 10,000 test | `[N, 1, 28, 28]` F32 | [MIT](../../license/fashion_mnist) |
-| image | `KMnist` | 60,000 train / 10,000 test | `[N, 1, 28, 28]` F32 | [CC BY-SA 4.0](../../license/kmnist) |
-| image | `Cifar10` | 50,000 train / 10,000 test | `[N, 3, 32, 32]` F32 NCHW | [unspecified](../../license/cifar10) |
-| audio | `MiniSpeechCommands` | 8,000 clips | `[N, 1, 16000]` F32 PCM | [CC BY 4.0](../../license/mini_speech_commands) |
-| audio | `Maestro` | 5,635,265 train / 736,985 test windows | `[25, 3]` note events | [CC BY-NC-SA 4.0](../../license/maestro) |
-| text | `TinyShakespeare` | 1,115,394 bytes | `[seq_len]` token windows | [public domain](../../license/tiny_shakespeare) |
-| video | `MovingMnist` | 10,000 sequences | `[T, 1, 64, 64]` per sample | [CC BY-SA 3.0 (mnist derivative)](../../license/moving_mnist) |
-| image | `Cifar100` | 50,000 train / 10,000 test | `[N, 3, 32, 32]` F32 NCHW | [unspecified](../../license/cifar100) |
-| image | `Emnist` | 112,800 train / 18,800 test (balanced) | `[N, 1, 28, 28]` F32 | [CC BY-SA 3.0](../../license/emnist) |
-| text | `AgNews` | 120,000 train / 7,600 test | `[N, 512]` F32 byte windows | [unspecified](../../license/ag_news) |
-| text | `Imdb` | 25,000 train / 25,000 test | `[N, 512]` F32 byte windows | [unspecified](../../license/imdb) |
-| text | `YelpPolarity` | 560,000 train / 38,000 test | `[N, 512]` F32 byte windows | [unspecified](../../license/yelp_polarity) |
-| audio | `SpeechCommands` | 84,843 train / 9,981 validation / 11,005 test | `[N, 1, 16000]` F32 PCM | [CC BY 4.0](../../license/speech_commands) |
-| audio | `Groove` | 322,968 train / 39,261 test windows | `[seq_len, 3]` drum events | [CC BY 4.0](../../license/groove) |
-| tabular | `Iris` | 150 rows | `[150, 4]` F32 features | [public domain](../../license/iris) |
-| tabular | `Titanic` | 891 rows | `[891, 9]` F32 features | [unspecified](../../license/titanic) |
-| image | `Stl10` | 5,000 train / 8,000 test (archive also carries 100,000 unlabeled) | `[N, 3, 96, 96]` F32 NCHW | [unspecified](../../license/stl10) |
-| tabular | `Movielens100k` | 80,000 train / 20,000 test (u1 cross-validation) | `[N, 3]` F32 features + `[N]` F32 ratings | [see provenance](../../license/movielens_100k) |
-| tabular | `Movielens1m` | 1,000,209 ratings unsplit | `[N, 3]` F32 features + `[N]` F32 ratings | [see provenance](../../license/movielens_1m) |
-| audio | `LjSpeech` | 13,100 clips unsplit | `[N, K]` transcript bytes + lazy `[1, T]` waveforms | [public domain](../../license/ljspeech) |
-| audio | `CremaD` | 7,442 clips; derived speaker-disjoint train/validation/test | `[N, 1, T]` F32 padded waveforms + `[N]` lengths/labels | [ODbL/custom](../../license/crema_d) |
-| audio | `Vctk` | ~44k utterances across ~110 speakers, per-mic index | lazy `[1, T]` F32 FLAC waveforms + `[N]` speaker ids/lengths | [CC BY 4.0](../../license/vctk) |
-| image | `CatsVsDogs` | 25,000 photos (12,500 per class) | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../../license/cats_vs_dogs) |
-| image | `RockPaperScissors` | 2,520 train / 372 test | lazy `[1, 3, 300, 300]` F32 NCHW + `[N]` labels | [unspecified](../../license/rock_paper_scissors) |
-| image | `HorsesOrHumans` | 1,027 train / 256 validation | lazy `[1, 3, 300, 300]` F32 NCHW + `[N]` labels | [unspecified](../../license/horses_or_humans) |
-| image | `OxfordIiitPet` | 7,390 images over 37 breeds | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../../license/oxford_iiit_pet) |
-| image | `StanfordDogs` | 20,580 images over 120 breeds | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../../license/stanford_dogs) |
-| image | `Imagenette` | 9,469 train / 3,925 validation | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../../license/imagenette) |
-| image | `Imagewang` | 14,669 train / 3,929 validation | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../../license/imagewang) |
-| image | `Cub200` | 11,788 images over 200 species | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../../license/cub200) |
-| image | `Eurosat` | 27,000 images over 10 classes | lazy `[1, 3, 64, 64]` F32 NCHW + `[N]` labels | [unspecified](../../license/eurosat) |
-| image | `Food101` | 75,750 train / 25,250 test | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../../license/food101) |
-| image | `Beans` | 1,034 train / 133 validation / 128 test | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../../license/beans) |
-| image | `Dtd` | 1,880 train / 1,880 validation / 1,880 test (fold 1) | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../../license/dtd) |
-| image | `Lfw` | 13,233 images over 5,749 identities | lazy `[1, 3, 250, 250]` F32 NCHW + `[N]` labels | [unspecified](../../license/lfw) |
-| image | `UcMerced` | 2,100 images over 21 classes | lazy `[1, 3, 256, 256]` F32 NCHW + `[N]` labels | [unspecified](../../license/uc_merced) |
-| image | `OxfordFlowers102` | 8,189 images over 102 classes | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../../license/oxford_flowers102) |
-| image | `Places365Small` | 1,839,960 images over 365 classes | lazy `[1, 3, 256, 256]` F32 NCHW + `[N]` labels | [MIT](../../license/places365_small) |
-| image | `Cars196` | 16,185 images over 196 classes | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../../license/cars196) |
-| audio | `Librispeech` | 2,703 utterances from 40 speakers (dev-clean) | lazy `[1, T]` F32 FLAC waveforms + `[N]` speaker ids/lengths | [CC BY 4.0](../../license/librispeech) |
-| audio | `Libritts` | 5,736 utterances from 40 speakers (dev-clean) | lazy `[1, T]` F32 WAV waveforms + `[N]` speaker ids/lengths | [CC BY 4.0](../../license/libritts) |
-| audio | `Nsynth` | 4,096 four-second notes, 11 instrument families (test) | lazy `[1, T]` F32 WAV waveforms + `[N]` family/pitch/velocity | [CC BY 4.0](../../license/nsynth) |
-| text | `GlueSst2` | Stanford Sentiment Treebank binary sentiment task | `[N, K]` sentence bytes + `[N]` labels | [GLUE/custom](../../license/glue_sst2) |
-| text | `GlueCola` | Corpus of Linguistic Acceptability binary judgment task | `[N, K]` sentence bytes + `[N]` labels | [GLUE/custom](../../license/glue_cola) |
-| text | `GlueQqp` | Quora Question Pairs duplicate-detection task | `[N, K]` question-pair bytes + `[N]` labels | [GLUE/custom](../../license/glue_qqp) |
-| text | `GlueQnli` | Question-answering NLI task derived from SQuAD | `[N, K]` question/sentence bytes + `[N]` labels | [GLUE/custom](../../license/glue_qnli) |
-| text | `GlueRte` | Recognizing Textual Entailment task | `[N, K]` sentence-pair bytes + `[N]` labels | [GLUE/custom](../../license/glue_rte) |
-| text | `GlueWnli` | Winograd Schema NLI coreference task | `[N, K]` sentence-pair bytes + `[N]` labels | [GLUE/custom](../../license/glue_wnli) |
-| text | `GlueMnli` | Multi-Genre Natural Language Inference task | `[N, K]` sentence-pair bytes + `[N]` labels | [GLUE/custom](../../license/glue_mnli) |
-| text | `GlueStsb` | Semantic Textual Similarity regression task | `[N, K]` sentence-pair bytes + `[N]` scores | [GLUE/custom](../../license/glue_stsb) |
-| image | `Svhn` | 73,257 train + 531,131 extra + 26,032 test cropped digits | `[N, 3, 32, 32]` F32 NCHW + `[N]` labels | [non-commercial](../../license/svhn) |
-| image | `Smallnorb` | 24,300 train + 24,300 test stereo pairs | `[N, 2, 96, 96]` F32 + `[N]` labels + `[N, 4]` info | [CC BY-SA 3.0](../../license/smallnorb) |
-| audio | `WavesYesno` | 60 recordings x 8 yes/no labels | `[N, 1, T]` F32 padded waveforms + `[N, 8]` labels | [CC BY 3.0](../../license/waves_yesno) |
-| text | `SquadV2` | 130,319 train / 11,873 validation questions | question/context/answer byte matrices + answer_start + is_impossible | [CC BY-SA 4.0](../../license/squad_v2) |
-| image | `Omniglot` | 19,280 train / 13,180 test images | lazy `[1, C, H, W]` F32 PNG decode | [MIT](../../license/omniglot) |
-| text | `SuperglueBoolq` | Boolean Questions yes/no reading-comprehension task | `passage`/`question` `[N, K_i]` byte matrices + `[N]` bool labels | [SuperGLUE/custom](../../license/superglue_boolq) |
-| text | `SuperglueCb` | CommitmentBank three-class NLI task | `premise`/`hypothesis` `[N, K_i]` byte matrices + `[N]` labels | [SuperGLUE/custom](../../license/superglue_cb) |
-| text | `SuperglueCopa` | Choice of Plausible Alternatives causal-reasoning task | `premise`/`choice1`/`choice2`/`question` `[N, K_i]` byte matrices + `[N]` labels | [SuperGLUE/custom](../../license/superglue_copa) |
-| text | `SuperglueMultirc` | Multi-Sentence Reading Comprehension answer-validation task | `passage`/`question`/`answer` `[N, K_i]` byte matrices + `[N]` labels | [SuperGLUE/custom](../../license/superglue_multirc) |
-| text | `SuperglueRecord` | Reading Comprehension with Commonsense Reasoning cloze task | `passage`/`query`/`answer` `[N, K_i]` byte matrices (no labels; answer is a field) | [SuperGLUE/custom](../../license/superglue_record) |
-| text | `SuperglueRte` | Recognizing Textual Entailment (SuperGLUE merge) task | `premise`/`hypothesis` `[N, K_i]` byte matrices + `[N]` labels | [SuperGLUE/custom](../../license/superglue_rte) |
-| text | `SuperglueWic` | Word-in-Context word-sense disambiguation task | `word`/`sentence1`/`sentence2` `[N, K_i]` byte matrices + `[N]` bool labels | [SuperGLUE/custom](../../license/superglue_wic) |
-| text | `SuperglueWsc` | Winograd Schema Challenge coreference task | `text`/`span1`/`span2` `[N, K_i]` byte matrices + `[N]` bool labels | [SuperGLUE/custom](../../license/superglue_wsc) |
-| text | `AnliR1` | Adversarial NLI round 1 context-hypothesis pairs | `context`/`hypothesis` `[N, K_i]` byte matrices + `[N]` labels | [CC BY-NC-SA 4.0](../../license/anli_r1) |
-| text | `AnliR2` | Adversarial NLI round 2 context-hypothesis pairs | `context`/`hypothesis` `[N, K_i]` byte matrices + `[N]` labels | [CC BY-NC-SA 4.0](../../license/anli_r2) |
-| text | `AnliR3` | Adversarial NLI round 3 context-hypothesis pairs | `context`/`hypothesis` `[N, K_i]` byte matrices + `[N]` labels | [CC BY-NC-SA 4.0](../../license/anli_r3) |
-| text | `Xnli` | 15-language NLI dev/test pairs | `premise`/`hypothesis` `[N, K_i]` byte matrices + `[N]` labels + `[N]` language ids | [OANC/CC](../../license/xnli) |
-| audio | `Gtzan` | 999 genre clips (corrupt `jazz.00054.wav` skipped upstream) | lazy `[1, T_i]` F32 waveform per clip + genre index | [research-only](../../license/gtzan) |
-| text | `ArcEasy` | 2,251 train / 570 dev / 2,376 test questions | `question`/`choices` `[N, K_i]` byte matrices + `[N]` answer-key labels | [CC BY-SA 4.0](../../license/arc_easy) |
-| text | `ArcChallenge` | 1,119 train / 299 dev / 1,172 test questions | `question`/`choices` `[N, K_i]` byte matrices + `[N]` answer-key labels | [CC BY-SA 4.0](../../license/arc_challenge) |
-| text | `Cfq` | 95,743 train / 11,968 dev / 11,968 test pairs (MCD1) | `question`/`sparql` `[N, K_i]` byte matrices, unlabeled | [Apache 2.0](../../license/cfq) |
-| text | `Scan` | 16,728 train / 4,182 test commands (simple split) | `command`/`actions` `[N, K_i]` byte matrices, unlabeled | [MIT](../../license/scan) |
-| text | `Flores101` | 997 dev / 1,012 devtest sentence pairs x 101 target languages | `english`/`target` `[N, K_i]` byte matrices + `[N]` language labels | [CC BY-SA 4.0](../../license/flores101) |
-| text | `MathDataset` | module-labelled question/answer pairs; train merges three difficulty trees | `question`/`answer`/`difficulty` `[N, K_i]` byte matrices + `[N]` module labels | [Apache 2.0](../../license/math_dataset) |
-| text | `Xsum` | 204,045 train / 11,332 validation / 11,334 test pairs | flat `document` byte blob + `[N]` `document_lengths` + `[N, K]` padded `summary` | [custom/research](../../license/xsum) |
-| text | `Lm1b` | ~30.3M train / ~0.3M heldout tokenized sentences | flat `sentence` byte blob + `[N]` `sentence_lengths` | [custom/research](../../license/lm1b) |
-| tabular | `ForestFires` | 517 rows | `[517, 12]` F32 features + `[517]` F32 burned hectares | [CC BY 4.0](../../license/forest_fires) |
-| tabular | `GermanCredit` | 1,000 rows | `[1000, 24]` F32 features + `[1000]` F32 good/bad labels | [CC BY 4.0](../../license/german_credit) |
-| text | `TriviaQa` | 61,888 train / 7,993 dev / 7,701 test questions (wikipedia domain) | `question`/`answer`/`aliases` `[N, K_i]` byte matrices; test emits `question` only | [Apache 2.0](../../license/trivia_qa) |
-| image | `PatchCamelyon` | 262,144 train / 32,768 validation / 32,768 test | `[N, 3, 96, 96]` F32 NCHW + `[N]` labels | [MIT](../../license/patch_camelyon) |
-| text | `Wiki40B` | ~2.9M train / 128k validation / 162k test articles (en) | flat `article` byte blob + `[N]` `article_lengths` | [CC BY-SA 3.0](../../license/wiki40b) |
-| image | `Voc2007` | 2,501 train / 2,510 val / 4,952 test images | `[T, 5]` F32 boxes + lazy `[3, H, W]` images | [VOC terms](../../license/voc2007) |
-| image | `Voc2012` | 5,717 train / 5,823 val images | `[T, 5]` F32 boxes + lazy `[3, H, W]` images | [VOC terms](../../license/voc2012) |
-| image | `Kitti` | 7,481 train / 7,518 test images | `[T, 5]` F32 boxes + lazy `[3, H, W]` images | [CC BY-NC-SA 3.0](../../license/kitti) |
-| image | `Coco` | 118,287 train / 5,000 val images | `[T, 5]` F32 boxes + lazy `[3, H, W]` images | [COCO terms](../../license/coco) |
-| image | `WiderFace` | 12,880 train / 3,226 val / 16,097 test images | `[T, 5]` F32 boxes + lazy `[3, H, W]` images | [WIDER terms](../../license/wider_face) |
-| text | `SquadV1` | 87,599 train / 10,570 dev questions | flat byte blobs + offsets/lengths | [CC BY-SA 4.0](../../license/squad_v1) |
-| text | `MultiNli` | 393k train / 10k matched / 10k mismatched | `[N, K_i]` byte matrices + `[N]` labels | [see provenance](../../license/multi_nli) |
-| text | `Winogrande` | 40,398 train / 1,267 dev / 1,767 test | `[N, K_i]` byte matrices + `[N]` labels | [CC BY](../../license/winogrande) |
-| text | `Piqa` | 16,113 train / 1,838 valid / 3,084 test | `[N, K_i]` byte matrices + `[N]` labels | [AFL 3.0](../../license/piqa) |
-| text | `Openbookqa` | 4,957 train / 500 dev / 500 test | `[N, K_i]` byte matrices + `[N]` labels | [Apache 2.0](../../license/openbookqa) |
-| text | `YelpReviewFull` | 650,000 train / 50,000 test | `[N, 512]` F32 byte windows | [unspecified](../../license/yelp_review_full) |
-| text | `Dbpedia` | 560,000 train / 70,000 test | `[N, 512]` F32 byte windows | [CC BY-SA 3.0](../../license/dbpedia) |
-| text | `GoEmotions` | 43,410 train / 5,426 dev / 5,427 test | `[N, 512]` F32 byte windows + `[N, 28]` multi-hot | [Apache 2.0](../../license/go_emotions) |
-| text | `Enwik8` | 90M / 5M / 5M byte windows | `[seq_len]` token windows | [CC BY-SA](../../license/enwik8) |
-| tabular | `Adult` | 32,561 train / 16,281 test | `[N, 92]` F32 one-hot features + `[N]` labels | [CC BY 4.0](../../license/adult) |
-| tabular | `Covertype` | 581,012 rows | `[N, 54]` F32 features + `[N]` labels | [CC BY 4.0](../../license/covertype) |
-| image | `Quickdraw` | ~120k per class x 345 classes | `[N, 1, 28, 28]` F32 + `[N]` labels | [CC BY 4.0](../../license/quickdraw) |
-| image | `CocoCaptions` | 591,753 train / 25,014 val captions | lazy `[3, H, W]` images + `[K]` caption byte rows | [COCO terms](../../license/coco_captions) |
+| image | `Mnist` | 60,000 train / 10,000 test | `[N, 1, 28, 28]` F32 | [CC BY-SA 3.0](../license/mnist) |
+| image | `FashionMnist` | 60,000 train / 10,000 test | `[N, 1, 28, 28]` F32 | [MIT](../license/fashion_mnist) |
+| image | `KMnist` | 60,000 train / 10,000 test | `[N, 1, 28, 28]` F32 | [CC BY-SA 4.0](../license/kmnist) |
+| image | `Cifar10` | 50,000 train / 10,000 test | `[N, 3, 32, 32]` F32 NCHW | [unspecified](../license/cifar10) |
+| audio | `MiniSpeechCommands` | 8,000 clips | `[N, 1, 16000]` F32 PCM | [CC BY 4.0](../license/mini_speech_commands) |
+| audio | `Maestro` | 5,635,265 train / 736,985 test windows | `[25, 3]` note events | [CC BY-NC-SA 4.0](../license/maestro) |
+| text | `TinyShakespeare` | 1,115,394 bytes | `[seq_len]` token windows | [public domain](../license/tiny_shakespeare) |
+| video | `MovingMnist` | 10,000 sequences | `[T, 1, 64, 64]` per sample | [CC BY-SA 3.0 (mnist derivative)](../license/moving_mnist) |
+| image | `Cifar100` | 50,000 train / 10,000 test | `[N, 3, 32, 32]` F32 NCHW | [unspecified](../license/cifar100) |
+| image | `Emnist` | 112,800 train / 18,800 test (balanced) | `[N, 1, 28, 28]` F32 | [CC BY-SA 3.0](../license/emnist) |
+| text | `AgNews` | 120,000 train / 7,600 test | `[N, 512]` F32 byte windows | [unspecified](../license/ag_news) |
+| text | `Imdb` | 25,000 train / 25,000 test | `[N, 512]` F32 byte windows | [unspecified](../license/imdb) |
+| text | `YelpPolarity` | 560,000 train / 38,000 test | `[N, 512]` F32 byte windows | [unspecified](../license/yelp_polarity) |
+| audio | `SpeechCommands` | 84,843 train / 9,981 validation / 11,005 test | `[N, 1, 16000]` F32 PCM | [CC BY 4.0](../license/speech_commands) |
+| audio | `Groove` | 322,968 train / 39,261 test windows | `[seq_len, 3]` drum events | [CC BY 4.0](../license/groove) |
+| tabular | `Iris` | 150 rows | `[150, 4]` F32 features | [public domain](../license/iris) |
+| tabular | `Titanic` | 891 rows | `[891, 9]` F32 features | [unspecified](../license/titanic) |
+| image | `Stl10` | 5,000 train / 8,000 test (archive also carries 100,000 unlabeled) | `[N, 3, 96, 96]` F32 NCHW | [unspecified](../license/stl10) |
+| tabular | `Movielens100k` | 80,000 train / 20,000 test (u1 cross-validation) | `[N, 3]` F32 features + `[N]` F32 ratings | [see provenance](../license/movielens_100k) |
+| tabular | `Movielens1m` | 1,000,209 ratings unsplit | `[N, 3]` F32 features + `[N]` F32 ratings | [see provenance](../license/movielens_1m) |
+| audio | `LjSpeech` | 13,100 clips unsplit | `[N, K]` transcript bytes + lazy `[1, T]` waveforms | [public domain](../license/ljspeech) |
+| audio | `CremaD` | 7,442 clips; derived speaker-disjoint train/validation/test | `[N, 1, T]` F32 padded waveforms + `[N]` lengths/labels | [ODbL/custom](../license/crema_d) |
+| audio | `Vctk` | ~44k utterances across ~110 speakers, per-mic index | lazy `[1, T]` F32 FLAC waveforms + `[N]` speaker ids/lengths | [CC BY 4.0](../license/vctk) |
+| image | `CatsVsDogs` | 25,000 photos (12,500 per class) | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../license/cats_vs_dogs) |
+| image | `RockPaperScissors` | 2,520 train / 372 test | lazy `[1, 3, 300, 300]` F32 NCHW + `[N]` labels | [unspecified](../license/rock_paper_scissors) |
+| image | `HorsesOrHumans` | 1,027 train / 256 validation | lazy `[1, 3, 300, 300]` F32 NCHW + `[N]` labels | [unspecified](../license/horses_or_humans) |
+| image | `OxfordIiitPet` | 3,680 train + 3,669 test images over 37 breeds | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels, species, trimaps, head boxes | [unspecified](../license/oxford_iiit_pet) |
+| image | `StanfordDogs` | 20,580 images over 120 breeds | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../license/stanford_dogs) |
+| image | `Imagenette` | 9,469 train / 3,925 validation | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../license/imagenette) |
+| image | `Imagewang` | 14,669 train / 3,929 validation | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../license/imagewang) |
+| image | `Cub200` | 11,788 images over 200 species | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../license/cub200) |
+| image | `Eurosat` | 27,000 images over 10 classes | lazy `[1, 3, 64, 64]` F32 NCHW + `[N]` labels | [unspecified](../license/eurosat) |
+| image | `Food101` | 75,750 train / 25,250 test | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../license/food101) |
+| image | `Beans` | 1,034 train / 133 validation / 128 test | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../license/beans) |
+| image | `Dtd` | 1,880 train / 1,880 validation / 1,880 test (fold 1) | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../license/dtd) |
+| image | `Lfw` | 13,233 images over 5,749 identities | lazy `[1, 3, 250, 250]` F32 NCHW + `[N]` labels | [unspecified](../license/lfw) |
+| image | `UcMerced` | 2,100 images over 21 classes | lazy `[1, 3, 256, 256]` F32 NCHW + `[N]` labels | [unspecified](../license/uc_merced) |
+| image | `OxfordFlowers102` | 8,189 images over 102 classes | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../license/oxford_flowers102) |
+| image | `Places365Small` | 1,839,960 images over 365 classes | lazy `[1, 3, 256, 256]` F32 NCHW + `[N]` labels | [MIT](../license/places365_small) |
+| image | `Cars196` | 16,185 images over 196 classes | lazy `[1, 3, H, W]` F32 NCHW + `[N]` labels | [unspecified](../license/cars196) |
+| audio | `Librispeech` | 2,703 utterances from 40 speakers (dev-clean) | lazy `[1, T]` F32 FLAC waveforms + `[N]` speaker ids/lengths | [CC BY 4.0](../license/librispeech) |
+| audio | `Libritts` | 5,736 utterances from 40 speakers (dev-clean) | lazy `[1, T]` F32 WAV waveforms + `[N]` speaker ids/lengths | [CC BY 4.0](../license/libritts) |
+| audio | `Nsynth` | 4,096 four-second notes, 11 instrument families (test) | lazy `[1, T]` F32 WAV waveforms + `[N]` family/pitch/velocity | [CC BY 4.0](../license/nsynth) |
+| text | `GlueSst2` | Stanford Sentiment Treebank binary sentiment task | `[N, K]` sentence bytes + `[N]` labels | [GLUE/custom](../license/glue_sst2) |
+| text | `GlueCola` | Corpus of Linguistic Acceptability binary judgment task | `[N, K]` sentence bytes + `[N]` labels | [GLUE/custom](../license/glue_cola) |
+| text | `GlueQqp` | Quora Question Pairs duplicate-detection task | `[N, K]` question-pair bytes + `[N]` labels | [GLUE/custom](../license/glue_qqp) |
+| text | `GlueQnli` | Question-answering NLI task derived from SQuAD | `[N, K]` question/sentence bytes + `[N]` labels | [GLUE/custom](../license/glue_qnli) |
+| text | `GlueRte` | Recognizing Textual Entailment task | `[N, K]` sentence-pair bytes + `[N]` labels | [GLUE/custom](../license/glue_rte) |
+| text | `GlueWnli` | Winograd Schema NLI coreference task | `[N, K]` sentence-pair bytes + `[N]` labels | [GLUE/custom](../license/glue_wnli) |
+| text | `GlueMnli` | Multi-Genre Natural Language Inference task | `[N, K]` sentence-pair bytes + `[N]` labels | [GLUE/custom](../license/glue_mnli) |
+| text | `GlueStsb` | Semantic Textual Similarity regression task | `[N, K]` sentence-pair bytes + `[N]` scores | [GLUE/custom](../license/glue_stsb) |
+| image | `Svhn` | 73,257 train + 531,131 extra + 26,032 test cropped digits | `[N, 3, 32, 32]` F32 NCHW + `[N]` labels | [non-commercial](../license/svhn) |
+| image | `Smallnorb` | 24,300 train + 24,300 test stereo pairs | `[N, 2, 96, 96]` F32 + `[N]` labels + `[N, 4]` info | [CC BY-SA 3.0](../license/smallnorb) |
+| audio | `WavesYesno` | 60 recordings x 8 yes/no labels | `[N, 1, T]` F32 padded waveforms + `[N, 8]` labels | [CC BY 3.0](../license/waves_yesno) |
+| text | `SquadV2` | 130,319 train / 11,873 validation questions | question/context/answer byte matrices + answer_start + is_impossible | [CC BY-SA 4.0](../license/squad_v2) |
+| image | `Omniglot` | 19,280 train / 13,180 test images | lazy `[1, C, H, W]` F32 PNG decode | [MIT](../license/omniglot) |
+| text | `SuperglueBoolq` | Boolean Questions yes/no reading-comprehension task | `passage`/`question` `[N, K_i]` byte matrices + `[N]` bool labels | [SuperGLUE/custom](../license/superglue_boolq) |
+| text | `SuperglueCb` | CommitmentBank three-class NLI task | `premise`/`hypothesis` `[N, K_i]` byte matrices + `[N]` labels | [SuperGLUE/custom](../license/superglue_cb) |
+| text | `SuperglueCopa` | Choice of Plausible Alternatives causal-reasoning task | `premise`/`choice1`/`choice2`/`question` `[N, K_i]` byte matrices + `[N]` labels | [SuperGLUE/custom](../license/superglue_copa) |
+| text | `SuperglueMultirc` | Multi-Sentence Reading Comprehension answer-validation task | `passage`/`question`/`answer` `[N, K_i]` byte matrices + `[N]` labels | [SuperGLUE/custom](../license/superglue_multirc) |
+| text | `SuperglueRecord` | Reading Comprehension with Commonsense Reasoning cloze task | `passage`/`query`/`answer` `[N, K_i]` byte matrices (no labels; answer is a field) | [SuperGLUE/custom](../license/superglue_record) |
+| text | `SuperglueRte` | Recognizing Textual Entailment (SuperGLUE merge) task | `premise`/`hypothesis` `[N, K_i]` byte matrices + `[N]` labels | [SuperGLUE/custom](../license/superglue_rte) |
+| text | `SuperglueWic` | Word-in-Context word-sense disambiguation task | `word`/`sentence1`/`sentence2` `[N, K_i]` byte matrices + `[N]` bool labels | [SuperGLUE/custom](../license/superglue_wic) |
+| text | `SuperglueWsc` | Winograd Schema Challenge coreference task | `text`/`span1`/`span2` `[N, K_i]` byte matrices + `[N]` bool labels | [SuperGLUE/custom](../license/superglue_wsc) |
+| text | `AnliR1` | Adversarial NLI round 1 context-hypothesis pairs | `context`/`hypothesis` `[N, K_i]` byte matrices + `[N]` labels | [CC BY-NC-SA 4.0](../license/anli_r1) |
+| text | `AnliR2` | Adversarial NLI round 2 context-hypothesis pairs | `context`/`hypothesis` `[N, K_i]` byte matrices + `[N]` labels | [CC BY-NC-SA 4.0](../license/anli_r2) |
+| text | `AnliR3` | Adversarial NLI round 3 context-hypothesis pairs | `context`/`hypothesis` `[N, K_i]` byte matrices + `[N]` labels | [CC BY-NC-SA 4.0](../license/anli_r3) |
+| text | `Xnli` | 15-language NLI dev/test pairs | `premise`/`hypothesis` `[N, K_i]` byte matrices + `[N]` labels + `[N]` language ids | [OANC/CC](../license/xnli) |
+| audio | `Gtzan` | 999 genre clips (corrupt `jazz.00054.wav` skipped upstream) | lazy `[1, T_i]` F32 waveform per clip + genre index | [research-only](../license/gtzan) |
+| text | `ArcEasy` | 2,251 train / 570 dev / 2,376 test questions | `question`/`choices` `[N, K_i]` byte matrices + `[N]` answer-key labels | [CC BY-SA 4.0](../license/arc_easy) |
+| text | `ArcChallenge` | 1,119 train / 299 dev / 1,172 test questions | `question`/`choices` `[N, K_i]` byte matrices + `[N]` answer-key labels | [CC BY-SA 4.0](../license/arc_challenge) |
+| text | `Cfq` | 95,743 train / 11,968 dev / 11,968 test pairs (MCD1) | `question`/`sparql` `[N, K_i]` byte matrices, unlabeled | [Apache 2.0](../license/cfq) |
+| text | `Scan` | 16,728 train / 4,182 test commands (simple split) | `command`/`actions` `[N, K_i]` byte matrices, unlabeled | [MIT](../license/scan) |
+| text | `Flores101` | 997 dev / 1,012 devtest sentence pairs x 101 target languages | `english`/`target` `[N, K_i]` byte matrices + `[N]` language labels | [CC BY-SA 4.0](../license/flores101) |
+| text | `MathDataset` | module-labelled question/answer pairs; train merges three difficulty trees | `question`/`answer`/`difficulty` `[N, K_i]` byte matrices + `[N]` module labels | [Apache 2.0](../license/math_dataset) |
+| text | `Xsum` | 204,045 train / 11,332 validation / 11,334 test pairs | flat `document` byte blob + `[N]` `document_lengths` + `[N, K]` padded `summary` | [custom/research](../license/xsum) |
+| text | `Lm1b` | ~30.3M train / ~0.3M heldout tokenized sentences | flat `sentence` byte blob + `[N]` `sentence_lengths` | [custom/research](../license/lm1b) |
+| tabular | `ForestFires` | 517 rows | `[517, 12]` F32 features + `[517]` F32 burned hectares | [CC BY 4.0](../license/forest_fires) |
+| tabular | `GermanCredit` | 1,000 rows | `[1000, 24]` F32 features + `[1000]` F32 good/bad labels | [CC BY 4.0](../license/german_credit) |
+| text | `TriviaQa` | 61,888 train / 7,993 dev / 7,701 test questions (wikipedia domain) | `question`/`answer`/`aliases` `[N, K_i]` byte matrices; test emits `question` only | [Apache 2.0](../license/trivia_qa) |
+| image | `PatchCamelyon` | 262,144 train / 32,768 validation / 32,768 test | `[N, 3, 96, 96]` F32 NCHW + `[N]` labels | [MIT](../license/patch_camelyon) |
+| text | `Wiki40B` | ~2.9M train / 128k validation / 162k test articles (en) | flat `article` byte blob + `[N]` `article_lengths` | [CC BY-SA 3.0](../license/wiki40b) |
+| image | `Voc2007` | 2,501 train / 2,510 val / 4,952 test images | `[T, 5]` F32 boxes + lazy `[3, H, W]` images | [VOC terms](../license/voc2007) |
+| image | `Voc2012` | 5,717 train / 5,823 val images | `[T, 5]` F32 boxes + lazy `[3, H, W]` images | [VOC terms](../license/voc2012) |
+| image | `Kitti` | 7,481 train / 7,518 test images | `[T, 5]` F32 boxes + lazy `[3, H, W]` images | [CC BY-NC-SA 3.0](../license/kitti) |
+| image | `Coco` | 118,287 train / 5,000 val images | `[T, 5]` F32 boxes + lazy `[3, H, W]` images | [COCO terms](../license/coco) |
+| image | `WiderFace` | 12,880 train / 3,226 val / 16,097 test images | `[T, 5]` F32 boxes + lazy `[3, H, W]` images | [WIDER terms](../license/wider_face) |
+| text | `SquadV1` | 87,599 train / 10,570 dev questions | flat byte blobs + offsets/lengths | [CC BY-SA 4.0](../license/squad_v1) |
+| text | `MultiNli` | 393k train / 10k matched / 10k mismatched | `[N, K_i]` byte matrices + `[N]` labels | [see provenance](../license/multi_nli) |
+| text | `Winogrande` | 40,398 train / 1,267 dev / 1,767 test | `[N, K_i]` byte matrices + `[N]` labels | [CC BY](../license/winogrande) |
+| text | `Piqa` | 16,113 train / 1,838 valid / 3,084 test | `[N, K_i]` byte matrices + `[N]` labels | [AFL 3.0](../license/piqa) |
+| text | `Openbookqa` | 4,957 train / 500 dev / 500 test | `[N, K_i]` byte matrices + `[N]` labels | [Apache 2.0](../license/openbookqa) |
+| text | `YelpReviewFull` | 650,000 train / 50,000 test | `[N, 512]` F32 byte windows | [unspecified](../license/yelp_review_full) |
+| text | `Dbpedia` | 560,000 train / 70,000 test | `[N, 512]` F32 byte windows | [CC BY-SA 3.0](../license/dbpedia) |
+| text | `GoEmotions` | 43,410 train / 5,426 dev / 5,427 test | `[N, 512]` F32 byte windows + `[N, 28]` multi-hot | [Apache 2.0](../license/go_emotions) |
+| text | `Enwik8` | 90M / 5M / 5M byte windows | `[seq_len]` token windows | [CC BY-SA](../license/enwik8) |
+| tabular | `Adult` | 32,561 train / 16,281 test | `[N, 92]` F32 one-hot features + `[N]` labels | [CC BY 4.0](../license/adult) |
+| tabular | `Covertype` | 581,012 rows | `[N, 54]` F32 features + `[N]` labels | [CC BY 4.0](../license/covertype) |
+| image | `Quickdraw` | ~120k per class x 345 classes | `[N, 1, 28, 28]` F32 + `[N]` labels | [CC BY 4.0](../license/quickdraw) |
+| image | `CocoCaptions` | 591,753 train / 25,014 val captions | lazy `[3, H, W]` images + `[K]` caption byte rows | [COCO terms](../license/coco_captions) |
+| tabular | `WineQualityRed` | 1,599 unsplit rows | `[N, 11]` F32 features + `[N]` F32 quality scores | [CC BY 4.0](../license/wine_quality_red) |
+| tabular | `WineQualityWhite` | 4,898 unsplit rows | `[N, 11]` F32 features + `[N]` F32 quality scores | [CC BY 4.0](../license/wine_quality_white) |
+| audio | `SpokenDigit` | 2,500 clips in the TFDS train split | `[N, 1, T]` padded F32 PCM + `[N]` lengths and digit labels + filenames | [CC BY-SA 4.0](../license/spoken_digit) |
+| text | `BillSum` | 18,949 train / 3,269 test / 1,237 ca_test | UTF-8 document, summary, and title; per-sample U8 upload | [unspecified](../license/billsum) |
+| trajectory | `RobomimicPhLiftLowDim` | 200 variable-length Lift PH episodes | flat `[T, 55]` observations, `[T, 7]` actions, `[T]` rewards/discounts, `[T, 3]` flags, `[T, 32]` states, and `[N]`/mask metadata | [MIT](../license/robomimic_ph_lift_low_dim) |
+| time_series | `SmartwatchGestures` | 3,251 variable-length sequences (64,070 rows) | flat `[T, 6]` elapsed-ms/acceleration rows + `[N]` lengths, gestures, participants, attempts | [research or academic use only](../license/smartwatch_gestures) |
+| image | `PneumoniaMnist` | 4,708 train / 524 validation / 624 test | `[N, 1, 28, 28]` F32 + `[N]` labels | [CC BY 4.0](../license/pneumonia_mnist) |
+| tabular | `Penguins` | 334 rows | `[334, 4]` F32 features + `[334]` F32 species labels | [CC0 1.0](../license/penguins) |
+| image | `Cmaterdb` | 5,000 train / 1,000 test (Bangla) | `[N, 3, 32, 32]` F32 | [CC BY 4.0](../license/cmaterdb) |
+| image | `Bccd` | 205 train / 72 test images | `[T, 5]` F32 boxes + lazy `[3, H, W]` images | [MIT](../license/bccd) |
+| image | `TfFlowers` | 3,670 images (5 classes) | lazy `[1, 3, H, W]` images + `[N]` labels | [CC BY 2.0](../license/tf_flowers) |
+| image | `Malaria` | 27,558 images (2 classes) | lazy `[1, 3, H, W]` images + `[N]` labels | [public domain](../license/malaria) |
+| image | `ColorectalHistology` | 5,000 images (8 classes) | lazy `[1, 3, H, W]` images + `[N]` labels | [CC BY 4.0](../license/colorectal_histology) |
+| audio | `Esc50` | 2,000 clips (50 classes x 40, official 5 folds) | lazy `[1, T]` F32 mono 44.1 kHz waveform + `[N]` labels/folds | [CC BY-NC 3.0](../license/esc50) |
+| tabular | `EfronMorris75` | 18 players | `[18, 8]` F32 numeric fields + player names | [unspecified](../license/efron_morris75) |
+| text | `WebQuestions` | 3,778 train / 2,032 test QA rows | `[N, K_i]` F32 byte matrices over `utterance`, `targetValue`, `url` fields | [CC BY 4.0](../license/web_questions) |
+| text | `DefinitePronounResolution` | 1,322 train / 564 test records | `[N, K_i]` F32 byte matrices over `sentence`/`pronoun`/two `candidates` + `[N]` labels | [unspecified](../license/definite_pronoun_resolution) |
+| audio | `RavdessSpeech` | 1,440 clips (24 actors x 60, 8 emotions) | lazy `[1, T]` F32 mono 48 kHz waveform + `[N]` emotions/actors/lengths | [CC BY-NC-SA 4.0](../license/ravdess_speech) |
+| text | `MathQa` | 29,837 train / 4,475 validation / 2,985 test problems | `[N, K_i]` F32 byte matrices over 6 text fields + `[N]` labels (a-e) | [unspecified](../license/math_qa) |
+| text | `E2eCleaned` | 33,525 train / 4,299 validation / 4,693 test MR-text rows | `[N, K_i]` F32 byte matrices over `mr`/`ref`/`orig_mr` + `[N]` fixed flags | [CC BY-SA 4.0](../license/e2e_cleaned) |
 
 ## Registered packs
 
@@ -214,3 +238,219 @@ texts, and provenance live under `license/`.
 | `covertype` | 1.0.0 | archive.ics.uci.edu |
 | `quickdraw` | 1.0.0 | quickdraw_dataset GCS |
 | `coco_captions` | 1.0.0 | images.cocodataset.org |
+| `wine_quality_red` | 1.0.0 | UCI Wine Quality (DOI 10.24432/C56S3T) |
+| `wine_quality_white` | 1.0.0 | UCI Wine Quality (DOI 10.24432/C56S3T) |
+| `spoken_digit` | 1.0.9 | Free Spoken Digit Dataset v1.0.9 |
+| `billsum` | 3.0.0 | FiscalNote / TFDS BillSum v3 |
+| `robomimic_ph_lift_low_dim` | 1.0.1 | Stanford CS downloads / TFDS robomimic_ph |
+| `smartwatch_gestures` | 1.0.0 | tev.fbk.eu / TFDS smartwatch_gestures |
+| `pneumonia_mnist` | 1.0.0 | zenodo.org/records/10519652 |
+| `penguins` | 1.0.0 | allisonhorst.github.io/palmerpenguins |
+| `cmaterdb` | 1.0.0 | github.com/prabhuomkar/CMATERdb |
+| `bccd` | 1.0.0 | github.com/Shenggan/BCCD_Dataset |
+| `tf_flowers` | 3.0.1 | download.tensorflow.org/example_images |
+| `malaria` | 1.0.0 | lhncbc.nlm.nih.gov/publication/pub9932 |
+| `colorectal_histology` | 2.0.0 | zenodo.org/records/53169 |
+| `esc50` | 1.0.0 | github.com/karolpiczak/ESC-50 |
+| `efron_morris75` | 1.0.0 | pymc-devs/pymc-examples |
+| `web_questions` | 1.0.0 | worksheets.codalab.org |
+| `definite_pronoun_resolution` | 1.1.0 | datasets.huggingface.co S3 |
+| `ravdess_speech` | 1.0.0 | zenodo.org/records/1188976 |
+| `math_qa` | 1.0.0 | math-qa.github.io |
+| `e2e_cleaned` | 1.0.0 | github.com/tuetschek/e2e-cleaning |
+
+## OpenML tabular packs (96)
+
+OADS downloads and verifies these files. See the [OpenML loader](openml.md).
+
+| OADS pack | Source | Rows | Columns | License declared by OpenML |
+| --- | --- | --- | --- | --- |
+| `openml_2dplanes` | [2dplanes](https://www.openml.org/d/215) | 40,768 | 11 | Public |
+| `openml_abalone` | [abalone](https://www.openml.org/d/183) | 4,177 | 9 | Public |
+| `openml_ailerons` | [Ailerons](https://www.openml.org/d/296) | 13,750 | 41 | Public |
+| `openml_analcatdata_birthday` | [analcatdata_birthday](https://www.openml.org/d/456) | 365 | 4 | Public |
+| `openml_analcatdata_bondrate` | [analcatdata_bondrate](https://www.openml.org/d/453) | 57 | 12 | Public |
+| `openml_analcatdata_boxing2` | [analcatdata_boxing2](https://www.openml.org/d/444) | 132 | 4 | Public |
+| `openml_analcatdata_broadway` | [analcatdata_broadway](https://www.openml.org/d/443) | 95 | 10 | Public |
+| `openml_analcatdata_homerun` | [analcatdata_homerun](https://www.openml.org/d/449) | 163 | 28 | Public |
+| `openml_analcatdata_lawsuit` | [analcatdata_lawsuit](https://www.openml.org/d/450) | 264 | 5 | Public |
+| `openml_anneal` | [anneal](https://www.openml.org/d/2) | 898 | 39 | Public |
+| `openml_arrhythmia` | [arrhythmia](https://www.openml.org/d/5) | 452 | 280 | Public |
+| `openml_audiology` | [audiology](https://www.openml.org/d/7) | 226 | 70 | Public |
+| `openml_autompg` | [autoMpg](https://www.openml.org/d/196) | 398 | 8 | Public |
+| `openml_autos` | [autos](https://www.openml.org/d/9) | 205 | 26 | Public |
+| `openml_balance_scale` | [balance-scale](https://www.openml.org/d/11) | 625 | 5 | Public |
+| `openml_benzo32` | [benzo32](https://www.openml.org/d/434) | 195 | 33 | Public |
+| `openml_braziltourism` | [braziltourism](https://www.openml.org/d/186) | 412 | 9 | Public |
+| `openml_breast_w` | [breast-w](https://www.openml.org/d/15) | 699 | 10 | Public |
+| `openml_bridges` | [bridges](https://www.openml.org/d/327) | 105 | 13 | Public |
+| `openml_cloud` | [cloud](https://www.openml.org/d/210) | 108 | 7 | Public |
+| `openml_cmc` | [cmc](https://www.openml.org/d/23) | 1,473 | 10 | Public |
+| `openml_colic` | [colic](https://www.openml.org/d/25) | 368 | 28 | Public |
+| `openml_credit_approval` | [credit-approval](https://www.openml.org/d/29) | 690 | 16 | Public |
+| `openml_dermatology` | [dermatology](https://www.openml.org/d/35) | 366 | 35 | Public |
+| `openml_diabetes` | [diabetes](https://www.openml.org/d/37) | 768 | 9 | Public |
+| `openml_diamonds` | [diamonds](https://www.openml.org/d/42225) | 53,940 | 10 | public domain |
+| `openml_ecoli` | [ecoli](https://www.openml.org/d/39) | 336 | 8 | Public |
+| `openml_electricity` | [electricity](https://www.openml.org/d/151) | 45,312 | 9 | Public |
+| `openml_elusage` | [elusage](https://www.openml.org/d/228) | 55 | 3 | Public |
+| `openml_eucalyptus` | [eucalyptus](https://www.openml.org/d/188) | 736 | 20 | Public |
+| `openml_fishcatch` | [fishcatch](https://www.openml.org/d/232) | 158 | 8 | Public |
+| `openml_flags` | [flags](https://www.openml.org/d/285) | 194 | 30 | Public |
+| `openml_fruitfly` | [fruitfly](https://www.openml.org/d/199) | 125 | 5 | Public |
+| `openml_glass` | [glass](https://www.openml.org/d/41) | 214 | 10 | Public |
+| `openml_grub_damage` | [grub-damage](https://www.openml.org/d/338) | 155 | 9 | Public |
+| `openml_haberman` | [haberman](https://www.openml.org/d/43) | 306 | 4 | Public |
+| `openml_hayes_roth` | [hayes-roth](https://www.openml.org/d/329) | 160 | 5 | Public |
+| `openml_heart_c` | [heart-c](https://www.openml.org/d/49) | 303 | 14 | Public |
+| `openml_hepatitis` | [hepatitis](https://www.openml.org/d/55) | 155 | 20 | Public |
+| `openml_ionosphere` | [ionosphere](https://www.openml.org/d/59) | 351 | 35 | Public |
+| `openml_irish` | [irish](https://www.openml.org/d/451) | 500 | 6 | Public |
+| `openml_japanesevowels` | [JapaneseVowels](https://www.openml.org/d/375) | 9,961 | 15 | Public |
+| `openml_kin8nm` | [kin8nm](https://www.openml.org/d/189) | 8,192 | 9 | Public |
+| `openml_kr_vs_kp` | [kr-vs-kp](https://www.openml.org/d/3) | 3,196 | 37 | Public |
+| `openml_kropt` | [kropt](https://www.openml.org/d/184) | 28,056 | 7 | Public |
+| `openml_labor` | [labor](https://www.openml.org/d/4) | 57 | 17 | Public |
+| `openml_letter` | [letter](https://www.openml.org/d/6) | 20,000 | 17 | Public |
+| `openml_libras_move` | [libras_move](https://www.openml.org/d/299) | 360 | 91 | Public |
+| `openml_liver_disorders` | [liver-disorders](https://www.openml.org/d/8) | 345 | 7 | Public |
+| `openml_lowbwt` | [lowbwt](https://www.openml.org/d/203) | 189 | 10 | Public |
+| `openml_lymph` | [lymph](https://www.openml.org/d/10) | 148 | 19 | Public |
+| `openml_machine_cpu` | [machine_cpu](https://www.openml.org/d/230) | 209 | 7 | Public |
+| `openml_mammography` | [mammography](https://www.openml.org/d/310) | 11,183 | 7 | Public |
+| `openml_mbagrade` | [mbagrade](https://www.openml.org/d/190) | 61 | 3 | Public |
+| `openml_molecular_biology_promoters` | [molecular-biology_promoters](https://www.openml.org/d/164) | 106 | 59 | Public |
+| `openml_mushroom` | [mushroom](https://www.openml.org/d/24) | 8,124 | 23 | Public |
+| `openml_nursery` | [nursery](https://www.openml.org/d/26) | 12,960 | 9 | Public |
+| `openml_oil_spill` | [oil_spill](https://www.openml.org/d/311) | 937 | 50 | Public |
+| `openml_optdigits` | [optdigits](https://www.openml.org/d/28) | 5,620 | 65 | Public |
+| `openml_ozone_level` | [ozone_level](https://www.openml.org/d/301) | 2,536 | 73 | Public |
+| `openml_page_blocks` | [page-blocks](https://www.openml.org/d/30) | 5,473 | 11 | Public |
+| `openml_pah` | [pah](https://www.openml.org/d/424) | 80 | 113 | Public |
+| `openml_pbc` | [pbc](https://www.openml.org/d/200) | 418 | 19 | Public |
+| `openml_pendigits` | [pendigits](https://www.openml.org/d/32) | 10,992 | 17 | Public |
+| `openml_pharynx` | [pharynx](https://www.openml.org/d/213) | 195 | 12 | Public |
+| `openml_pol` | [pol](https://www.openml.org/d/201) | 15,000 | 49 | Public |
+| `openml_postoperative_patient_data` | [postoperative-patient-data](https://www.openml.org/d/34) | 90 | 9 | Public |
+| `openml_primary_tumor` | [primary-tumor](https://www.openml.org/d/171) | 339 | 18 | Public |
+| `openml_prnn_crabs` | [prnn_crabs](https://www.openml.org/d/446) | 200 | 8 | Public |
+| `openml_pyrim` | [pyrim](https://www.openml.org/d/217) | 74 | 28 | Public |
+| `openml_quake` | [quake](https://www.openml.org/d/209) | 2,178 | 4 | Public |
+| `openml_satimage` | [satimage](https://www.openml.org/d/182) | 6,430 | 37 | Public |
+| `openml_segment` | [segment](https://www.openml.org/d/36) | 2,310 | 20 | Public |
+| `openml_sick` | [sick](https://www.openml.org/d/38) | 3,772 | 30 | Public |
+| `openml_sleep` | [sleep](https://www.openml.org/d/205) | 62 | 8 | Public |
+| `openml_sonar` | [sonar](https://www.openml.org/d/40) | 208 | 61 | Public |
+| `openml_soybean` | [soybean](https://www.openml.org/d/42) | 683 | 36 | Public |
+| `openml_spambase` | [spambase](https://www.openml.org/d/44) | 4,601 | 58 | Public |
+| `openml_spect` | [SPECT](https://www.openml.org/d/336) | 267 | 23 | Public |
+| `openml_spectrometer` | [spectrometer](https://www.openml.org/d/313) | 531 | 103 | Public |
+| `openml_splice` | [splice](https://www.openml.org/d/46) | 3,190 | 62 | Public |
+| `openml_stock` | [stock](https://www.openml.org/d/223) | 950 | 10 | Public |
+| `openml_synthetic_control` | [synthetic_control](https://www.openml.org/d/377) | 600 | 62 | Public |
+| `openml_tae` | [tae](https://www.openml.org/d/48) | 151 | 6 | Public |
+| `openml_tic_tac_toe` | [tic-tac-toe](https://www.openml.org/d/50) | 958 | 10 | Public |
+| `openml_triazines` | [triazines](https://www.openml.org/d/206) | 186 | 61 | Public |
+| `openml_us_crime` | [us_crime](https://www.openml.org/d/315) | 1,994 | 128 | Public |
+| `openml_vehicle` | [vehicle](https://www.openml.org/d/54) | 846 | 19 | Public |
+| `openml_vineyard` | [vineyard](https://www.openml.org/d/192) | 52 | 4 | Public |
+| `openml_vote` | [vote](https://www.openml.org/d/56) | 435 | 17 | Public |
+| `openml_vowel` | [vowel](https://www.openml.org/d/307) | 990 | 13 | Public |
+| `openml_waveform_5000` | [waveform-5000](https://www.openml.org/d/60) | 5,000 | 41 | Public |
+| `openml_white_clover` | [white-clover](https://www.openml.org/d/343) | 63 | 32 | Public |
+| `openml_wine` | [wine](https://www.openml.org/d/187) | 178 | 14 | Public |
+| `openml_yeast` | [yeast](https://www.openml.org/d/181) | 1,484 | 9 | Public |
+| `openml_zoo` | [zoo](https://www.openml.org/d/62) | 101 | 18 | Public |
+
+## Local TFDS import registrations (86)
+
+Supply a local TFRecord export for the pinned TFDS version. See [prepared pack usage](prepared.md).
+
+| Dataset | TFDS version | Split rows |
+| --- | --- | --- |
+| `aeslc` | 1.0.0 | `test` 1,906, `train` 14,436, `validation` 1,960 |
+| `aflw2k3d` | 1.0.0 | `train` 2,000 |
+| `answer_equivalence` | 1.0.0 | `ae_dev` 4,446, `ae_test` 9,724, `dev_bidaf` 7,522, `dev_luke` 4,590, `dev_xlnet` 7,932, `train` 9,090 |
+| `asqa` | 2.0.0 | `dev` 948, `train` 4,353 |
+| `assin2` | 1.0.0 | `test` 2,448, `train` 6,500, `validation` 500 |
+| `binarized_mnist` | 1.0.0 | `test` 10,000, `train` 50,000, `validation` 10,000 |
+| `binary_alpha_digits` | 1.0.0 | `train` 1,404 |
+| `caltech_birds2010` | 0.1.1 | `test` 3,033, `train` 3,000 |
+| `cassava` | 0.1.0 | `test` 1,885, `train` 5,656, `validation` 1,889 |
+| `celeb_a` | 2.1.0 | `test` 19,962, `train` 162,770, `validation` 19,867 |
+| `cherry_blossoms` | 1.0.0 | `train` 1,215 |
+| `cifar100_n` | 1.0.1 | `test` 10,000, `train` 50,000 |
+| `cifar10_h` | 1.0.0 | `test` 10,000, `train` 50,000 |
+| `cifar10_n` | 1.0.4 | `test` 10,000, `train` 50,000 |
+| `citrus_leaves` | 0.1.2 | `train` 594 |
+| `clic` | 1.0.0 | `test` 428, `train` 1,633, `validation` 102 |
+| `clinc_oos` | 0.1.0 | `test` 4,500, `test_oos` 1,000, `train` 15,000, `train_oos` 100, `validation` 3,000, `validation_oos` 100 |
+| `cnn_dailymail` | 3.4.0 | `test` 11,490, `train` 287,113, `validation` 13,368 |
+| `coil100` | 2.0.0 | `train` 7,200 |
+| `colorectal_histology_large` | 2.0.0 | `test` 10 |
+| `coqa` | 1.0.0 | `test` 500, `train` 7,199 |
+| `corr2cause` | 1.0.0 | `dev` 2,246, `test` 2,246, `train` 411,452 |
+| `cos_e` | 0.0.1 | `train` 9,741, `validation` 1,221 |
+| `cosmos_qa` | 1.0.0 | `test` 6,963, `train` 25,262, `validation` 2,985 |
+| `covid19` | 1.0.0 | `train` 11,266,422 |
+| `criteo` | 1.0.1 | `train` 13,979,592 |
+| `cs_restaurants` | 1.0.0 | `test` 842, `train` 3,569, `validation` 781 |
+| `dart` | 0.1.0 | `test` 12,552, `train` 62,659, `validation` 6,980 |
+| `databricks_dolly` | 1.0.0 | `train` 15,014 |
+| `deep1b` | 1.0.0 | `database` 9,990,000, `test` 10,000 |
+| `diamonds` | 1.0.0 | `train` 53,940 |
+| `doc_nli` | 1.0.0 | `test` 267,086, `train` 942,314, `validation` 234,258 |
+| `dolphin_number_word` | 0.0.3 | `test` 3,507, `train` 864 |
+| `drop` | 2.0.0 | `dev` 9,536, `train` 77,409 |
+| `dsprites` | 2.1.0 | `train` 737,280 |
+| `duke_ultrasound` | 2.0.0 | `A` 1,362, `B` 1,194, `MARK` 420, `test` 438, `train` 2,556, `validation` 278 |
+| `eraser_multi_rc` | 0.1.1 | `test` 4,848, `train` 24,029, `validation` 3,214 |
+| `esnli` | 0.1.0 | `test` 9,824, `train` 549,367, `validation` 9,842 |
+| `gap` | 0.1.1 | `test` 2,000, `train` 2,000, `validation` 454 |
+| `geirhos_conflict_stimuli` | 1.0.0 | `test` 1,280 |
+| `gigaword` | 1.2.0 | `test` 1,951, `train` 3,803,957, `validation` 189,651 |
+| `glove100_angular` | 1.0.0 | `database` 1,183,514, `test` 10,000 |
+| `gsm8k` | 1.0.0 | `test` 1,319, `test_socratic` 1,319, `train` 7,473, `train_socratic` 7,473 |
+| `gtzan_music_speech` | 1.0.0 | `train` 128 |
+| `hellaswag` | 1.1.0 | `test` 10,003, `test_ind_activitynet` 1,870, `test_ind_wikihow` 3,132, `test_ood_activitynet` 1,651, `test_ood_wikihow` 3,350, `train` 39,905, `train_activitynet` 14,740, `train_wikihow` 25,165, `validation` 10,042, `validation_ind_activitynet` 1,809, `validation_ind_wikihow` 3,192, `validation_ood_activitynet` 1,434, `validation_ood_wikihow` 3,607 |
+| `higgs` | 2.0.0 | `train` 11,000,000 |
+| `hillstrom` | 1.0.0 | `train` 64,000 |
+| `howell` | 1.0.0 | `train` 544 |
+| `irc_disentanglement` | 2.0.0 | `test` 10, `train` 153, `validation` 10 |
+| `kddcup99` | 1.0.1 | `test` 311,029, `train` 4,898,431 |
+| `lambada` | 1.0.0 | `test` 5,153, `train` 4,869 |
+| `librispeech_lm` | 0.1.0 | `train` 40,418,260 |
+| `mctaco` | 1.0.0 | `test` 9,442, `validation` 3,783 |
+| `movie_rationales` | 0.1.0 | `test` 199, `train` 1,600, `validation` 200 |
+| `multi_news` | 2.1.0 | `test` 5,622, `train` 44,972, `validation` 5,622 |
+| `natural_instructions` | 1.0.1 | `train` 5,040,134 |
+| `natural_questions_open` | 1.0.0 | `train` 87,925, `validation` 3,610 |
+| `ogbg_molpcba` | 0.1.3 | `test` 43,793, `train` 350,343, `validation` 43,793 |
+| `opinosis` | 1.0.0 | `train` 51 |
+| `pet_finder` | 1.0.0 | `test` 14,465, `train` 58,311 |
+| `plant_leaves` | 0.1.1 | `train` 4,502 |
+| `plantae_k` | 0.1.0 | `train` 2,153 |
+| `q_re_cc` | 1.0.0 | `test` 16,451, `train` 63,501 |
+| `qasc` | 0.1.0 | `test` 920, `train` 8,134, `validation` 926 |
+| `quac` | 1.0.0 | `train` 83,568, `validation` 7,354 |
+| `reddit` | 1.0.0 | `train` 3,848,330 |
+| `s3o4d` | 1.0.0 | `bunny_test` 20,000, `bunny_train` 80,000, `dragon_test` 20,000, `dragon_train` 80,000 |
+| `scene_parse150` | 1.0.0 | `test` 2,000, `train` 20,210 |
+| `schema_guided_dialogue` | 1.0.0 | `dev` 2,482, `test` 4,201, `train` 16,142 |
+| `sci_tail` | 1.0.0 | `test` 2,126, `train` 23,097, `validation` 1,304 |
+| `scicite` | 1.0.0 | `test` 1,859, `train` 8,194, `validation` 916 |
+| `sentiment140` | 1.0.0 | `test` 498, `train` 1,600,000 |
+| `shapes3d` | 2.0.0 | `train` 480,000 |
+| `sift1m` | 1.0.0 | `database` 1,000,000, `test` 10,000 |
+| `snli` | 1.1.0 | `test` 10,000, `train` 550,152, `validation` 10,000 |
+| `stanford_online_products` | 1.0.0 | `test` 60,502, `train` 59,551 |
+| `symmetric_solids` | 1.0.0 | `test` 40,000, `train` 360,000 |
+| `ted_multi_translate` | 1.1.0 | `test` 7,213, `train` 258,098, `validation` 6,049 |
+| `the300w_lp` | 1.0.0 | `train` 61,225 |
+| `trec` | 1.0.0 | `test` 500, `train` 5,452 |
+| `unnatural_instructions` | 0.0.1 | `train` 66,010 |
+| `web_nlg` | 0.1.0 | `test_all` 4,928, `test_unseen` 2,433, `train` 18,102, `validation` 2,268 |
+| `wiki_bio` | 0.1.0 | `test` 72,831, `train` 582,659, `validation` 72,831 |
+| `wiki_table_questions` | 1.0.0 | `split-1-dev` 2,810, `split-1-train` 11,321, `split-2-dev` 2,838, `split-2-train` 11,312, `split-3-dev` 2,838, `split-3-train` 11,311, `test` 4,344, `train` 14,149 |
+| `wiki_table_text` | 1.0.0 | `test` 2,000, `train` 10,000, `validation` 1,318 |
+| `wsc273` | 1.0.0 | `test` 273 |
