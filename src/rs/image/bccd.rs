@@ -4,7 +4,7 @@
 //! [`ensure_pack`](crate::core::pack::ensure_pack) under `bccd/1.0.0`.
 //! `ImageSets/Main/{train,test}.txt` supplies the official id list; each
 //! id resolves to `JPEGImages/{id}.jpg` plus `Annotations/{id}.xml` in
-//! VOC layout, parsed by the shared [`voc2007`](crate::image::voc2007)
+//! VOC layout, parsed by the shared [`voc2007`]
 //! annotation decoder into `[xmin, ymin, xmax, ymax, class]` rows in
 //! native pixels. Only the `[T, 5]` F32 box matrix is resident;
 //! [`oa::data::Dataset::get_item`] lazily decodes one `[3, H, W]` image.

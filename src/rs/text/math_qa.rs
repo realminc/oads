@@ -178,7 +178,7 @@ impl MathQa {
 	}
 
 	/// `[N]` F32 label matrix — `correct` letter `a`..=`e` as 0..=4
-	/// into [`CLASSES`].
+	/// into `CLASSES`.
 	#[must_use]
 	pub const fn labels(&self) -> Option<&Matrix> {
 		self.data.labels.as_ref()
