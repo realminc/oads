@@ -1,0 +1,13 @@
+LibriSpeech evaluation splits (dev-other, test-clean, test-other)
+
+Source: https://www.openslr.org/resources/12/{dev-other,test-clean,test-other}.tar.gz
+License: CC-BY-4.0 (LibriVox public-domain narrations)
+Citation: Panayotov et al., "Librispeech: An ASR Corpus Based on
+Public Domain Audio Books", ICASSP 2015.
+
+The three held-out evaluation members (2,864 / 2,620 / 2,939
+utterances) are distributed through this pack. `*.trans.txt`
+transcripts join `<speaker>-<chapter>-<n>.flac` clips at index time;
+speaker ids derive from the directory prefix, not from the upstream
+SPEAKERS.TXT table. dev-clean ships separately in the `librispeech`
+pack.

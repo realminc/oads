@@ -1,0 +1,13 @@
+FLEURS en_us (Few-shot Learning Evaluation of Universal
+Representations of Speech)
+
+Source: https://storage.googleapis.com/xtreme_translations/FLEURS102/en_us.tar.gz
+License: CC-BY-4.0
+Citation: Conneau et al., "FLEURS: Few-shot Learning Evaluation of
+Universal Representations of Speech", SLT 2022.
+
+Only the en_us language member is distributed through this pack.
+`<split>.tsv` rows carry speaker id, wav file name, raw and normalized
+transcriptions, character stream, sample count, and gender; clips live
+under `en_us/audio/<split>/`. Splits are the official train/dev/test
+partition of the FLoRes-200 read-aloud recordings.

@@ -1,0 +1,12 @@
+LibriTTS-R (train_clean_100, dev_clean, test_clean)
+
+Source: https://www.openslr.org/resources/141/{train_clean_100,dev_clean,test_clean}.tar.gz
+License: CC-BY-4.0 (same terms as LibriTTS/LibriVox public-domain narrations)
+Citation: Koizumi et al., "LibriTTS-R: A Restored Multi-Speaker
+Text-to-Speech Corpus", Interspeech 2023.
+
+LibriTTS-R restores the original LibriTTS recordings with the Miipher
+speech-restoration model; member layout is byte-compatible with
+LibriTTS (`LibriTTS_R/<split>/<speaker>/<chapter>/*.wav` plus
+`*.normalized.txt` transcripts). Only the train-clean-100, dev-clean,
+and test-clean members are distributed through this pack.

@@ -131,6 +131,15 @@ itself.
 | `ravdess_speech` | RAVDESS speech audio (Livingstone & Russo 2018), Zenodo 1188976 | CC BY-NC-SA 4.0 | [ravdess_speech/CC-BY-NC-SA-4.0.txt](ravdess_speech/CC-BY-NC-SA-4.0.txt) |
 | `math_qa` | MathQA math word problems (AQUA-RAT, Amini et al. 2019) | unspecified | [math_qa/provenance.txt](math_qa/provenance.txt) |
 | `e2e_cleaned` | E2E NLG cleaned corpus (Dusek et al. 2019), e2e-cleaning repo | CC BY-SA 4.0 | [e2e_cleaned/CC-BY-SA-4.0.txt](e2e_cleaned/CC-BY-SA-4.0.txt) |
+| `librispeech_train` | OpenSLR LibriSpeech train-clean-360 (Panayotov et al., LibriVox) | CC BY 4.0 | [librispeech_train/provenance.txt](librispeech_train/provenance.txt) |
+| `musan` | OpenSLR MUSAN (Snyder, Chen, Povey) | CC BY 4.0 | [musan/provenance.txt](musan/provenance.txt) |
+| `rirs_noises` | OpenSLR SLR28 RIRS_NOISES (Ko et al., RWCP/REVERB/AIR + simulated) | Apache-2.0 | [rirs_noises/Apache-2.0.txt](rirs_noises/Apache-2.0.txt) |
+| `voicebank_demand` | University of Edinburgh CSTR (Valentini-Botinhao, noisy speech database) | CC BY 4.0 | [voicebank_demand/provenance.txt](voicebank_demand/provenance.txt) |
+| `libritts_r` | OpenSLR LibriTTS-R (Koizumi et al., Miipher-restored LibriTTS) | CC BY 4.0 | [libritts_r/provenance.txt](libritts_r/provenance.txt) |
+| `fleurs` | Google FLEURS en_us (Conneau et al., FLoRes read-aloud speech) | CC BY 4.0 | [fleurs/provenance.txt](fleurs/provenance.txt) |
+| `librispeech_eval` | OpenSLR LibriSpeech eval splits (Panayotov et al., LibriVox) | CC BY 4.0 | [librispeech_eval/provenance.txt](librispeech_eval/provenance.txt) |
+| `earnings21` | Earnings-21 earnings calls (Rev.com, Interspeech 2021), GitHub @c05ab6fd | CC BY-SA 4.0 | [earnings21/CC-BY-SA-4.0.txt](earnings21/CC-BY-SA-4.0.txt) |
+| `earnings22` | Earnings-22 global earnings calls (Rev.com), GitHub @c05ab6fd | CC BY-SA 4.0 | [earnings22/CC-BY-SA-4.0.txt](earnings22/CC-BY-SA-4.0.txt) |
 
 The `tensorflow_datasets/` entry below is code attribution, not a dataset pack.
 

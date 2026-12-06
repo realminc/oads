@@ -59,6 +59,16 @@ fn wav_skips_unknown_chunks_before_data() {
 fn wav_rejects_non_wave_and_non_pcm() {
 	assert!(parse(b"not a wav").is_err());
 	let mut wav = make_wav(&[1], 16_000, 1, 16);
-	wav[20] = 3; // format tag 3 = IEEE float, not PCM
+	wav[20] = 6; // format tag 6 = A-law, not PCM or IEEE float
 	assert!(parse(&wav).is_err());
+}
+
+#[test]
+fn wav_parses_ieee_float_clip() {
+	let mut wav = make_wav(&[1], 16_000, 1, 16);
+	wav[20] = 3; // format tag 3 = IEEE float
+	wav[34] = 32; // 32-bit samples
+	let view = parse(&wav).expect("parse IEEE float");
+	assert_eq!(view.format, 3);
+	assert_eq!(view.bits_per_sample, 32);
 }

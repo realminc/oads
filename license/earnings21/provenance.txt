@@ -1,0 +1,16 @@
+Earnings-21 (also referred to as earnings21)
+
+Source: https://github.com/revdotcom/speech-datasets @c05ab6fd
+	(earnings21/ media, transcripts, rttms, and metadata CSVs)
+License: CC-BY-SA-4.0
+Citation: Del Rio et al., "Earnings-21: A Practical Benchmark for ASR
+in the Wild", Interspeech 2021.
+
+A 39-hour corpus of 44 earnings calls spanning nine financial sectors,
+intended to benchmark ASR systems in the wild with attention to named
+entity recognition. `<id>.nlp` rows carry token, speaker, ts, endTs,
+punctuation, case, tags, and wer_tags fields; `*.wer_tag.json`
+sidecars name entity classes, `*.rttm` files carry diarization, and
+`file_metadata.csv`/`eval10_metadata.csv`/`speaker_metadata.csv` carry
+per-file duration, sample rate, company, sector, and speaker metadata.
+Eleven files form the upstream eval-10 subset (`eval` flag).

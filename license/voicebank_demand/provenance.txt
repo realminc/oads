@@ -1,0 +1,14 @@
+pack: voicebank_demand
+source: Noisy speech database for training speech enhancement
+  algorithms and TTS models (University of Edinburgh DataShare)
+url: https://datashare.ed.ac.uk/handle/10283/2791
+fetched: 2026-12-04
+license: see license/README.md label for voicebank_demand
+
+VoiceBank+DEMAND (Valentini-Botinhao et al., SSW 2016) — paired clean
+and noisy read speech: 11,572 training utterances from 28 speakers
+and 824 test utterances from 2 speakers at 48 kHz mono WAV, with
+noise drawn from DEMAND, domestic/office, and metro environments.
+Upstream train/test partitions are speaker-disjoint.
+
+License: CC BY 4.0.

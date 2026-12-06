@@ -32,3 +32,25 @@ mod test_gtzan;
 mod test_ravdess_speech;
 #[path = "audio/test_spoken_digit.rs"]
 mod test_spoken_digit;
+
+#[path = "audio/test_librispeech_train.rs"]
+mod test_librispeech_train;
+#[path = "audio/test_musan.rs"]
+mod test_musan;
+#[path = "audio/test_rirs_noises.rs"]
+mod test_rirs_noises;
+#[path = "audio/test_voicebank_demand.rs"]
+mod test_voicebank_demand;
+
+#[path = "audio/test_earnings21.rs"]
+mod test_earnings21;
+#[path = "audio/test_earnings22.rs"]
+mod test_earnings22;
+#[path = "audio/test_fleurs.rs"]
+mod test_fleurs;
+
+#[path = "audio/test_librispeech_eval.rs"]
+mod test_librispeech_eval;
+
+#[path = "audio/test_libritts_r.rs"]
+mod test_libritts_r;

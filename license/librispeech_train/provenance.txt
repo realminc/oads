@@ -1,0 +1,18 @@
+pack: librispeech_train
+source: LibriSpeech ASR corpus train-clean-360 (OpenSLR SLR12)
+url: https://www.openslr.org/resources/12/train-clean-360.tar.gz
+mirror: https://www.modelscope.cn/api/v1/datasets/pkufool/LibriSpeech/repo?Revision=master&FilePath=train-clean-360.tar.gz
+fetched: 2026-12-04
+license: see license/README.md label for librispeech_train
+
+LibriSpeech (Panayotov et al., "LibriSpeech: An ASR Corpus Based on
+Public Domain Audio Books", ICASSP 2015) — read English speech from
+LibriVox public-domain audiobooks.
+
+Only the train-clean-360 subset (104,014 utterances, 921 speakers,
+~360 h, 16 kHz mono FLAC) is distributed through this pack.
+`*.trans.txt` transcripts join `<speaker>-<chapter>-<n>.flac` clips at
+index time; speaker ids derive from the directory prefix, not from
+the upstream SPEAKERS.TXT table.
+
+License: CC BY 4.0.

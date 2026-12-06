@@ -12724,6 +12724,3990 @@
     "samples": "33,525 train / 4,299 validation / 4,693 test MR-text rows",
     "shape": "`[N, K_i]` F32 byte matrices over `mr`/`ref`/`orig_mr` + `[N]` fixed flags"
    }
+  },
+  {
+   "name": "librispeech_train",
+   "domain": "audio",
+   "class": "LibrispeechTrain",
+   "version": "1.0.0",
+   "license": "CC-BY-4.0",
+   "license_label": "CC BY 4.0",
+   "license_file": "provenance.txt",
+   "upstream": "OpenSLR LibriSpeech train-clean-360 (Panayotov et al., LibriVox)",
+   "upstream_short": "openslr.org/12",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [
+    {
+     "name": "SAMPLE_RATE",
+     "type": "usize",
+     "value": "16000",
+     "export": false,
+     "doc": "PCM samples per second; every clip is 16,000 Hz mono FLAC."
+    }
+   ],
+   "doc": {
+    "samples": "104,014 utterances from 921 speakers (train-clean-360, ~360 h)",
+    "shape": "lazy `[1, T]` F32 FLAC waveforms + `[N]` speaker ids/lengths"
+   },
+   "files": [
+    {
+     "name": "train-clean-360.tar.gz",
+     "size": 23049477885,
+     "shake256": "7f5bc383236142adfec04a086e7eeb6e31999e500661d2a0a4c9c47c036fab35",
+     "urls": [
+      "https://www.modelscope.cn/api/v1/datasets/pkufool/LibriSpeech/repo?Revision=master&FilePath=train-clean-360.tar.gz",
+      "https://www.openslr.org/resources/12/train-clean-360.tar.gz"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "musan",
+   "domain": "audio",
+   "class": "Musan",
+   "version": "1.0.0",
+   "license": "CC-BY-4.0",
+   "license_label": "CC BY 4.0",
+   "license_file": "provenance.txt",
+   "upstream": "OpenSLR MUSAN (Snyder, Chen, Povey)",
+   "upstream_short": "openslr.org/17",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [
+    {
+     "name": "SAMPLE_RATE",
+     "type": "usize",
+     "value": "16000",
+     "export": false,
+     "doc": "PCM samples per second; every clip is 16,000 Hz mono WAV."
+    }
+   ],
+   "doc": {
+    "samples": "~109 h music/noise/speech over several providers (~2,000 clips)",
+    "shape": "lazy `[1, T]` F32 WAV waveforms + `[N]` kind/source/lengths"
+   },
+   "files": [
+    {
+     "name": "musan.tar.gz",
+     "size": 11086114085,
+     "shake256": "d0ae821043b017e6bb3ead46ebd79b3c3516e3480ec889055ea2da5ede5489bf",
+     "urls": [
+      "https://www.modelscope.cn/api/v1/datasets/manyeyes/MUSAN/repo?Revision=master&FilePath=raw/musan.tar.gz",
+      "https://www.openslr.org/resources/17/musan.tar.gz"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rirs_noises",
+   "domain": "audio",
+   "class": "RirsNoises",
+   "version": "1.0.0",
+   "license": "Apache-2.0",
+   "license_label": "Apache-2.0",
+   "license_file": "Apache-2.0.txt",
+   "upstream": "OpenSLR SLR28 RIRS_NOISES (Ko et al., RWCP/REVERB/AIR + simulated)",
+   "upstream_short": "openslr.org/28",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [
+    {
+     "name": "SAMPLE_RATE",
+     "type": "usize",
+     "value": "16000",
+     "export": false,
+     "doc": "PCM samples per second; every clip is 16,000 Hz mono WAV."
+    }
+   ],
+   "doc": {
+    "samples": "simulated + real RIRs, isotropic and point-source noises (~61k clips)",
+    "shape": "lazy `[1, T]` F32 WAV waveforms + `[N]` kind/lengths"
+   },
+   "files": [
+    {
+     "name": "rirs_noises.zip",
+     "size": 1311166223,
+     "shake256": "6979d2bb6509da84e3749d880c115faa9e6369ee55bc5d8458b2b8b0cb37e6c6",
+     "urls": [
+      "https://www.modelscope.cn/api/v1/datasets/manyeyes/rirs_noises/repo?Revision=master&FilePath=rirs_noises.zip",
+      "https://www.openslr.org/resources/28/rirs_noises.zip"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "voicebank_demand",
+   "domain": "audio",
+   "class": "VoicebankDemand",
+   "version": "1.0.0",
+   "license": "CC-BY-4.0",
+   "license_label": "CC BY 4.0",
+   "license_file": "provenance.txt",
+   "upstream": "University of Edinburgh CSTR (Valentini-Botinhao, noisy speech database)",
+   "upstream_short": "datashare.ed.ac.uk 10283/2791",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [
+    {
+     "name": "SAMPLE_RATE",
+     "type": "usize",
+     "value": "48000",
+     "export": false,
+     "doc": "PCM samples per second; every clip is 48,000 Hz mono WAV."
+    }
+   ],
+   "doc": {
+    "samples": "11,572 train (28 spk) + 824 test (2 spk) paired noisy/clean utterances",
+    "shape": "lazy `[1, T]` F32 noisy waveforms paired to aligned clean labels"
+   },
+   "files": [
+    {
+     "name": "clean_testset_wav.zip",
+     "size": 154332064,
+     "shake256": "19486a62eb0b0724a7809c2c5ee56e5083bed3c8ff6b5ad54a616ea28ed7b401",
+     "urls": [
+      "https://datashare.ed.ac.uk/server/api/core/bitstreams/dec213d3-bf57-4777-9663-c24bdce92d5e/content"
+     ]
+    },
+    {
+     "name": "noisy_testset_wav.zip",
+     "size": 170578854,
+     "shake256": "3a64479877cc16463ab5a932b48360cef1e26ea0461e44acd261bff52f604ec7",
+     "urls": [
+      "https://datashare.ed.ac.uk/server/api/core/bitstreams/13c1bfbf-14a6-41db-9b41-8f7310f01ad5/content"
+     ]
+    },
+    {
+     "name": "clean_trainset_28spk_wav.zip",
+     "size": 2486057279,
+     "shake256": "a1044d75f3b0afd0bd09426883bc8283aab7e3f872080af9067e0f33607671e6",
+     "urls": [
+      "https://datashare.ed.ac.uk/server/api/core/bitstreams/245452b6-6235-44b6-a6f9-e7eb19797769/content"
+     ]
+    },
+    {
+     "name": "noisy_trainset_28spk_wav.zip",
+     "size": 2830205201,
+     "shake256": "3cca3dce658cdd636835e659fdbf1c9dddb8bb42c6de31cc16e2d24ec7d77f75",
+     "urls": [
+      "https://datashare.ed.ac.uk/server/api/core/bitstreams/ecb5a102-bb00-46d3-8af5-40c79823b837/content"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "libritts_r",
+   "domain": "audio",
+   "class": "LibrittsR",
+   "version": "1.0.0",
+   "license": "CC-BY-4.0",
+   "license_label": "CC BY 4.0",
+   "license_file": "provenance.txt",
+   "upstream": "OpenSLR LibriTTS-R (Koizumi et al., Miipher-restored LibriTTS)",
+   "upstream_short": "openslr.org/141",
+   "progress": true,
+   "split": {
+    "kind": "enum",
+    "doc": "Official LibriTTS-R split selection.",
+    "variants": [
+     {
+      "name": "Train",
+      "doc": "`train_clean_100.tar.gz` members (~100 h restored speech).",
+      "default": true
+     },
+     {
+      "name": "Dev",
+      "doc": "`dev_clean.tar.gz` members."
+     },
+     {
+      "name": "Test",
+      "doc": "`test_clean.tar.gz` members."
+     }
+    ],
+    "dispatch": {
+     "Train": "Train",
+     "Test": "Test",
+     "Validation": "Dev"
+    }
+   },
+   "config": [
+    {
+     "name": "split",
+     "type": "LibrittsRSplit",
+     "generic": "split",
+     "default": "LibrittsRSplit::Train",
+     "doc": "Which official split contributes utterances."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [],
+   "doc": {
+    "samples": "33,236 train (231 spk) + 5,736 dev + 4,837 test restored utterances",
+    "shape": "lazy `[1, T]` F32 WAV waveforms + `[N]` speaker ids/lengths/transcripts"
+   },
+   "files": [
+    {
+     "name": "train_clean_100.tar.gz",
+     "size": 8129817509,
+     "shake256": "1ac97daa93916faa66b4c619a7d95ceb7f222b9c3e63bac5aa8a8bd1463e4869",
+     "urls": [
+      "https://www.openslr.org/resources/141/train_clean_100.tar.gz",
+      "https://openslr.elda.org/resources/141/train_clean_100.tar.gz"
+     ]
+    },
+    {
+     "name": "dev_clean.tar.gz",
+     "size": 1357352348,
+     "shake256": "5350928ebacc8d2b64760aa3b70cea62cc8c158605f7e1bf59a41da628cca4d3",
+     "urls": [
+      "https://www.openslr.org/resources/141/dev_clean.tar.gz",
+      "https://openslr.elda.org/resources/141/dev_clean.tar.gz"
+     ]
+    },
+    {
+     "name": "test_clean.tar.gz",
+     "size": 1294768623,
+     "shake256": "8e58c9c3fb9391f71271ee7ffdeeeeb01b00aca6b99a6f32fbcb14b0477c94fa",
+     "urls": [
+      "https://www.openslr.org/resources/141/test_clean.tar.gz",
+      "https://openslr.elda.org/resources/141/test_clean.tar.gz"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "fleurs",
+   "domain": "audio",
+   "class": "Fleurs",
+   "version": "1.0.0",
+   "license": "CC-BY-4.0",
+   "license_label": "CC BY 4.0",
+   "license_file": "provenance.txt",
+   "upstream": "Google FLEURS en_us (Conneau et al., FLoRes read-aloud speech)",
+   "upstream_short": "xtreme_translations/FLEURS102",
+   "progress": true,
+   "split": {
+    "kind": "enum",
+    "doc": "Official FLEURS split selection.",
+    "variants": [
+     {
+      "name": "Train",
+      "doc": "`train.tsv` + `audio/train/` members.",
+      "default": true
+     },
+     {
+      "name": "Dev",
+      "doc": "`dev.tsv` + `audio/dev/` members."
+     },
+     {
+      "name": "Test",
+      "doc": "`test.tsv` + `audio/test/` members."
+     }
+    ],
+    "dispatch": {
+     "Train": "Train",
+     "Test": "Test",
+     "Validation": "Dev"
+    }
+   },
+   "config": [
+    {
+     "name": "split",
+     "type": "FleursSplit",
+     "generic": "split",
+     "default": "FleursSplit::Train",
+     "doc": "Which official split contributes utterances."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [],
+   "doc": {
+    "samples": "en_us train/dev/test read-aloud utterances with speaker + gender",
+    "shape": "lazy `[1, T]` F32 WAV waveforms + `[N]` speaker ids/genders/lengths/transcripts"
+   },
+   "files": [
+    {
+     "name": "en_us.tar.gz",
+     "size": 1848241090,
+     "shake256": "d7496617858391bc5eb9b4c5ade201ca15748eaabdef1cb0082c2adedb35750e",
+     "urls": [
+      "https://storage.googleapis.com/xtreme_translations/FLEURS102/en_us.tar.gz"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "librispeech_eval",
+   "domain": "audio",
+   "class": "LibrispeechEval",
+   "version": "1.0.0",
+   "license": "CC-BY-4.0",
+   "license_label": "CC BY 4.0",
+   "license_file": "provenance.txt",
+   "upstream": "OpenSLR LibriSpeech eval splits (Panayotov et al., LibriVox)",
+   "upstream_short": "openslr.org/12",
+   "progress": true,
+   "split": {
+    "kind": "enum",
+    "doc": "Official LibriSpeech evaluation split selection.",
+    "variants": [
+     {
+      "name": "DevOther",
+      "doc": "`dev-other.tar.gz` members."
+     },
+     {
+      "name": "TestClean",
+      "doc": "`test-clean.tar.gz` members; canonical clean ASR test set.",
+      "default": true
+     },
+     {
+      "name": "TestOther",
+      "doc": "`test-other.tar.gz` members."
+     }
+    ],
+    "dispatch": {
+     "Test": "TestClean",
+     "Validation": "DevOther"
+    }
+   },
+   "config": [
+    {
+     "name": "split",
+     "type": "LibrispeechEvalSplit",
+     "generic": "split",
+     "default": "LibrispeechEvalSplit::TestClean",
+     "doc": "Which official evaluation split contributes utterances."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [],
+   "doc": {
+    "samples": "2,864 dev-other + 2,620 test-clean + 2,939 test-other utterances",
+    "shape": "lazy `[1, T]` F32 FLAC waveforms + `[N]` speaker ids/lengths/transcripts"
+   },
+   "files": [
+    {
+     "name": "dev-other.tar.gz",
+     "size": 314305928,
+     "shake256": "63c4bb1ef35524a75dfe6ac58f1562933cec91844f68f7220df62d5430a69192",
+     "urls": [
+      "https://www.openslr.org/resources/12/dev-other.tar.gz",
+      "https://openslr.elda.org/resources/12/dev-other.tar.gz"
+     ]
+    },
+    {
+     "name": "test-clean.tar.gz",
+     "size": 346663984,
+     "shake256": "ff281b9b2de50defc51cee21fca46961a9829405aa9d7bd5267b8a7d61c7c297",
+     "urls": [
+      "https://www.openslr.org/resources/12/test-clean.tar.gz",
+      "https://openslr.elda.org/resources/12/test-clean.tar.gz"
+     ]
+    },
+    {
+     "name": "test-other.tar.gz",
+     "size": 328757843,
+     "shake256": "bd31950c9d728915ec0b8efa5219ca49065228d69e1fe389f2b8883b7b5f048e",
+     "urls": [
+      "https://www.openslr.org/resources/12/test-other.tar.gz",
+      "https://openslr.elda.org/resources/12/test-other.tar.gz"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "earnings21",
+   "domain": "audio",
+   "class": "Earnings21",
+   "version": "1.0.0",
+   "license": "CC-BY-SA-4.0",
+   "license_label": "CC BY-SA 4.0",
+   "license_file": "CC-BY-SA-4.0.txt",
+   "upstream": "Earnings-21 earnings calls (Rev.com, Interspeech 2021), GitHub @c05ab6fd",
+   "upstream_short": "github.com/revdotcom/speech-datasets",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "doc": {
+    "samples": "44 earnings calls (~39 h, 9 sectors) with word-timestamped transcripts; 11-file eval subset",
+    "shape": "lazy `[1, T]` F32 mono MP3 waveforms at native rate + `[N]` sectors/durations/sample_rates/eval flags/transcripts"
+   },
+   "files": [
+    {
+     "name": "4320211.mp3",
+     "size": 13144562,
+     "shake256": "07f3ab90bbfce0172326bff1c4e629a0ae56d116ff6e8ee1f51a31bf618aa754",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4320211.mp3"
+     ]
+    },
+    {
+     "name": "4320211.nlp",
+     "size": 195519,
+     "shake256": "0935e9ad083651b89a63844344595641cee5c8e04579fa09a18fa23385fd5ae7",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4320211.nlp"
+     ]
+    },
+    {
+     "name": "4320211.rttm",
+     "size": 55196,
+     "shake256": "b2f2ccb1c5ffd81feaea6cbc5cd2f1fb476fe0be7c61b34f343d3e4a493cb7d3",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4320211.rttm"
+     ]
+    },
+    {
+     "name": "4320211.wer_tag.json",
+     "size": 47534,
+     "shake256": "514d0e35bba495183373528c3180379875d3d88027ad03aa13087fb525f83fa4",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4320211.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4330115.mp3",
+     "size": 9836786,
+     "shake256": "430a3443021f2d46431d4bcad96a37293f51142fb4a86e605cf56f40d8aebbbf",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4330115.mp3"
+     ]
+    },
+    {
+     "name": "4330115.nlp",
+     "size": 147534,
+     "shake256": "672e4c751d16935c0e66baa7296d26860ea21b9d7e8611254f98df53dc8fc7fd",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4330115.nlp"
+     ]
+    },
+    {
+     "name": "4330115.rttm",
+     "size": 32979,
+     "shake256": "42d70d72a74818c1dec2427de528c4e0b014cff14ec6151530e093bdcee1aa25",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4330115.rttm"
+     ]
+    },
+    {
+     "name": "4330115.wer_tag.json",
+     "size": 31127,
+     "shake256": "6484e92bfd08355f86d80a56f34698b303f84ddb9aa47a8ba30ba839ed914db0",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4330115.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4341191.mp3",
+     "size": 22963730,
+     "shake256": "8fe13ae781ae4d80614a24ea2ed7385228fa75174a70a83a7d056c70f15e2bc8",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4341191.mp3"
+     ]
+    },
+    {
+     "name": "4341191.nlp",
+     "size": 319689,
+     "shake256": "68c3008cd5ccba4bed2c90d25a1912026e82caa46826891e1ecec46bc38de9ce",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4341191.nlp"
+     ]
+    },
+    {
+     "name": "4341191.rttm",
+     "size": 94280,
+     "shake256": "dc914233fd12559005782786ca6558325df023780e5d5021a9950c633b039ba6",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4341191.rttm"
+     ]
+    },
+    {
+     "name": "4341191.wer_tag.json",
+     "size": 93315,
+     "shake256": "1dc14f0fcdc23d25fe365713134278e341792d218ce765e5b760a3d53206a96e",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4341191.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4344338.mp3",
+     "size": 21767314,
+     "shake256": "64c27367cc63b54d1961e4c458aad098dfddf4d461ef27156289ad557d9ef3d6",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4344338.mp3"
+     ]
+    },
+    {
+     "name": "4344338.nlp",
+     "size": 155365,
+     "shake256": "a4da2676ab9f1af42baad90d579ad483af0ba64f7de44929a95b75c7e9825441",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4344338.nlp"
+     ]
+    },
+    {
+     "name": "4344338.rttm",
+     "size": 38803,
+     "shake256": "ea82fdedc32750a2dccbffad9e614306ef5dfb8a898ed617476c7a6ffe50a965",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4344338.rttm"
+     ]
+    },
+    {
+     "name": "4344338.wer_tag.json",
+     "size": 33738,
+     "shake256": "9db3177bbf52269577dfaee33265b930faa5ad3f12f92a5d17a912654716b1e6",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4344338.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4344866.mp3",
+     "size": 13102994,
+     "shake256": "294816c44d2edc9cd1382266d4732e098d342b5cbe43507e97c3e9a91a251cf9",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4344866.mp3"
+     ]
+    },
+    {
+     "name": "4344866.nlp",
+     "size": 202601,
+     "shake256": "201d2d73c279e5e12194e9c955d067bf3aff9393b8a818c706422da12dbe27fa",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4344866.nlp"
+     ]
+    },
+    {
+     "name": "4344866.rttm",
+     "size": 44325,
+     "shake256": "d9c196653dc4c6a67478b044f30f86d29362dbc01af1d6bde31d8aa881dc2605",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4344866.rttm"
+     ]
+    },
+    {
+     "name": "4344866.wer_tag.json",
+     "size": 46194,
+     "shake256": "9fd80d1ff9759892138ecb85454a6fafcf342f2e57f9e92fdacd08fd4fc50f4e",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4344866.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4346818.mp3",
+     "size": 7907009,
+     "shake256": "284f0cc4150f33b8f64886bcc5e49c5bae6341d45aa5f0fc2e150f09e8c9b2f4",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4346818.mp3"
+     ]
+    },
+    {
+     "name": "4346818.nlp",
+     "size": 250080,
+     "shake256": "9e20528641aae9ec09e84ce977229979683e77b7182192b9aefee033ad62cc03",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4346818.nlp"
+     ]
+    },
+    {
+     "name": "4346818.rttm",
+     "size": 57602,
+     "shake256": "dee190c81d5c16882400ea8434802eae56e4abb6cc675b10dd7b9ca12fcf411d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4346818.rttm"
+     ]
+    },
+    {
+     "name": "4346818.wer_tag.json",
+     "size": 56772,
+     "shake256": "94c0e4ddf11949322d6c1c002d6a5b704e451b12b0b4fd7d144798eb4bf257db",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4346818.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4346923.mp3",
+     "size": 14129410,
+     "shake256": "5ec985f9008b6cdcc2987a38db93d3ec187b8bc29a968c9073f3ecdd5556f3b1",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4346923.mp3"
+     ]
+    },
+    {
+     "name": "4346923.nlp",
+     "size": 233124,
+     "shake256": "537bf7ed1397a085d7eadd8b22342b3aabe0f66e04d191e1e0b71e3e7caaaccb",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4346923.nlp"
+     ]
+    },
+    {
+     "name": "4346923.rttm",
+     "size": 69802,
+     "shake256": "d30e859d902277969d0981517333226e2da632bc8b51a2f306241a28bcdfb3b4",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4346923.rttm"
+     ]
+    },
+    {
+     "name": "4346923.wer_tag.json",
+     "size": 55976,
+     "shake256": "b893af4f0e3efe80ede0a80aaa6e13e759637dd6ba28d952eec901f44eb2cc2f",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4346923.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4359732.mp3",
+     "size": 78192684,
+     "shake256": "496902a6dddd03a9eaeaf3bb05718227890d9915d1f7cb462cec7a9119ad4471",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4359732.mp3"
+     ]
+    },
+    {
+     "name": "4359732.nlp",
+     "size": 274679,
+     "shake256": "be71ee9f672ffa3d0573fc2275121168f4a5a00ad5fe31c32b1bc8104fa8f3e6",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4359732.nlp"
+     ]
+    },
+    {
+     "name": "4359732.rttm",
+     "size": 67271,
+     "shake256": "c6b8fd4743ea327cde3b6ea0af5a51acb63110be7bef2095be133422747d6fde",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4359732.rttm"
+     ]
+    },
+    {
+     "name": "4359732.wer_tag.json",
+     "size": 77515,
+     "shake256": "e71607de4504648e36818fee7713e0ba42e20e86b83c1f520b6bb7ed6afe497f",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4359732.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4359971.mp3",
+     "size": 15040946,
+     "shake256": "9a3dc6ab3e8671e49d9c4ff6cf286aef8ba586cb8374357a763d261f32e1a1d2",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4359971.mp3"
+     ]
+    },
+    {
+     "name": "4359971.nlp",
+     "size": 219315,
+     "shake256": "f3bae17207d1e338dbf1aafcec22269907ef230b6a5025d547b7366e1dc4abb0",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4359971.nlp"
+     ]
+    },
+    {
+     "name": "4359971.rttm",
+     "size": 57812,
+     "shake256": "fd19129fb1a03e9e0ab3986bf165fca01b96ed3b8e3bbd03b6f3d0eaeffedb80",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4359971.rttm"
+     ]
+    },
+    {
+     "name": "4359971.wer_tag.json",
+     "size": 65091,
+     "shake256": "fb9b503c28a316dcce1989f791d237eeabc73743563c5f064030d5e97baebabe",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4359971.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4360366.mp3",
+     "size": 15628248,
+     "shake256": "61f7c79d33ebc81265022ee2439c576bc15d8aec8b132cf267829fde0f0a1041",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4360366.mp3"
+     ]
+    },
+    {
+     "name": "4360366.nlp",
+     "size": 235059,
+     "shake256": "85be708c7900c9839b3bc93bc735a77046a50b5d7f9b30ce2346e4bfe8d4f1e4",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4360366.nlp"
+     ]
+    },
+    {
+     "name": "4360366.rttm",
+     "size": 51459,
+     "shake256": "37f36a4a927b49da6b763a8d841ce092b5a976f445129f8338993d876912c549",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4360366.rttm"
+     ]
+    },
+    {
+     "name": "4360366.wer_tag.json",
+     "size": 54574,
+     "shake256": "62d3751b1aca4c0a38a5988856035479ee4d82e9bdfb4be44ecc987373b589ec",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4360366.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4360674.mp3",
+     "size": 7156739,
+     "shake256": "f8a5b896d555c08bfe53f012462d99f4c460bbbc758b65098ef9a68d01dc35e8",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4360674.mp3"
+     ]
+    },
+    {
+     "name": "4360674.nlp",
+     "size": 221660,
+     "shake256": "2e78b3ad70d709e4e851d236c513fae2d891803b652798c80b3d00f64fef4e84",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4360674.nlp"
+     ]
+    },
+    {
+     "name": "4360674.rttm",
+     "size": 47027,
+     "shake256": "1854d7b2292a23cbaf84f9203cd13715b7e34c53ff2aeb66c7831538ed8f4d66",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4360674.rttm"
+     ]
+    },
+    {
+     "name": "4360674.wer_tag.json",
+     "size": 66555,
+     "shake256": "e631d64437b3c915ceea7e49865fd17c93ac14c3dd688949c142c25f04026b54",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4360674.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4360717.mp3",
+     "size": 18046577,
+     "shake256": "c5fe56f5d7f40b653bedeb1c8f098acaa4a85bb37a8759336ad0d5080e1af792",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4360717.mp3"
+     ]
+    },
+    {
+     "name": "4360717.nlp",
+     "size": 274236,
+     "shake256": "c62fe081c9bacfe7098256cd50a02bd4e160eaeedb2363f59fcfeff05a9429b0",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4360717.nlp"
+     ]
+    },
+    {
+     "name": "4360717.rttm",
+     "size": 68696,
+     "shake256": "dc67033d2d56b58b7fbb34ddaa09bd3d89d51dd07d2683eb62077f6e80f92bcb",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4360717.rttm"
+     ]
+    },
+    {
+     "name": "4360717.wer_tag.json",
+     "size": 53421,
+     "shake256": "790cb4459cd0ef4457017370a67fbfe4cbed6d874bb03c9a135eac1962bfe3b7",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4360717.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4361631.mp3",
+     "size": 30736548,
+     "shake256": "3afd41b2f98c86590c665ecbde2fcefe775120463701b95fb75a0c2bac6d3a72",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4361631.mp3"
+     ]
+    },
+    {
+     "name": "4361631.nlp",
+     "size": 202434,
+     "shake256": "70e1dbab2254bd5b3e0a3eda9c9ee852cc128c9a280c40c1a366da75b8a66072",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4361631.nlp"
+     ]
+    },
+    {
+     "name": "4361631.rttm",
+     "size": 19988,
+     "shake256": "a077c2f30b8292e1f699360edc9335ff060792c75d8e524968e12559170e2833",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4361631.rttm"
+     ]
+    },
+    {
+     "name": "4361631.wer_tag.json",
+     "size": 55837,
+     "shake256": "e9b5e1997f9d251686d5f049f98f7608e35784cad9b13bec9a287aec079034c0",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4361631.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4363614.mp3",
+     "size": 11123251,
+     "shake256": "1d7b5ea277ae2421457b61f92398018a7eb7f7b04564b9e42623282b869f6bcc",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4363614.mp3"
+     ]
+    },
+    {
+     "name": "4363614.nlp",
+     "size": 307284,
+     "shake256": "80bcb13d6f3e7845b481157c84309b9d4a05f6285e38ed26271870be02484a2b",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4363614.nlp"
+     ]
+    },
+    {
+     "name": "4363614.rttm",
+     "size": 91238,
+     "shake256": "dd2bf3cb47fbc6c878013a699fb7453654931ec9a9fa4d572ba5b5817b396a3d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4363614.rttm"
+     ]
+    },
+    {
+     "name": "4363614.wer_tag.json",
+     "size": 55127,
+     "shake256": "7d5c953686e3570b303931e63bfb0c1683cfc470236cdfcac363d754b6841a53",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4363614.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4364366.mp3",
+     "size": 6979627,
+     "shake256": "501457a740b4f08db859ce767b0f6221db20a987901d524280f4fb0a8a4e99f4",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4364366.mp3"
+     ]
+    },
+    {
+     "name": "4364366.nlp",
+     "size": 183824,
+     "shake256": "6894af65c335af786c680466ed8f25f1a8b966dc4a82088ec1e8c22a341e089d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4364366.nlp"
+     ]
+    },
+    {
+     "name": "4364366.rttm",
+     "size": 26838,
+     "shake256": "b3d9aa8b816a3d0e3791fe2ea69d2af3be68f822cf79ed0586cdf887c68dba93",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4364366.rttm"
+     ]
+    },
+    {
+     "name": "4364366.wer_tag.json",
+     "size": 48566,
+     "shake256": "ac0763ef73971f651996ff6ac8621b33f2eea5f876d55a086eec754e5566987f",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4364366.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4365024.mp3",
+     "size": 12986196,
+     "shake256": "e567d0c56fc779baf19faeac13b8ce8e76524245554bbff3c3211dcc6a48b253",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4365024.mp3"
+     ]
+    },
+    {
+     "name": "4365024.nlp",
+     "size": 268517,
+     "shake256": "0c5f25e5e3974a4846cae5e3ead76d6647f9d7651bc2df840867d08a624ac834",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4365024.nlp"
+     ]
+    },
+    {
+     "name": "4365024.rttm",
+     "size": 52884,
+     "shake256": "13e108ef5054783c81bf51fddf75f2f988417be60c90798912f141f0b8b31f7c",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4365024.rttm"
+     ]
+    },
+    {
+     "name": "4365024.wer_tag.json",
+     "size": 78389,
+     "shake256": "ff558e4072e6455a0f4898417ceb190dd1e08cf4d8786ad808f7c7a58c429ccb",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4365024.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4365948.mp3",
+     "size": 15049550,
+     "shake256": "cce44bbbe78091efd09e274259006a745b3fe141913efc391b95255e60863ebf",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4365948.mp3"
+     ]
+    },
+    {
+     "name": "4365948.nlp",
+     "size": 154165,
+     "shake256": "4da3967f52d08648a928ecbad290093bd7ca8169b97572cb155234670ec46838",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4365948.nlp"
+     ]
+    },
+    {
+     "name": "4365948.rttm",
+     "size": 28238,
+     "shake256": "0dd53c238e2dd19879b97a65d4351bcf7fc88aee293948b0f046e3509d05f5dc",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4365948.rttm"
+     ]
+    },
+    {
+     "name": "4365948.wer_tag.json",
+     "size": 49911,
+     "shake256": "f15fa107b5d69a5faaaf94b1c3b79535293b1ef530a534335a8aa741c53e34a9",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4365948.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4366302.mp3",
+     "size": 25052788,
+     "shake256": "a58f07622aa5ba08ad48582118f28c18043555e3b53a90724e3d997478e37c27",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4366302.mp3"
+     ]
+    },
+    {
+     "name": "4366302.nlp",
+     "size": 222124,
+     "shake256": "bc73091fdd8ac59a682080572418f930e77aa80d15aa98385032b59da23fd054",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4366302.nlp"
+     ]
+    },
+    {
+     "name": "4366302.rttm",
+     "size": 49317,
+     "shake256": "98728d6b50f7ac9855b1248d2be744c97bbfc51e2d2c37a981eb124dc77bf604",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4366302.rttm"
+     ]
+    },
+    {
+     "name": "4366302.wer_tag.json",
+     "size": 60161,
+     "shake256": "cfc1d32daa511d8f2991991f18c5d7260897632510ee9f7bb00dbee2c2849313",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4366302.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4366429.mp3",
+     "size": 48126686,
+     "shake256": "b63996bf52d23d2076983e7ba1236a9779c27285a0ec2e745dd953ee05f7a754",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4366429.mp3"
+     ]
+    },
+    {
+     "name": "4366429.nlp",
+     "size": 259241,
+     "shake256": "e0eafbbba6c447f886d4f7674e2ebfc6069c97af02c8bc6361af6d8382f488a1",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4366429.nlp"
+     ]
+    },
+    {
+     "name": "4366429.rttm",
+     "size": 49956,
+     "shake256": "dc9e446393c92c0f723647eee92387fa16aa72507c9102e39020fbfb1ba8ab97",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4366429.rttm"
+     ]
+    },
+    {
+     "name": "4366429.wer_tag.json",
+     "size": 62023,
+     "shake256": "b1658d20a1fcf7a5bd570c32b25a4932dc7edc69a22ee10ce1ebfe6f0b95158b",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4366429.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4366522.mp3",
+     "size": 9088686,
+     "shake256": "7301da851de5e125e6c565bec7d637a3e8667e4c05d60925a703d347067ee1b8",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4366522.mp3"
+     ]
+    },
+    {
+     "name": "4366522.nlp",
+     "size": 96239,
+     "shake256": "681d5b039689152e2b1bd2092f10da446fc1e8fccaa653f307fd9137a8cf5c31",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4366522.nlp"
+     ]
+    },
+    {
+     "name": "4366522.rttm",
+     "size": 26228,
+     "shake256": "7b008bf8a81ea6339a8cf99d396a0c67eb3d4a70e4a13f8da2a12c9afeb59e09",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4366522.rttm"
+     ]
+    },
+    {
+     "name": "4366522.wer_tag.json",
+     "size": 27619,
+     "shake256": "11688e5130e82fa2ba7b8175a94515736df912de7b777a099cd93f5bc8d6320a",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4366522.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4366893.mp3",
+     "size": 7100338,
+     "shake256": "ec7150257fcaa21f3363b5ec2bf3dec195a6d2d25c7e5ea4b1d2447e78936ba7",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4366893.mp3"
+     ]
+    },
+    {
+     "name": "4366893.nlp",
+     "size": 144992,
+     "shake256": "0264b12c4680fa7e6b0cc273acf8cabaaaa0a05582da44d48677de1d39454db7",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4366893.nlp"
+     ]
+    },
+    {
+     "name": "4366893.rttm",
+     "size": 34265,
+     "shake256": "119feaa1f4ca7a94e3e3853726f92ef8deb940e1babb2d261a08446f36f9f417",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4366893.rttm"
+     ]
+    },
+    {
+     "name": "4366893.wer_tag.json",
+     "size": 37431,
+     "shake256": "ebbe3d1d595300f44b2c392148ea7d780836858d727a4962fdfb5bf2a7cf2963",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4366893.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4367318.mp3",
+     "size": 6884498,
+     "shake256": "dc39fee369e11faa6e68460bd6888565732c94b2b01392685937a41643848f58",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4367318.mp3"
+     ]
+    },
+    {
+     "name": "4367318.nlp",
+     "size": 97497,
+     "shake256": "d9b6b149b1b72cd408efdd0a2d4d11a20387d8e9d71435abf390b3c4d4e9a8cf",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4367318.nlp"
+     ]
+    },
+    {
+     "name": "4367318.rttm",
+     "size": 25636,
+     "shake256": "92fda03ded99326e7d9a2ff1e7ee8efa4db7f9d7abedcef50b716e96a21923b8",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4367318.rttm"
+     ]
+    },
+    {
+     "name": "4367318.wer_tag.json",
+     "size": 20910,
+     "shake256": "0fa742cdaa0d3f325177c5d344fe35222d41d1be10cf122ed6134bc026c0e0fe",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4367318.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4367535.mp3",
+     "size": 12702482,
+     "shake256": "292dcc7a7b1226eee3f0821b005b68f8c333ee88ea465d9a2bda5c1e4116ea82",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4367535.mp3"
+     ]
+    },
+    {
+     "name": "4367535.nlp",
+     "size": 160724,
+     "shake256": "1ea668cddbdfe32d175dea63f301fc78729fc987cd6e920dcd37b2d71a157355",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4367535.nlp"
+     ]
+    },
+    {
+     "name": "4367535.rttm",
+     "size": 36678,
+     "shake256": "3a8a64e06ce1da88f28fd177a0006154a424f79455368f0f0cbb965f5592066f",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4367535.rttm"
+     ]
+    },
+    {
+     "name": "4367535.wer_tag.json",
+     "size": 34786,
+     "shake256": "8e45a8fcdbc895e0ef3e48cc75ca43c7834e782b64b2190684a67faa11daf3bc",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4367535.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4368670.mp3",
+     "size": 29416684,
+     "shake256": "a8b62dddd1b1791a9b8f880678b9e7575bed505c7a3c1ae296943583d4c577e7",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4368670.mp3"
+     ]
+    },
+    {
+     "name": "4368670.nlp",
+     "size": 254622,
+     "shake256": "d9d40352b4078fde8253a7f7c6b3fb9126f389de69331ace8ff77f76dc751f47",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4368670.nlp"
+     ]
+    },
+    {
+     "name": "4368670.rttm",
+     "size": 51666,
+     "shake256": "931c6825cbc4208edcd247dcea32ba77dd349f2ebd39ab15518c5111a22d7f3d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4368670.rttm"
+     ]
+    },
+    {
+     "name": "4368670.wer_tag.json",
+     "size": 58533,
+     "shake256": "c71b0e559c221d81126f6dfa9abfc7699b4c28b043c6118fc8638008f1f6ca0a",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4368670.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4374910.mp3",
+     "size": 8115314,
+     "shake256": "f65346af85ab673e9c31391b94bedcbce39c908e5ad67c4ef65bf94d980a38ed",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4374910.mp3"
+     ]
+    },
+    {
+     "name": "4374910.nlp",
+     "size": 106257,
+     "shake256": "b1357df4797514afd057ec6e0625efb03abd7e85ca62d865875fcc9c99093b8d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4374910.nlp"
+     ]
+    },
+    {
+     "name": "4374910.rttm",
+     "size": 27246,
+     "shake256": "4aebce3c118c6bbe6d27aa6befab6e7eb27424cc921c27bcc104c683df90a3b2",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4374910.rttm"
+     ]
+    },
+    {
+     "name": "4374910.wer_tag.json",
+     "size": 16883,
+     "shake256": "76ae52218b637727ad1da19a231b981f2b8226e6ff871ea5dd62ff1f5d1ec175",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4374910.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4375653.mp3",
+     "size": 13889969,
+     "shake256": "e30c6c141cebe182dd3e30c4afe2ecbcdd74ae25a6793d8b0d8a2485418dfbfe",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4375653.mp3"
+     ]
+    },
+    {
+     "name": "4375653.nlp",
+     "size": 212739,
+     "shake256": "897513f7bacd325c8f72deeeadc44733b5bb49b89809503fd5e89d771a5898d1",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4375653.nlp"
+     ]
+    },
+    {
+     "name": "4375653.rttm",
+     "size": 39492,
+     "shake256": "aa6c0dbc1bf1dd7d643de7fb42f5711ef0a9f581b3c9ddb294bfa1b8012bcbc6",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4375653.rttm"
+     ]
+    },
+    {
+     "name": "4375653.wer_tag.json",
+     "size": 52085,
+     "shake256": "dc1e269860d723a9047f2130dc4c5c3abda25d0df08aa730bded298ed4a40ca0",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4375653.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4382825.mp3",
+     "size": 45473659,
+     "shake256": "ceb99e9b791c735b0ce96325da95389552cb8ec3d4952257d8e7d6d4525cf00e",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4382825.mp3"
+     ]
+    },
+    {
+     "name": "4382825.nlp",
+     "size": 240831,
+     "shake256": "e68bf2599a2bc43f773729d8ac11f3b3bb586f028e4d97426ca20d22b3b73217",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4382825.nlp"
+     ]
+    },
+    {
+     "name": "4382825.rttm",
+     "size": 40343,
+     "shake256": "d96ffe2ed5e5dba54f221cc1fd23d535da3dbb7762db7e60f1cffe0647dabe25",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4382825.rttm"
+     ]
+    },
+    {
+     "name": "4382825.wer_tag.json",
+     "size": 69046,
+     "shake256": "793dbf9e5f1d26ce8277fa95cb386279e0cf1404d3ea894c8821472ad30d6d39",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4382825.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4383161.mp3",
+     "size": 13508018,
+     "shake256": "e016adaba96d2e6c584011a48f0b490933efb02df8a66e4a360e993e8d9037f3",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4383161.mp3"
+     ]
+    },
+    {
+     "name": "4383161.nlp",
+     "size": 201388,
+     "shake256": "ad4f08cbe3073fc1160e3d4edcc351dd1e8dfcaa7e63b2ad75d8cfa9079efb4c",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4383161.nlp"
+     ]
+    },
+    {
+     "name": "4383161.rttm",
+     "size": 51071,
+     "shake256": "19d1fb17dc63229a48419c23723c435ec29d75e3d7341d7f27265e9408f2ef7a",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4383161.rttm"
+     ]
+    },
+    {
+     "name": "4383161.wer_tag.json",
+     "size": 48534,
+     "shake256": "1ae5c26efd49750bf6da442eca89ae4a116d5d68d6b751817ab82d304eaca10d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4383161.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4384198.mp3",
+     "size": 31589277,
+     "shake256": "2a992716102ea0373512208934dfd77c10b3cb316786f7a08710d92392d4a089",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4384198.mp3"
+     ]
+    },
+    {
+     "name": "4384198.nlp",
+     "size": 145517,
+     "shake256": "0def33ffb6dd077d3c531c74eec36ddccc13b285d19d0c403b48ebe49416eda8",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4384198.nlp"
+     ]
+    },
+    {
+     "name": "4384198.rttm",
+     "size": 33296,
+     "shake256": "944d25a1b4e43bbb4703e48310de236f13f970ebc6687ffe9e9aa236bb5a299d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4384198.rttm"
+     ]
+    },
+    {
+     "name": "4384198.wer_tag.json",
+     "size": 34761,
+     "shake256": "649c04030413e13bd23cc31b741305777c864d8d033128f289942816a66ce4ea",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4384198.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4384683.mp3",
+     "size": 5908274,
+     "shake256": "ff43c1e1ff9a342a86e733d391f2a52ebc4914a3973b77a6a0f68dd58c81de49",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4384683.mp3"
+     ]
+    },
+    {
+     "name": "4384683.nlp",
+     "size": 82082,
+     "shake256": "4324afa9ab124f3d59c3bcab133cdd602e93bb0102883a56744cb1094bf67644",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4384683.nlp"
+     ]
+    },
+    {
+     "name": "4384683.rttm",
+     "size": 16057,
+     "shake256": "342afe5ca5d8bb38ef42960ec51803b59718e454eaf23c22190342c11447452d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4384683.rttm"
+     ]
+    },
+    {
+     "name": "4384683.wer_tag.json",
+     "size": 25561,
+     "shake256": "20dec5f8c243987228a222875875ab5760cbb1d14a39d9db53fb36c6c46c51cc",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4384683.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4384744.mp3",
+     "size": 13089154,
+     "shake256": "2a7edc5f4ba78ded3a83e0d500b99b13a3c3f3860e57fa00e1a56358bb2adcc5",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4384744.mp3"
+     ]
+    },
+    {
+     "name": "4384744.nlp",
+     "size": 184810,
+     "shake256": "3382cddf972010513af297401bd020ad2108c097b967b1cd806bb4e5c00c5ed9",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4384744.nlp"
+     ]
+    },
+    {
+     "name": "4384744.rttm",
+     "size": 36452,
+     "shake256": "102d41114d02c4702bfcb12088d7698937d63dd74db63560a67e0ad19c1dda04",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4384744.rttm"
+     ]
+    },
+    {
+     "name": "4384744.wer_tag.json",
+     "size": 53158,
+     "shake256": "dd42c32c1f3e42f16d9e70242df38dfc247a65690870aab22e060cf3ed6d10fd",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4384744.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4384964.mp3",
+     "size": 16091666,
+     "shake256": "5e8bc23a9613d286ddc870a48e0aafec10285cdce9bd0e83a450d6cd4b3c9b90",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4384964.mp3"
+     ]
+    },
+    {
+     "name": "4384964.nlp",
+     "size": 226713,
+     "shake256": "e9ee40cd0813ac0972776d069ef5a2e627984f49cfe484ec52c9ac3531d0709e",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4384964.nlp"
+     ]
+    },
+    {
+     "name": "4384964.rttm",
+     "size": 65647,
+     "shake256": "bb227408d43c846c4619ecd5a4d3b20d04a55d8209cd80760b2275731195e5d3",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4384964.rttm"
+     ]
+    },
+    {
+     "name": "4384964.wer_tag.json",
+     "size": 48960,
+     "shake256": "9d2843e7bc550158541480f19d597051c8e9d498f39cc3887cd7791926223d14",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4384964.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4385072.mp3",
+     "size": 10240245,
+     "shake256": "dc81f289c5bfd2016e22b7152f226e822e3ef1e7eb3b9e94209c4d2574e86c08",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4385072.mp3"
+     ]
+    },
+    {
+     "name": "4385072.nlp",
+     "size": 147581,
+     "shake256": "ae37a1cf417f7f79ab54fa4077c9d173c80eb3475252c6e9e70ebb17b5c89fbc",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4385072.nlp"
+     ]
+    },
+    {
+     "name": "4385072.rttm",
+     "size": 37643,
+     "shake256": "70b0c028440dd46e550880cc34f707a8f7ee4278eb455995f67a9157efb0ba19",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4385072.rttm"
+     ]
+    },
+    {
+     "name": "4385072.wer_tag.json",
+     "size": 35829,
+     "shake256": "8fce0d133fd4b54c0dd21f94e7cbbdf6317e2a9d0a57584cda246018a88ffe25",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4385072.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4385388.mp3",
+     "size": 69536750,
+     "shake256": "b35c40f61a4bcb9fd88b213baaa2b80c2b755e0b3fe5de45f28e6af7254620a0",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4385388.mp3"
+     ]
+    },
+    {
+     "name": "4385388.nlp",
+     "size": 257118,
+     "shake256": "4aa2b62bde69ce1058cc43bd11dddf7d3134ca456990f7f5d829e361d0723837",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4385388.nlp"
+     ]
+    },
+    {
+     "name": "4385388.rttm",
+     "size": 36746,
+     "shake256": "09557487ae1761b33ff22d6ed4000f16625cd6f0f99caf6af7789c6551289b7c",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4385388.rttm"
+     ]
+    },
+    {
+     "name": "4385388.wer_tag.json",
+     "size": 71526,
+     "shake256": "0cb1c1108f1f45775bf52feb4441d0ac7a72b872bdff060fc4b0104d3662e3d5",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4385388.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4385939.mp3",
+     "size": 12200498,
+     "shake256": "cfa3c93dc742e08eec82624e767cb35ac2a8cf3f0976ccf994792ab5488f9ea3",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4385939.mp3"
+     ]
+    },
+    {
+     "name": "4385939.nlp",
+     "size": 199581,
+     "shake256": "9b23d1540b69926e75a57f7048feb1073a4d549c8a27cddcebe4bdbaee77d19e",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4385939.nlp"
+     ]
+    },
+    {
+     "name": "4385939.rttm",
+     "size": 40384,
+     "shake256": "8e63dd49e63bf30c10b510f4912d893e31b679df1b770ef04dc895091dc663e1",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4385939.rttm"
+     ]
+    },
+    {
+     "name": "4385939.wer_tag.json",
+     "size": 43919,
+     "shake256": "2ccdcedaa8cff9fd746d7e0527f73205439a49afa7389bec3ce5c701febb6b91",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4385939.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4386541.mp3",
+     "size": 5485533,
+     "shake256": "9145e6ce3887de35c96bbaa01705589dbcc0a78477cdd2955798b485e3509715",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4386541.mp3"
+     ]
+    },
+    {
+     "name": "4386541.nlp",
+     "size": 62362,
+     "shake256": "b60bddd6939c3c1d85f65fb67a5e29add3db6b7e1875b05eb6f9457cb7670a4f",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4386541.nlp"
+     ]
+    },
+    {
+     "name": "4386541.rttm",
+     "size": 14905,
+     "shake256": "e3513eaa64ff9e745680357f888471983df975ff444fa29b67f613929744b7e9",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4386541.rttm"
+     ]
+    },
+    {
+     "name": "4386541.wer_tag.json",
+     "size": 19228,
+     "shake256": "c195fc39aa6f2b25307149a14816ee49ed06d0a45bd31fc871432188b85da47e",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4386541.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4387332.mp3",
+     "size": 5241938,
+     "shake256": "cf5642d90086628bf50eea0a6915fcc35aef5932bea0092bce7110d242aea5ca",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4387332.mp3"
+     ]
+    },
+    {
+     "name": "4387332.nlp",
+     "size": 90403,
+     "shake256": "1547238137eda0ebc62f4f88545ab5d7f995f701640385a1f81a65d44ab76479",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4387332.nlp"
+     ]
+    },
+    {
+     "name": "4387332.rttm",
+     "size": 18741,
+     "shake256": "945403edec95a807da6a59946d3680ec9562b5384df89fa2b1e5506699e756d8",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4387332.rttm"
+     ]
+    },
+    {
+     "name": "4387332.wer_tag.json",
+     "size": 22710,
+     "shake256": "514adcc8e558515b72fc1f47d8aa54b520d8a5d45083716c19e04d4bb33a7fcb",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4387332.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4387383.mp3",
+     "size": 15036864,
+     "shake256": "df8b4dce7ba4764a904eaab96b8124e3da0be3a108d25f74ee383794dba7dfb8",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4387383.mp3"
+     ]
+    },
+    {
+     "name": "4387383.nlp",
+     "size": 82427,
+     "shake256": "f004b4a6dbe298db6ad0bae826dc85f0b2573983c2ef84d2f2382dae7920c101",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4387383.nlp"
+     ]
+    },
+    {
+     "name": "4387383.rttm",
+     "size": 26361,
+     "shake256": "0ffcba208e1c9cc16334b4a84781261e646f2bf68698eb412e6f327c5619a715",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4387383.rttm"
+     ]
+    },
+    {
+     "name": "4387383.wer_tag.json",
+     "size": 20761,
+     "shake256": "986c9242617028f3f418894f1a7c4c0f54a18e86dd3ac1985a1431ef64f72832",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4387383.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4387865.mp3",
+     "size": 4306034,
+     "shake256": "8f89c00110708fb157e4ccc1141dd54eea3a6e80ccc5c2d44cb7e60b1eebc8e9",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4387865.mp3"
+     ]
+    },
+    {
+     "name": "4387865.nlp",
+     "size": 136420,
+     "shake256": "e39bdf8026f9e95d8491c9458c18600a6cb148c2d16dc142cccd59fac83355e7",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4387865.nlp"
+     ]
+    },
+    {
+     "name": "4387865.rttm",
+     "size": 31332,
+     "shake256": "97cdacaf6c9f624137204255500147176c714f53ee4568634f4ba205c09e46aa",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4387865.rttm"
+     ]
+    },
+    {
+     "name": "4387865.wer_tag.json",
+     "size": 48091,
+     "shake256": "c3b47a07d23a6b0094db1e4b882069108463718e6a48242747e6b5c65aab0e05",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4387865.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4389907.mp3",
+     "size": 8236562,
+     "shake256": "11295c2d7992b9efa78eeec002737809e43d840f63ba23eed44bb2be4dd57319",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4389907.mp3"
+     ]
+    },
+    {
+     "name": "4389907.nlp",
+     "size": 92878,
+     "shake256": "6d304bdc57565aa1146fb12c8848baa6f61bfe676dd5fd7e8ebcdb88f5e0bf96",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4389907.nlp"
+     ]
+    },
+    {
+     "name": "4389907.rttm",
+     "size": 39913,
+     "shake256": "3a30cc724453b9351626486de41ef9d93a79baa52d292d5bf3417761de21632c",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4389907.rttm"
+     ]
+    },
+    {
+     "name": "4389907.wer_tag.json",
+     "size": 20815,
+     "shake256": "aef888cfbf6dfc96e93b1699b47b31a0aa56497aaf4ab815c3fe1deb0bc75e21",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4389907.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4392809.mp3",
+     "size": 5753330,
+     "shake256": "3b0a89885aece0bcc7fbdea24995bf3e3bb4a4aa4911a9d04a81b45c12973faa",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4392809.mp3"
+     ]
+    },
+    {
+     "name": "4392809.nlp",
+     "size": 89847,
+     "shake256": "27352ae19d1dc2669da22dfbc30049139875aa9bf7f0a510aa893be4d3d7b5f4",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4392809.nlp"
+     ]
+    },
+    {
+     "name": "4392809.rttm",
+     "size": 15987,
+     "shake256": "d877d444fcf5f37bd2446e9637229d6be23609d01fce97fba6846a7ef784c945",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4392809.rttm"
+     ]
+    },
+    {
+     "name": "4392809.wer_tag.json",
+     "size": 17698,
+     "shake256": "90d8f605579ad21f0a0407b88ccffc8cdbd1a96285688a938018ec246a5addb4",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4392809.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4394084.mp3",
+     "size": 5274240,
+     "shake256": "7bab5e8483972dbee701b7332dfb0f20ef3ed33c56b4bc81db012758aeec3bfe",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4394084.mp3"
+     ]
+    },
+    {
+     "name": "4394084.nlp",
+     "size": 83066,
+     "shake256": "a61867c0c7588268b421fe933854a1ae4e81d357b70f763ec8a45b145614d718",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4394084.nlp"
+     ]
+    },
+    {
+     "name": "4394084.rttm",
+     "size": 32415,
+     "shake256": "c6db54e14f4e91b6da395161f09a296ecd254a6b8dbd71a52fef3ff1c3c1800e",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4394084.rttm"
+     ]
+    },
+    {
+     "name": "4394084.wer_tag.json",
+     "size": 24199,
+     "shake256": "670a99485485c5bc2a88bcf1cb885068a23a10956fbc41271e6427b3a9c59f79",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4394084.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4397800.mp3",
+     "size": 11087858,
+     "shake256": "95b6e663ffa1393937de5fcd57916f032647e73ba678947700670defee3cea11",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4397800.mp3"
+     ]
+    },
+    {
+     "name": "4397800.nlp",
+     "size": 177710,
+     "shake256": "8e9be4773faadca75ae9612fef9da22b335929c56ca3bad8e20d4bc0c38bbd5f",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4397800.nlp"
+     ]
+    },
+    {
+     "name": "4397800.rttm",
+     "size": 7015,
+     "shake256": "aac9fa4fedca4d81a404c2d1c7a8e6d44473a52009a349e0f5da4f96988067a3",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4397800.rttm"
+     ]
+    },
+    {
+     "name": "4397800.wer_tag.json",
+     "size": 38385,
+     "shake256": "be3e9374a39a842ed5ccd7ecee03788543bd77433ba2d0aace6da50ef51e16b1",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4397800.wer_tag.json"
+     ]
+    },
+    {
+     "name": "4397829.mp3",
+     "size": 17892242,
+     "shake256": "e71bbaf442b40b74b20e2f7a300ff6dff9e39ba12c63257bfaaa937081a9ff63",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/media/4397829.mp3"
+     ]
+    },
+    {
+     "name": "4397829.nlp",
+     "size": 257590,
+     "shake256": "e3c5e376da6869908803e1cdbd3e15d59231398d8a0e77d1f577ecb91ba8307b",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/nlp_references/4397829.nlp"
+     ]
+    },
+    {
+     "name": "4397829.rttm",
+     "size": 17299,
+     "shake256": "49f1d1ea33bc9dd8eda682775654067132d33913d29311d31153006cf3fc2af1",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/rttms/4397829.rttm"
+     ]
+    },
+    {
+     "name": "4397829.wer_tag.json",
+     "size": 64940,
+     "shake256": "879d1a046ce50cbb62763f61daf25d1bbf5f28eab235fd8f926f8164392378d9",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/transcripts/wer_tags/4397829.wer_tag.json"
+     ]
+    },
+    {
+     "name": "LICENSE.md",
+     "size": 249,
+     "shake256": "39df14762eb61ab36dc3d6548b5c9694dfd28373b32b630a6e24d469f3c7218f",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/LICENSE.md"
+     ]
+    },
+    {
+     "name": "eval10_metadata.csv",
+     "size": 794,
+     "shake256": "6a2996a46fafb7b3df34ed5cfd976619ab21c740eab60852788dfaf83c8e9a3e",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/eval10-file-metadata.csv"
+     ]
+    },
+    {
+     "name": "file_metadata.csv",
+     "size": 2906,
+     "shake256": "eddabea987ccf32eba8e73483f6410a301491798eb8b44c2995d9e3d203f0f7d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/earnings21-file-metadata.csv"
+     ]
+    },
+    {
+     "name": "speaker_metadata.csv",
+     "size": 10925,
+     "shake256": "c2982b2a425737ee853ee958390ca9320a335f75aa96a00b46f6bd1247864f63",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/speaker-metadata.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "earnings22",
+   "domain": "audio",
+   "class": "Earnings22",
+   "version": "1.0.0",
+   "license": "CC-BY-SA-4.0",
+   "license_label": "CC BY-SA 4.0",
+   "license_file": "CC-BY-SA-4.0.txt",
+   "upstream": "Earnings-22 global earnings calls (Rev.com), GitHub @c05ab6fd",
+   "upstream_short": "github.com/revdotcom/speech-datasets",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "doc": {
+    "samples": "125 accented-English earnings calls (~119 h, 27 countries, 4 dialect families) with word-timestamped transcripts; 10-file eval subset",
+    "shape": "lazy `[1, T]` F32 mono MP3 waveforms at native rate + `[N]` dialect/country ids/durations/sample_rates/eval flags/transcripts"
+   },
+   "files": [
+    {
+     "name": "2020-03-0230487MTN-Ghana-2019-Annual-Results-Call.mp3",
+     "size": 6118480,
+     "shake256": "8e5d30d3e73b6469cea49cc1e47b28f5e5e686a12f7c5596af4be8bfb24a042e",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/2020-03-0230487MTN-Ghana-2019-Annual-Results-Call.mp3"
+     ]
+    },
+    {
+     "name": "2020-03-0230487MTN-Ghana-2019-Annual-Results-Call.nlp",
+     "size": 156841,
+     "shake256": "ece38df44287b88097f047a76a28431e768e92199c0a1080670cdff97580ef56",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/2020-03-0230487MTN-Ghana-2019-Annual-Results-Call.nlp"
+     ]
+    },
+    {
+     "name": "2020-Annual-Results-Call-Recording.mp3",
+     "size": 8771688,
+     "shake256": "2e40b0c734818979aa53496bc145f8bf8bbe75e4187d32210b57316428216c3e",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/2020-Annual-Results-Call-Recording.mp3"
+     ]
+    },
+    {
+     "name": "2020-Annual-Results-Call-Recording.nlp",
+     "size": 206690,
+     "shake256": "6662ead51ff281194183f60959ac7e673883e261a1952e05ac4c7a2879f56409",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/2020-Annual-Results-Call-Recording.nlp"
+     ]
+    },
+    {
+     "name": "4329526.mp3",
+     "size": 8414450,
+     "shake256": "2d7be8bc7c7f8e8c2d7bccd4c40f4a67253d56ad96a14ebab48d70fff888ee49",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4329526.mp3"
+     ]
+    },
+    {
+     "name": "4329526.nlp",
+     "size": 108219,
+     "shake256": "d15e84d2d64ccc98b8e7c75bcce490ef3170f204a968f03715002ae1ba65cdd5",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4329526.nlp"
+     ]
+    },
+    {
+     "name": "4351517.mp3",
+     "size": 13174226,
+     "shake256": "b40e6f7401bafb1811b5a2f6336f2c5baba4e082f340d3694ac9c5251a942f23",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4351517.mp3"
+     ]
+    },
+    {
+     "name": "4351517.nlp",
+     "size": 125373,
+     "shake256": "fd568abf092a63bb85e91217d5bdf19cb844134697aa1d5db901dacf99d4a5a6",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4351517.nlp"
+     ]
+    },
+    {
+     "name": "4372696.mp3",
+     "size": 10947480,
+     "shake256": "32d854be1f5ae83e9fcb29761c49dd2b8ad3cb16a61117b78c1d6f4cd756a34c",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4372696.mp3"
+     ]
+    },
+    {
+     "name": "4372696.nlp",
+     "size": 190456,
+     "shake256": "f0e45e6239e7aa04220f9c3006685819bef244be700008ac5dbed4d14e796deb",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4372696.nlp"
+     ]
+    },
+    {
+     "name": "4420696.mp3",
+     "size": 14225810,
+     "shake256": "3b121f4769763b4e74ff694a204191dfc4c9002f7ad0c7758a3c0f8a0e089498",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4420696.mp3"
+     ]
+    },
+    {
+     "name": "4420696.nlp",
+     "size": 143136,
+     "shake256": "d026c1d4050fe52eb0463e77de1989837db51db57fcb264d2f4f0268149b8dfa",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4420696.nlp"
+     ]
+    },
+    {
+     "name": "4423872.mp3",
+     "size": 13127186,
+     "shake256": "d0a151e7aee55e8e35ae71902de8999be90376570b5b67ac51ee3e8676fd20ca",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4423872.mp3"
+     ]
+    },
+    {
+     "name": "4423872.nlp",
+     "size": 142268,
+     "shake256": "c98b337584a40ed307ae4640d2e244f4488bdd30121a0bbe8a59086e99838224",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4423872.nlp"
+     ]
+    },
+    {
+     "name": "4426736.mp3",
+     "size": 19069492,
+     "shake256": "d2f75c969bbaaf2f385b19d7a347b89d1ada8eba3c3c0370dadd071f4978a188",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4426736.mp3"
+     ]
+    },
+    {
+     "name": "4426736.nlp",
+     "size": 128135,
+     "shake256": "a137812aa38eb565f8a21e6ef9561bfcb79fb3c9c5d6cdc8dd7d714bd302198c",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4426736.nlp"
+     ]
+    },
+    {
+     "name": "4430051.mp3",
+     "size": 11314645,
+     "shake256": "9a9ccff6dc7b3d45571458ce044c3c62a3eb62750642f58151448402109ec0f9",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4430051.mp3"
+     ]
+    },
+    {
+     "name": "4430051.nlp",
+     "size": 103720,
+     "shake256": "41781b8622ae75ace42d6dc2a7dd14c979ea714272c11fef2453aa60b3c0c7e2",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4430051.nlp"
+     ]
+    },
+    {
+     "name": "4432298.mp3",
+     "size": 7932802,
+     "shake256": "8cfc5d06bc2c3e0ec58ab790727243cc75fa63e559b292bd94d29c57623a74e3",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4432298.mp3"
+     ]
+    },
+    {
+     "name": "4432298.nlp",
+     "size": 119821,
+     "shake256": "9c371413bcf9b332b02bc6a1b20136f3d640db4ff092e2420f274187d7ee2c51",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4432298.nlp"
+     ]
+    },
+    {
+     "name": "4443871.mp3",
+     "size": 21155968,
+     "shake256": "af2b244b4fcc1fa637aa90d2e0b612ba92e97036b273bbac20326712b3fbf444",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4443871.mp3"
+     ]
+    },
+    {
+     "name": "4443871.nlp",
+     "size": 130375,
+     "shake256": "4eda41ddbad2b347427b71140d25ecab7eafc5d33fc5b617ee16f1a4478d6157",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4443871.nlp"
+     ]
+    },
+    {
+     "name": "4443920.mp3",
+     "size": 23740340,
+     "shake256": "d0ca0e7df99fb89782bd8ed672848b8bb81306cd7df7305d885d2aec45ba9c43",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4443920.mp3"
+     ]
+    },
+    {
+     "name": "4443920.nlp",
+     "size": 171082,
+     "shake256": "1c5b981cbb10f6007e85123825161249ab6edd3be5a48f76d1a7302839c9e436",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4443920.nlp"
+     ]
+    },
+    {
+     "name": "4446796.mp3",
+     "size": 6728277,
+     "shake256": "0e120aca29fe3e83be966c4fc032e0883193c757b7e707360819a7873ddbaaab",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4446796.mp3"
+     ]
+    },
+    {
+     "name": "4446796.nlp",
+     "size": 72661,
+     "shake256": "3534069195d1da7e317ea78a7e05e9940b9b1ec09fb3ea86d68750425b259ca6",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4446796.nlp"
+     ]
+    },
+    {
+     "name": "4448760.mp3",
+     "size": 14641970,
+     "shake256": "f2bfdd344e81516aef6cc78d2386f043712777af20aa0746a6b4276fa21fc5c3",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4448760.mp3"
+     ]
+    },
+    {
+     "name": "4448760.nlp",
+     "size": 176263,
+     "shake256": "e61ed67fd2ff10e8435cea9d0684bc981cf3ae31fd8b9113cc531fa355f5b7ae",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4448760.nlp"
+     ]
+    },
+    {
+     "name": "4449269.mp3",
+     "size": 10574401,
+     "shake256": "13466c744663d07d6fe3c64c455da3f50926806f20da254bd96dbc161bf7d58f",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4449269.mp3"
+     ]
+    },
+    {
+     "name": "4449269.nlp",
+     "size": 108852,
+     "shake256": "9dc4776d6a238b9b253e74c96bdfec50e3cd891a345fce43ce07cc7f9e8469de",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4449269.nlp"
+     ]
+    },
+    {
+     "name": "4450488.mp3",
+     "size": 30250062,
+     "shake256": "dd3fefb6630e476c2aefb1ccf809ce0e0cba819de3f0385bdc2b0337a72b356a",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4450488.mp3"
+     ]
+    },
+    {
+     "name": "4450488.nlp",
+     "size": 187871,
+     "shake256": "8948387aa6c4e9cb7a73db4a8b94750e66a0c014491b35adcda5dfde3d3a6fc2",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4450488.nlp"
+     ]
+    },
+    {
+     "name": "4450779.mp3",
+     "size": 8674994,
+     "shake256": "b98c39258776110ff87e8cb8a3b47b512ec979f2b36beb247bc1200012b10051",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4450779.mp3"
+     ]
+    },
+    {
+     "name": "4450779.nlp",
+     "size": 103793,
+     "shake256": "f984da78e7008d4933e77d7b2f75aca6de99147331cbce4261161d0e000bb8b7",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4450779.nlp"
+     ]
+    },
+    {
+     "name": "4452058.mp3",
+     "size": 9456756,
+     "shake256": "7ad6c5d86981638ea4c7d51e7caa700ce185726c0cbb9f2edbd0b6d224c50864",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4452058.mp3"
+     ]
+    },
+    {
+     "name": "4452058.nlp",
+     "size": 137202,
+     "shake256": "b5a0c81119dcc74ec0dc7390c938d15d44989f79662507ec11ab3d023611fb4a",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4452058.nlp"
+     ]
+    },
+    {
+     "name": "4453076.mp3",
+     "size": 9814702,
+     "shake256": "7c104e27590f5d83a436525e4258f65d59a13b1bf926191f2b5e281ce252e0fb",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4453076.mp3"
+     ]
+    },
+    {
+     "name": "4453076.nlp",
+     "size": 118814,
+     "shake256": "e1f72fa980ce943c7963aecc520bd65811d52142958e6f94c5de2e55facf4342",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4453076.nlp"
+     ]
+    },
+    {
+     "name": "4453085.mp3",
+     "size": 14345522,
+     "shake256": "7a6c3af62edca133b55c7f9860925c1804a77185e8ff017aee89406141bbbd58",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4453085.mp3"
+     ]
+    },
+    {
+     "name": "4453085.nlp",
+     "size": 164441,
+     "shake256": "02d1cd272cbf1f71218e5db8c34193b15744c8527cb1744c72d1cf3387ff0da8",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4453085.nlp"
+     ]
+    },
+    {
+     "name": "4453225.mp3",
+     "size": 12923698,
+     "shake256": "dff468dec2585115a5cacc6927a40e1d8aaa3ad1660a4614854a89f4acabda92",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4453225.mp3"
+     ]
+    },
+    {
+     "name": "4453225.nlp",
+     "size": 222429,
+     "shake256": "83886c73352c15fbd332cccc6847e7363fe003c3e7bc36bc92329ee567252794",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4453225.nlp"
+     ]
+    },
+    {
+     "name": "4461799.mp3",
+     "size": 18345650,
+     "shake256": "e3d11b67428ac05e41df5d78ca51dfc03cd2429fcf8f24f55eefce3572e0dbd6",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4461799.mp3"
+     ]
+    },
+    {
+     "name": "4461799.nlp",
+     "size": 220150,
+     "shake256": "1f4bc2a90687d66512994cf053bc85560f3591d672c2268cf0c56ce4708422ac",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4461799.nlp"
+     ]
+    },
+    {
+     "name": "4462231.mp3",
+     "size": 9923090,
+     "shake256": "bed6c0e41c210fb43c79f7f4a3f2c4d07f67b6de619bd668bad77b385e72026c",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4462231.mp3"
+     ]
+    },
+    {
+     "name": "4462231.nlp",
+     "size": 140490,
+     "shake256": "5e6bce65d000b9ac8c23560bb08c72b99bd2e0af96bb644828e51a7d30050fd0",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4462231.nlp"
+     ]
+    },
+    {
+     "name": "4463259.mp3",
+     "size": 31304024,
+     "shake256": "0d1d06d70202b5aa75b40081710d71cf1e4ae7afbe697ee4392b90f00037e575",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4463259.mp3"
+     ]
+    },
+    {
+     "name": "4463259.nlp",
+     "size": 224127,
+     "shake256": "07da96b411c1886e7e4a1815ef54a5b4837345f9170afccd64258060045bc6ef",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4463259.nlp"
+     ]
+    },
+    {
+     "name": "4463693.mp3",
+     "size": 12377434,
+     "shake256": "84d49962ac679e139d2098838f4626a3adbea911d7dff8e373921105201c2ec0",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4463693.mp3"
+     ]
+    },
+    {
+     "name": "4463693.nlp",
+     "size": 116387,
+     "shake256": "78c528aafac8d3350938d6bd747c39594930804315db2c4f4bc0d299d0d95896",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4463693.nlp"
+     ]
+    },
+    {
+     "name": "4464164.mp3",
+     "size": 8640708,
+     "shake256": "8a637c72cd644a775a497ad9cfd59c246e8e6aab5ecda8dae05bf648921815e5",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4464164.mp3"
+     ]
+    },
+    {
+     "name": "4464164.nlp",
+     "size": 117382,
+     "shake256": "ab24aab57ab3831fc8af9ca1c368f999c7ce7d84221cbefab8afa7c04c2242e9",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4464164.nlp"
+     ]
+    },
+    {
+     "name": "4466251.mp3",
+     "size": 5366830,
+     "shake256": "0427a889670a155e106c7bd5ec7c67754e4260e7b72b9c67a60fd715b8fe4a78",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4466251.mp3"
+     ]
+    },
+    {
+     "name": "4466251.nlp",
+     "size": 120605,
+     "shake256": "e1e641259b35bc98e8bb48d6321bd998a0493dd5502b60e6bace25b6a09fa1d4",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4466251.nlp"
+     ]
+    },
+    {
+     "name": "4466399.mp3",
+     "size": 48288655,
+     "shake256": "06f58278cad7d79d3ddaebdb8346f41e27797f60b7f542a026700de5eaf5f39f",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4466399.mp3"
+     ]
+    },
+    {
+     "name": "4466399.nlp",
+     "size": 128721,
+     "shake256": "88d0da00f32d0fae68ac9ea86c122a11a16d1c117e8950ab913f6353c6eea198",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4466399.nlp"
+     ]
+    },
+    {
+     "name": "4466607.mp3",
+     "size": 20722024,
+     "shake256": "3f930271305960fec5da51b61331b11304dc4c2f64528df356ba43b8e4e07824",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4466607.mp3"
+     ]
+    },
+    {
+     "name": "4466607.nlp",
+     "size": 261226,
+     "shake256": "afeec1f018c940950d1e81e111abb3f773037d7c2a3c8643f6cbbcdfa2d9c891",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4466607.nlp"
+     ]
+    },
+    {
+     "name": "4466718.mp3",
+     "size": 20706042,
+     "shake256": "3593ff1f0a773ba47193d56ebf7581ad00e4012bb93ba28743dc233837864569",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4466718.mp3"
+     ]
+    },
+    {
+     "name": "4466718.nlp",
+     "size": 217704,
+     "shake256": "6982e0b97d7b855c817a9f4b6b4e89e40f282f0ba4c647e1ed72f7edc70ccb98",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4466718.nlp"
+     ]
+    },
+    {
+     "name": "4466797.mp3",
+     "size": 22441871,
+     "shake256": "6740b1b8b444ef2366ca3de31ef26f05ae4e742a0cb65607956ae3417d617751",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4466797.mp3"
+     ]
+    },
+    {
+     "name": "4466797.nlp",
+     "size": 297114,
+     "shake256": "2aab3fab6abd6090ef18a3b0835b255cb491f59354bdef38b39b707c3a63ef33",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4466797.nlp"
+     ]
+    },
+    {
+     "name": "4467071.mp3",
+     "size": 18673952,
+     "shake256": "8dc56ca9afba8dc0f02abd4e2ce89011d44a0ad834ac7ce1bdbd10de49574e5d",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4467071.mp3"
+     ]
+    },
+    {
+     "name": "4467071.nlp",
+     "size": 110246,
+     "shake256": "c4479bfdce133818f7ba88086794fde65bd56be4a890fe91bb740281beb5f6eb",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4467071.nlp"
+     ]
+    },
+    {
+     "name": "4467079.mp3",
+     "size": 8949354,
+     "shake256": "9f37959899d57ed3148bf4630f74a483cb44e8148c51d4066cda0a82bb50ef4c",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4467079.mp3"
+     ]
+    },
+    {
+     "name": "4467079.nlp",
+     "size": 151277,
+     "shake256": "88e4fc3c70928a567c49376f73801788929fd7adfb65cd4830c247a256e34fb3",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4467079.nlp"
+     ]
+    },
+    {
+     "name": "4467434.mp3",
+     "size": 5787389,
+     "shake256": "bbae61ef4e506fb2d485a82efd87bdfdea38e61faebbc95858411796caf003f6",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4467434.mp3"
+     ]
+    },
+    {
+     "name": "4467434.nlp",
+     "size": 139428,
+     "shake256": "18d963e63487d02e0cdb928bd3cd2a56533bd46e98b2d18eb2b05809bd6cf0c4",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4467434.nlp"
+     ]
+    },
+    {
+     "name": "4467717.mp3",
+     "size": 15174482,
+     "shake256": "c69607a0548f1fabd7a6e7c019e87d18d8f6933792fa1c2d05ced0c8c1a61436",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4467717.mp3"
+     ]
+    },
+    {
+     "name": "4467717.nlp",
+     "size": 191605,
+     "shake256": "d7633eaa8533a16a477ddd9e264cbfd4f51a04da2a7313645a72eda385900a1c",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4467717.nlp"
+     ]
+    },
+    {
+     "name": "4468000.mp3",
+     "size": 11079706,
+     "shake256": "fbd8e58b277ac76edcae12cc915564a429e65a98af4e86f375f2b00ad70e4585",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4468000.mp3"
+     ]
+    },
+    {
+     "name": "4468000.nlp",
+     "size": 184387,
+     "shake256": "d3f3cddc16576faa131680eb9e59235d2eaac38250fb8ce11bff802df16f8950",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4468000.nlp"
+     ]
+    },
+    {
+     "name": "4468307.mp3",
+     "size": 17273330,
+     "shake256": "e29de4cade6fe9489e59d1b32e36664db45599d095e1004ba6777364a55c36d7",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4468307.mp3"
+     ]
+    },
+    {
+     "name": "4468307.nlp",
+     "size": 212075,
+     "shake256": "9b41dbcdfc7f52357d241d0f5f0e5b20e0f38506afa779878ac88c1d6da8d5dc",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4468307.nlp"
+     ]
+    },
+    {
+     "name": "4468639.mp3",
+     "size": 10278578,
+     "shake256": "36dde36d853947aa66cd05d7243f54119a70f44eb19a14c0cd92e1d04d13af50",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4468639.mp3"
+     ]
+    },
+    {
+     "name": "4468639.nlp",
+     "size": 126877,
+     "shake256": "5c4216a05fe60d31951234afd32b10ab51ea7176ed1ae7ac1947fce8129621ad",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4468639.nlp"
+     ]
+    },
+    {
+     "name": "4468647.mp3",
+     "size": 8247082,
+     "shake256": "69ca15d6ad9dfccb7407182e5c307586fbbe5ff67282a834850cb7cc46f84d2b",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4468647.mp3"
+     ]
+    },
+    {
+     "name": "4468647.nlp",
+     "size": 141583,
+     "shake256": "6a0fe7103e23f2e704b212a3c65839be6f76db52d65002efc83562af001f8fc1",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4468647.nlp"
+     ]
+    },
+    {
+     "name": "4468654.mp3",
+     "size": 17109842,
+     "shake256": "0913db91432003128b1c6969fc7de70c8dfc7551bba28323d668cbe2f2319116",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4468654.mp3"
+     ]
+    },
+    {
+     "name": "4468654.nlp",
+     "size": 223986,
+     "shake256": "742fcac6419d13d8b62c24bbe29dcaa8b535782df958f6ba8c565d5c0042c2fe",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4468654.nlp"
+     ]
+    },
+    {
+     "name": "4468678.mp3",
+     "size": 10986279,
+     "shake256": "257cb4771c9e906af832fc875b3f1fa17f9c9b0ac8bed169168c31b09b2f02cc",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4468678.mp3"
+     ]
+    },
+    {
+     "name": "4468678.nlp",
+     "size": 216723,
+     "shake256": "652e81c2273fe8f5b0e2c7f0084ad3e6d4606c262044ae7e754641f92ab4fb7c",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4468678.nlp"
+     ]
+    },
+    {
+     "name": "4468679.mp3",
+     "size": 9901176,
+     "shake256": "a53cf1caaf32bff8fa8ef431bec85059ea1e3cce25275efc70597d5598bbcdd1",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4468679.mp3"
+     ]
+    },
+    {
+     "name": "4468679.nlp",
+     "size": 122639,
+     "shake256": "8ea233d00279eac341d239f85f6f8e622e58f6eb01b916b7931af61e3dd47407",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4468679.nlp"
+     ]
+    },
+    {
+     "name": "4468715.mp3",
+     "size": 12539810,
+     "shake256": "8508787b8319c79705a87a4df6565c921f57e6c541e3507c2809395fd6ce3b17",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4468715.mp3"
+     ]
+    },
+    {
+     "name": "4468715.nlp",
+     "size": 336333,
+     "shake256": "9f3478dd7726240b41091b9f1ff19e1feb78821056a25a3a1a43d94332baff07",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4468715.nlp"
+     ]
+    },
+    {
+     "name": "4468919.mp3",
+     "size": 4835473,
+     "shake256": "e9df84288142f9e13ea2a646fa24adc7f6c4b607a823a5f0237f154eecba8b93",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4468919.mp3"
+     ]
+    },
+    {
+     "name": "4468919.nlp",
+     "size": 50524,
+     "shake256": "bdea5af5283742fdea3d3c7efca6ea59cac17771c283ce75a11b9edf824bd38f",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4468919.nlp"
+     ]
+    },
+    {
+     "name": "4469075.mp3",
+     "size": 4865602,
+     "shake256": "b73eedf4b4663afda7e367d7c8986c7574bc92d5b80934f95d83d12d19fb6dc7",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4469075.mp3"
+     ]
+    },
+    {
+     "name": "4469075.nlp",
+     "size": 86931,
+     "shake256": "207d088b0d669e07bb1a91882272a08922a2349fef2ea20fb7b21f75b699e36d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4469075.nlp"
+     ]
+    },
+    {
+     "name": "4469088.mp3",
+     "size": 37073441,
+     "shake256": "e0ab3bf62ec73116956d752c7ac21032986ebefd1dae4c8a6e7ad713450f280b",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4469088.mp3"
+     ]
+    },
+    {
+     "name": "4469088.nlp",
+     "size": 231397,
+     "shake256": "235136f76453d21d43cf0cda8156db32ea2ede4ba699e3ed9063021b619546f9",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4469088.nlp"
+     ]
+    },
+    {
+     "name": "4469184.mp3",
+     "size": 14209778,
+     "shake256": "bbd784b8cedbaf2a800c72a703025f5f52b7a46531e6dd80ecb61f5414fce03e",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4469184.mp3"
+     ]
+    },
+    {
+     "name": "4469184.nlp",
+     "size": 171955,
+     "shake256": "ce0d535c069a1062caf455e39e1468de9a26982c1e3bfe73b58662b008a6789d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4469184.nlp"
+     ]
+    },
+    {
+     "name": "4469208.mp3",
+     "size": 12456072,
+     "shake256": "35c5d7551ade2f22469ce2a602ccc6317b8ef4faa89e75ddcae89239a49b2e1d",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4469208.mp3"
+     ]
+    },
+    {
+     "name": "4469208.nlp",
+     "size": 144642,
+     "shake256": "6d9e372a7bb051c7255ac2c8e12d1673e432666cf6d7c95db47a69b29c206d2d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4469208.nlp"
+     ]
+    },
+    {
+     "name": "4469291.mp3",
+     "size": 8092317,
+     "shake256": "bd9b370f6e3dbc388d5b7b85928467bc2ed92ce329a907b4b1158f333634523a",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4469291.mp3"
+     ]
+    },
+    {
+     "name": "4469291.nlp",
+     "size": 89658,
+     "shake256": "f63847a10d10da1d9861df63bd9f2a3858428a66baa2538d87584b59a63411b5",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4469291.nlp"
+     ]
+    },
+    {
+     "name": "4469528.mp3",
+     "size": 6687314,
+     "shake256": "2401f765416aecf3aff299a5cd0abd207c6c9f948139f06cf293eed535406e54",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4469528.mp3"
+     ]
+    },
+    {
+     "name": "4469528.nlp",
+     "size": 72550,
+     "shake256": "8c7dfb863671579863bf92c3fc55a09329a36ec37563b6f03a2fcb5e6362bca1",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4469528.nlp"
+     ]
+    },
+    {
+     "name": "4469590.mp3",
+     "size": 10813106,
+     "shake256": "3acff1932ac4f9fdf06980a6568db2383835e112e38241e61ea0c757128d701f",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4469590.mp3"
+     ]
+    },
+    {
+     "name": "4469590.nlp",
+     "size": 131154,
+     "shake256": "97dfed1519e0ddf923aa2c6998c2fce3d303831dc3dffce4c510bc6fb743a0a8",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4469590.nlp"
+     ]
+    },
+    {
+     "name": "4469669.mp3",
+     "size": 29628186,
+     "shake256": "4787e3fd4dc58a7568eb877193226cbeda675ea31b746f18fa908e59d6541f5b",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4469669.mp3"
+     ]
+    },
+    {
+     "name": "4469669.nlp",
+     "size": 327883,
+     "shake256": "8c26693651a8aa2ae843b77c2d3b841a9ebe9dbf67969e6806dd32d4d5dd2fd6",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4469669.nlp"
+     ]
+    },
+    {
+     "name": "4469836.mp3",
+     "size": 14955970,
+     "shake256": "a4b35e866a7d7fb2c6292d171ef6632c884d9ef8ea0b4929f43768d08f067834",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4469836.mp3"
+     ]
+    },
+    {
+     "name": "4469836.nlp",
+     "size": 181835,
+     "shake256": "e8a519ea9cd233d15cb70c41dc8a08de350c6f349890d6e4da3e69e36594fc54",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4469836.nlp"
+     ]
+    },
+    {
+     "name": "4470010.mp3",
+     "size": 5230102,
+     "shake256": "19ea4ee7276a872c58022c2379d800dc6a08d3b9abbee4a035a11d5319b6fbd4",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4470010.mp3"
+     ]
+    },
+    {
+     "name": "4470010.nlp",
+     "size": 69520,
+     "shake256": "409d4f1e0297f66fee1f008f14d02269de4870db80ac90cb6374e00ffd4da5f6",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4470010.nlp"
+     ]
+    },
+    {
+     "name": "4470253.mp3",
+     "size": 15280655,
+     "shake256": "c701d5ee7800e2b0f8aec79a11bc7d6043bca0b9b7e567200b176a6393effd67",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4470253.mp3"
+     ]
+    },
+    {
+     "name": "4470253.nlp",
+     "size": 134650,
+     "shake256": "51ee5b2c017b1e8bf3b0101713113cce14d946f1fae0eea9874a6a0e3cb3c482",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4470253.nlp"
+     ]
+    },
+    {
+     "name": "4470290.mp3",
+     "size": 6509234,
+     "shake256": "f49dfe4003923ea27fd28276cb602ca1257acc5c6a81a47ab4e0664ddedf30f2",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4470290.mp3"
+     ]
+    },
+    {
+     "name": "4470290.nlp",
+     "size": 71696,
+     "shake256": "7709f6541e9e05bc3e3c7fb71a22013149e08744dd7f90312c82ce5cdaf3e30a",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4470290.nlp"
+     ]
+    },
+    {
+     "name": "4470570.mp3",
+     "size": 8194293,
+     "shake256": "7feb0d11ce432949f97a7e364d02f747f5477c4b35c6d7dd703d96d674c8361f",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4470570.mp3"
+     ]
+    },
+    {
+     "name": "4470570.nlp",
+     "size": 108572,
+     "shake256": "e52cf2e0ffc35c883ad7c81091fbddffc7947805ac89256fe6b0a8f8020b8e33",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4470570.nlp"
+     ]
+    },
+    {
+     "name": "4470595.mp3",
+     "size": 11884920,
+     "shake256": "d33b2f7e344db7a7b2d188e5b79921b2cb220adf875bf69ba9f2d0a3888fbd24",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4470595.mp3"
+     ]
+    },
+    {
+     "name": "4470595.nlp",
+     "size": 157997,
+     "shake256": "c3a2b39131101ec8c90faad3d580825220b9924975c1a9c1f07ee4b2815af717",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4470595.nlp"
+     ]
+    },
+    {
+     "name": "4470663.mp3",
+     "size": 10629204,
+     "shake256": "db5e7d6af3efea7e09546bd1cc705fa7577c71d4176eb343a57f0b9dbdd0da8a",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4470663.mp3"
+     ]
+    },
+    {
+     "name": "4470663.nlp",
+     "size": 105588,
+     "shake256": "e6a9a75a99b9155277ce8c4ebe606a9331ac7f96006d44fc7ba493b564287171",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4470663.nlp"
+     ]
+    },
+    {
+     "name": "4470684.mp3",
+     "size": 18786552,
+     "shake256": "d409a0c6b76ff1cbd8552bab01a3e5347774d6d90ff51f5da7054667157834dc",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4470684.mp3"
+     ]
+    },
+    {
+     "name": "4470684.nlp",
+     "size": 222933,
+     "shake256": "ea1faec368512b7e8283c2fe73af3af0a2c432789474deba8ac9ecc628360530",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4470684.nlp"
+     ]
+    },
+    {
+     "name": "4471586.mp3",
+     "size": 5039858,
+     "shake256": "bf3799fca68d62b5cdd34595f15a10fc2536e433d9549d9a6c2c7f0b67845136",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4471586.mp3"
+     ]
+    },
+    {
+     "name": "4471586.nlp",
+     "size": 57151,
+     "shake256": "3fe2b4aec082a79941a23fda593f286f3a8cd387226445c194df4632c31a1ac7",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4471586.nlp"
+     ]
+    },
+    {
+     "name": "4471606.mp3",
+     "size": 15076245,
+     "shake256": "a9bf4129441cdf2abc25f39375b34e0cf39fba2610a091b13c9754493c150439",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4471606.mp3"
+     ]
+    },
+    {
+     "name": "4471606.nlp",
+     "size": 185712,
+     "shake256": "88c893c559e05c93a040cc378d6cec6ae094189f36223a6973d3e23ca2566437",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4471606.nlp"
+     ]
+    },
+    {
+     "name": "4471809.mp3",
+     "size": 8760146,
+     "shake256": "639780dd89f9e2a86bb57bfdedaed1f0cc45c4c21622c28909abcbe18cfb1c0d",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4471809.mp3"
+     ]
+    },
+    {
+     "name": "4471809.nlp",
+     "size": 98846,
+     "shake256": "7f6c23582e84761ba197523fb5c5fea5f145f2f56f296feb8d106aa60c8a3b63",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4471809.nlp"
+     ]
+    },
+    {
+     "name": "4471961.mp3",
+     "size": 6748449,
+     "shake256": "d89c8c24cee0d10cac27133f845f554d34c0c69e4fe297288e93f4a12a2d0bc9",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4471961.mp3"
+     ]
+    },
+    {
+     "name": "4471961.nlp",
+     "size": 69413,
+     "shake256": "81e8ec3abb3f7f3557546630bd9f6d59ad2c5a78369ef0c8f4223367909b2e2b",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4471961.nlp"
+     ]
+    },
+    {
+     "name": "4472403.mp3",
+     "size": 10637088,
+     "shake256": "2c74a275a6710711f321c5e94cbbe96cf9e956162515669eab4ddfcf06132a92",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4472403.mp3"
+     ]
+    },
+    {
+     "name": "4472403.nlp",
+     "size": 158122,
+     "shake256": "75f8a215cc67eab3a411926b5e300b73ffbcacbe400c0197882a57fcf1923b92",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4472403.nlp"
+     ]
+    },
+    {
+     "name": "4472895.mp3",
+     "size": 5961618,
+     "shake256": "2c234bc0db82c9f519512f9656e7fd3f4c230e4a5e08e1a6d546fbf45627348e",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4472895.mp3"
+     ]
+    },
+    {
+     "name": "4472895.nlp",
+     "size": 58432,
+     "shake256": "d40d97ecc86c22927e9f2a709e3e441508e09a059c118ef18d7a9b7db0618195",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4472895.nlp"
+     ]
+    },
+    {
+     "name": "4473238.mp3",
+     "size": 9720146,
+     "shake256": "51e00f4b9cea7a9107ede7d3f12f2b96aedd8402e825abbe3d18556e02487b2b",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4473238.mp3"
+     ]
+    },
+    {
+     "name": "4473238.nlp",
+     "size": 89603,
+     "shake256": "7350de6d63f59511dc638eb6ef532fd65ee20801e8fb02b64862cc06bc5c54be",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4473238.nlp"
+     ]
+    },
+    {
+     "name": "4473837.mp3",
+     "size": 114209325,
+     "shake256": "6655e11ad95492a8164f3533e4171fa1fb55878caa291683f0f4e255b69e3a3e",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4473837.mp3"
+     ]
+    },
+    {
+     "name": "4473837.nlp",
+     "size": 140827,
+     "shake256": "057391fc9ab8bc924350e9315b5c5dfc2e4f04f85ddfb5cbf5d61b6841031dad",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4473837.nlp"
+     ]
+    },
+    {
+     "name": "4474229.mp3",
+     "size": 12332594,
+     "shake256": "a9e14ece3a30331faca1372020c98c65e838091f033f006aebd396d76b027234",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4474229.mp3"
+     ]
+    },
+    {
+     "name": "4474229.nlp",
+     "size": 175613,
+     "shake256": "580f2c4b9c2bb791694cfcbdf86acf66af677df73f4a635bf46400da349dbe81",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4474229.nlp"
+     ]
+    },
+    {
+     "name": "4474327.mp3",
+     "size": 11759378,
+     "shake256": "b3a0b0afd5b8b040887048b96b9ef7640a17ac1085851691718e3f2b9836bb0b",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4474327.mp3"
+     ]
+    },
+    {
+     "name": "4474327.nlp",
+     "size": 143144,
+     "shake256": "03d942fd00cb32b4d12396bc3bbe0876d535ffec69cd838ec1179a3012fe73ae",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4474327.nlp"
+     ]
+    },
+    {
+     "name": "4474506.mp3",
+     "size": 15905042,
+     "shake256": "920fa8c29c7afb5947e03f7bd92dcceb1191bc3e8c6ab49b9af78fd69f12b987",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4474506.mp3"
+     ]
+    },
+    {
+     "name": "4474506.nlp",
+     "size": 224194,
+     "shake256": "2388bd5e9cabdb18f5137f20aabf6e03b94da1573272609e3576f8dc9d47ad94",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4474506.nlp"
+     ]
+    },
+    {
+     "name": "4474955.mp3",
+     "size": 3500210,
+     "shake256": "ec2afffbdad3c6b56b53995925f19b9a7cfca6a2b7e89fc6b915b9d3596bf532",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4474955.mp3"
+     ]
+    },
+    {
+     "name": "4474955.nlp",
+     "size": 35556,
+     "shake256": "3dc5557aa589eea17f4514fa37b91abb7c196c8edb9d9b299b72e9727a5e31bd",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4474955.nlp"
+     ]
+    },
+    {
+     "name": "4475486.mp3",
+     "size": 10168274,
+     "shake256": "62b7e11396a982e8756f04e05ff33c6f5b176b3df54470646ab2f1cb9ff4d766",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4475486.mp3"
+     ]
+    },
+    {
+     "name": "4475486.nlp",
+     "size": 99452,
+     "shake256": "27107f873a83544257fc45079c2b208f7c6def53bcfdde4a8709d2eada161296",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4475486.nlp"
+     ]
+    },
+    {
+     "name": "4475604.mp3",
+     "size": 4979858,
+     "shake256": "639bb82a6df8c4299d2bbbb4d43c62b0e0fe23397823c48ec4029763ccf2e5ea",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4475604.mp3"
+     ]
+    },
+    {
+     "name": "4475604.nlp",
+     "size": 55652,
+     "shake256": "b5d9bb65e4e51ecb6d117342445f01c6890cbaf85b3a5ab013523dff8a03752d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4475604.nlp"
+     ]
+    },
+    {
+     "name": "4479524.mp3",
+     "size": 4904978,
+     "shake256": "2d9ec4e46a907091b303fc72f3dd70d2f66600411cc45c10916d67f6236ea1ef",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4479524.mp3"
+     ]
+    },
+    {
+     "name": "4479524.nlp",
+     "size": 44073,
+     "shake256": "0794c6d34ff739b0603a0b9a109be7c4cf6cdf8d58413d696301d385ad462916",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4479524.nlp"
+     ]
+    },
+    {
+     "name": "4479741.mp3",
+     "size": 14679896,
+     "shake256": "175923129f2dbabaeaa08dfe726b7d906075bbdf72a300ff75122707ffc2fe92",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4479741.mp3"
+     ]
+    },
+    {
+     "name": "4479741.nlp",
+     "size": 175908,
+     "shake256": "a4f80a861a3f57d52d3fec77c24ecfdce2171fc9306fa9680331b34924d16c13",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4479741.nlp"
+     ]
+    },
+    {
+     "name": "4479944.mp3",
+     "size": 15570129,
+     "shake256": "c9b1f8a587f530b2431f4072c56a17ffcf12863d0efaf8adbfabadc514365c40",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4479944.mp3"
+     ]
+    },
+    {
+     "name": "4479944.nlp",
+     "size": 211940,
+     "shake256": "128ef144329dcff5622bfa2744b1cac1baf527bbc1f104148e6ea48238faeffd",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4479944.nlp"
+     ]
+    },
+    {
+     "name": "4480850.mp3",
+     "size": 10712277,
+     "shake256": "a5707f706533b9acc22bc9eaf53f52bcadef2af014136826ae4bd144a52bc326",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4480850.mp3"
+     ]
+    },
+    {
+     "name": "4480850.nlp",
+     "size": 125903,
+     "shake256": "5e423eda2fc982794e476f20f4e10347c06746bbe3a6e50234fd06b2e129c1bc",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4480850.nlp"
+     ]
+    },
+    {
+     "name": "4481221.mp3",
+     "size": 4947744,
+     "shake256": "0834cdce3624baefdfce79967a3d1951154ed63f814947b9029ee5f0b8872c27",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4481221.mp3"
+     ]
+    },
+    {
+     "name": "4481221.nlp",
+     "size": 45914,
+     "shake256": "e2476174ca89758bd2ea31c1380487939113a6a903309930fa3b316839a46ba8",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4481221.nlp"
+     ]
+    },
+    {
+     "name": "4481552.mp3",
+     "size": 15360914,
+     "shake256": "2282f43dd6ca8f3f81931e58aff21272f2d616fece18c8c63c1dc0880d1b161d",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4481552.mp3"
+     ]
+    },
+    {
+     "name": "4481552.nlp",
+     "size": 182316,
+     "shake256": "3c388ca10b55ef91d34d3ac3ba9398371123b64ce2ab23eb403db6fff76e0dba",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4481552.nlp"
+     ]
+    },
+    {
+     "name": "4481601.mp3",
+     "size": 10064402,
+     "shake256": "f30bc02c9e5e5edcaf8228052ebd9b3e881cf2f2c35205179b3ef09c4dfbd468",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4481601.mp3"
+     ]
+    },
+    {
+     "name": "4481601.nlp",
+     "size": 133082,
+     "shake256": "f0c70b444122a907d9962e68b2db201d01bca1e4b30b0c1ebb3737b946009b8b",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4481601.nlp"
+     ]
+    },
+    {
+     "name": "4481766.mp3",
+     "size": 33617426,
+     "shake256": "595fafa07c957588be4f3ae4858932d74e34e9e44c784d6e323624f36e56259d",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4481766.mp3"
+     ]
+    },
+    {
+     "name": "4481766.nlp",
+     "size": 120946,
+     "shake256": "51c762bf194dd1ff7fe89aa684f41b93dfe6f8e54cd0505b214e46d2e3b3ab60",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4481766.nlp"
+     ]
+    },
+    {
+     "name": "4481904.mp3",
+     "size": 14673842,
+     "shake256": "aba8f97f801414e93bced63311e107d2fa17f6a9c97389d4ef5dcb195ac31c06",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4481904.mp3"
+     ]
+    },
+    {
+     "name": "4481904.nlp",
+     "size": 151700,
+     "shake256": "79d5066618c274081a72bda80a18308b8225b0a976e78d80a425e7532d3ae205",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4481904.nlp"
+     ]
+    },
+    {
+     "name": "4481952.mp3",
+     "size": 14839538,
+     "shake256": "9e85ee61f5de555d0d0f3c82d56298d9ad16e37498bf6d70d827cc0c3b35239b",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4481952.mp3"
+     ]
+    },
+    {
+     "name": "4481952.nlp",
+     "size": 197048,
+     "shake256": "9ba566cb8fb487cf81f6420a2c1f5db964a8b940e475fffad289e6769cd9d275",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4481952.nlp"
+     ]
+    },
+    {
+     "name": "4481967.mp3",
+     "size": 43522776,
+     "shake256": "ef94fa1bbb09abf566cddeb65dd50d9c7c5b1c231b4474457d4d7d586cedfc56",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4481967.mp3"
+     ]
+    },
+    {
+     "name": "4481967.nlp",
+     "size": 208261,
+     "shake256": "b44a34855a7cb5c6d01424a217bcca31904d52bf96cc3d1c115eaad7200ac7ab",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4481967.nlp"
+     ]
+    },
+    {
+     "name": "4482110.mp3",
+     "size": 8388737,
+     "shake256": "f12b93830d35cfd6e109d93f1f77a4d06c3f4627bf0deeb50d25063b09c387ee",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4482110.mp3"
+     ]
+    },
+    {
+     "name": "4482110.nlp",
+     "size": 102102,
+     "shake256": "f754fcef42c60df0eca37d4315021e6e70b8a67a3b2c5ec7aa693f7cb87b7c1e",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4482110.nlp"
+     ]
+    },
+    {
+     "name": "4482249.mp3",
+     "size": 41809963,
+     "shake256": "ef5c18b8d03828a70854aca9eba86eedd42db155808566a760e691ade8ef8140",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4482249.mp3"
+     ]
+    },
+    {
+     "name": "4482249.nlp",
+     "size": 241297,
+     "shake256": "01efb43b2434234d1732a7c225c0265a5dfbf361e3c5dbb87397a3933ce10404",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4482249.nlp"
+     ]
+    },
+    {
+     "name": "4482264.mp3",
+     "size": 19583364,
+     "shake256": "b472dec949af12acb787a43aade0d12c3627d87d8c620a3c3b8d02aa0411568b",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4482264.mp3"
+     ]
+    },
+    {
+     "name": "4482264.nlp",
+     "size": 259149,
+     "shake256": "115834ae67d20af8592a3f61fca554c7a4616a47ceee664c0d05e5c601a0e292",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4482264.nlp"
+     ]
+    },
+    {
+     "name": "4482311.mp3",
+     "size": 20972277,
+     "shake256": "d377a1308d825304f8b6b4af3a9df197a86fb077fa6335f8ca47eb12404f9a1c",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4482311.mp3"
+     ]
+    },
+    {
+     "name": "4482311.nlp",
+     "size": 230491,
+     "shake256": "7f4cab8df80e689d12cdf0eccd1412bb9de66015ba6db38b319821027fd4a89f",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4482311.nlp"
+     ]
+    },
+    {
+     "name": "4482383.mp3",
+     "size": 13890098,
+     "shake256": "d4062ebbd5a5211263216d447267510cf6cccb17e0e9c8fae5d31b3fe5d7e2a3",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4482383.mp3"
+     ]
+    },
+    {
+     "name": "4482383.nlp",
+     "size": 189207,
+     "shake256": "3e129c673abfebf44c5757458fc7dae15b1ad1f8d8ae15641f7569bfb53f0a1d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4482383.nlp"
+     ]
+    },
+    {
+     "name": "4482569.mp3",
+     "size": 13931762,
+     "shake256": "73c963c352508e4db4979df0c0d499141c01d9116833f292b990acbf77001905",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4482569.mp3"
+     ]
+    },
+    {
+     "name": "4482569.nlp",
+     "size": 159476,
+     "shake256": "dfb22951cc76aaf00f8c45b3b4e10808934e61559777dc93b0001f2b9b964c64",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4482569.nlp"
+     ]
+    },
+    {
+     "name": "4482609.mp3",
+     "size": 16469554,
+     "shake256": "2f23f4514802d2b48a1bba3f18f17a5dd0fd4af7cb8aaa849fb821784fc1a364",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4482609.mp3"
+     ]
+    },
+    {
+     "name": "4482609.nlp",
+     "size": 279180,
+     "shake256": "b01eed6e0cd746d4d0e07e04afe57b673b237f2ae49142712e846d94ebe1671c",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4482609.nlp"
+     ]
+    },
+    {
+     "name": "4482613.mp3",
+     "size": 28023292,
+     "shake256": "4804d313b992e74ba07d64971902f61a806bd73d43343849fd9d3281df53874e",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4482613.mp3"
+     ]
+    },
+    {
+     "name": "4482613.nlp",
+     "size": 185748,
+     "shake256": "d19a203cc562364e1b4dd435e732353ff71c22e963e849a5a95d6b233c68b60a",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4482613.nlp"
+     ]
+    },
+    {
+     "name": "4482641.mp3",
+     "size": 9518242,
+     "shake256": "33c565f773066734cdbabe5a4c56b0cbc1a9abcaa5b038bf02c9e36215e736e2",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4482641.mp3"
+     ]
+    },
+    {
+     "name": "4482641.nlp",
+     "size": 112883,
+     "shake256": "d15d1cfd816e00beda358598213186fee6ae8b857e0f54e03e087e420169735c",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4482641.nlp"
+     ]
+    },
+    {
+     "name": "4482682.mp3",
+     "size": 19039442,
+     "shake256": "dff3c43efad5137570dc60ee81e30b40d630dcb0ea69133bafeb822eb87a3e6c",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4482682.mp3"
+     ]
+    },
+    {
+     "name": "4482682.nlp",
+     "size": 250394,
+     "shake256": "2111b7febc58d9768aab7be26cf3c046b3b85f499566b4902d388ab910ce5fdd",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4482682.nlp"
+     ]
+    },
+    {
+     "name": "4482968.mp3",
+     "size": 4033030,
+     "shake256": "5420d6ef7f23246507b66c84c6fed0b23e9a3e9e61acf2204df0ffda355592fe",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4482968.mp3"
+     ]
+    },
+    {
+     "name": "4482968.nlp",
+     "size": 67606,
+     "shake256": "05dbc9765dc20db7cf3481de3feb893be49ad9e3f7d22c5c923c06d181c7df38",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4482968.nlp"
+     ]
+    },
+    {
+     "name": "4482976.mp3",
+     "size": 7795750,
+     "shake256": "7b67e3a23d3a14e0080ca4c4c55b7dfc0ec20db736ff5ead8bf775eda3d0b761",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4482976.mp3"
+     ]
+    },
+    {
+     "name": "4482976.nlp",
+     "size": 120333,
+     "shake256": "9f8dcd3c611fa7073b45805994ee8bc353411200a4237ed7e82b2e42234bf224",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4482976.nlp"
+     ]
+    },
+    {
+     "name": "4482983.mp3",
+     "size": 11488702,
+     "shake256": "41b8bf1db586501cef107ca1e158c44bc89d0dd3cca26ac1603a2e7b2fbc5dc2",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4482983.mp3"
+     ]
+    },
+    {
+     "name": "4482983.nlp",
+     "size": 185186,
+     "shake256": "f3fb7aba76ba9821e34ad6dbe1afdbc09cdee8a364d01b50f997be79af95f674",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4482983.nlp"
+     ]
+    },
+    {
+     "name": "4483046.mp3",
+     "size": 8313238,
+     "shake256": "827385c026a1449311ea91557eb2381d1807ac0e5c4bdeb1cce3b38cb0b137b3",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483046.mp3"
+     ]
+    },
+    {
+     "name": "4483046.nlp",
+     "size": 54369,
+     "shake256": "5b47b260191f2c5295ef82a273570fba191809ce7146a758173ab330a7e23237",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483046.nlp"
+     ]
+    },
+    {
+     "name": "4483296.mp3",
+     "size": 17126258,
+     "shake256": "2459b7dad60e42e3ca1487f414b4fcab63b877f749d74d9c36933aa45b1d8178",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483296.mp3"
+     ]
+    },
+    {
+     "name": "4483296.nlp",
+     "size": 209619,
+     "shake256": "919402e6c93191a9f68056d44a87ab78b8168d57d65adab5b875f227651f8547",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483296.nlp"
+     ]
+    },
+    {
+     "name": "4483297.mp3",
+     "size": 14801042,
+     "shake256": "080ba436e7ec2cf1bcd0f9983bd7f15eee554fa51a5c82a7993a53a2705329f0",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483297.mp3"
+     ]
+    },
+    {
+     "name": "4483297.nlp",
+     "size": 202514,
+     "shake256": "4a86787c72e4b95627bc6524b32c84eed9dfa9218e28b3f0cca6926d3f1f6474",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483297.nlp"
+     ]
+    },
+    {
+     "name": "4483320.mp3",
+     "size": 53146897,
+     "shake256": "cb11fd06dac162da0352b589882413f7facc55cb4e046b346bf7bdb24a0c43f1",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483320.mp3"
+     ]
+    },
+    {
+     "name": "4483320.nlp",
+     "size": 237425,
+     "shake256": "3f9de42ba33432856e9215673019cc085fcf623f51beda6f6b978a48569d260f",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483320.nlp"
+     ]
+    },
+    {
+     "name": "4483338.mp3",
+     "size": 16640882,
+     "shake256": "612dbb521b05f71630eb3af2b7ed3afa072ea14ce625950f55dc398ec75ffe19",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483338.mp3"
+     ]
+    },
+    {
+     "name": "4483338.nlp",
+     "size": 228822,
+     "shake256": "7bb5cef11f1b7e94e3acbeb252b7f846f49d06bf121b5de4fc2e41ea19878996",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483338.nlp"
+     ]
+    },
+    {
+     "name": "4483506.mp3",
+     "size": 31614516,
+     "shake256": "5d75956b55cfbbc4d4015e3b7f6b0263505173ae1b4aa410b8f1d7a5907d3130",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483506.mp3"
+     ]
+    },
+    {
+     "name": "4483506.nlp",
+     "size": 171352,
+     "shake256": "6c97675ce20f7d4ac115e510bb2f65148d70acc84222ed81ae3109f2c9250863",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483506.nlp"
+     ]
+    },
+    {
+     "name": "4483589.mp3",
+     "size": 19917842,
+     "shake256": "7fb3c83181553928a96a1e6c6332af05e65bd44ed7f9a46bce975d609b2b90c8",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483589.mp3"
+     ]
+    },
+    {
+     "name": "4483589.nlp",
+     "size": 271667,
+     "shake256": "0014ca10e00c337988139da6dbf15f5330fadcc34cd6de8f6fa185706a823610",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483589.nlp"
+     ]
+    },
+    {
+     "name": "4483623.mp3",
+     "size": 6746930,
+     "shake256": "b6cb732cdf7290611feb953c313062a35cfbb3c459461a543ca998c10e85eb52",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483623.mp3"
+     ]
+    },
+    {
+     "name": "4483623.nlp",
+     "size": 81957,
+     "shake256": "df583bed554b89a43bb75b3f6c2485a46a8241b143602fc95aa0fabc8228f253",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483623.nlp"
+     ]
+    },
+    {
+     "name": "4483633.mp3",
+     "size": 14390289,
+     "shake256": "5511f80d109bf1c0e5ed21efa91f26973e246cc224faaaeca79964b45a0ae52d",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483633.mp3"
+     ]
+    },
+    {
+     "name": "4483633.nlp",
+     "size": 163197,
+     "shake256": "e578b20ac9fffc7ae0128a1896533771f0c9d6f49b946a0577b5d661d55ef711",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483633.nlp"
+     ]
+    },
+    {
+     "name": "4483668.mp3",
+     "size": 11131841,
+     "shake256": "4f83f19aa99f9e99c791906621147f2a727f4f527c1f03f011c4aa9c7a25304f",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483668.mp3"
+     ]
+    },
+    {
+     "name": "4483668.nlp",
+     "size": 140863,
+     "shake256": "c278d6d95be051f45e32ec0d6eefbabea6b57d52d85440e18d4a94976e5f29c8",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483668.nlp"
+     ]
+    },
+    {
+     "name": "4483670.mp3",
+     "size": 15626180,
+     "shake256": "088f1d5b3fc8bfa6b775aae4a3b666a6dbfb6836562163b0a5ceda9d39c12c3d",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483670.mp3"
+     ]
+    },
+    {
+     "name": "4483670.nlp",
+     "size": 105115,
+     "shake256": "a960bd2db93c67c36480d1852e0f97c60c0345b4bc3804d56ff5afb9a895a42d",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483670.nlp"
+     ]
+    },
+    {
+     "name": "4483678.mp3",
+     "size": 13592277,
+     "shake256": "40fca23d81b70029015f5eaa61cf7ad5df3536a727bdaf20ffe8de8c63c69b89",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483678.mp3"
+     ]
+    },
+    {
+     "name": "4483678.nlp",
+     "size": 178928,
+     "shake256": "f313e427f5e140d008a499f7315b0c1c6b98aceccd6c42b68524da5cbd671a48",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483678.nlp"
+     ]
+    },
+    {
+     "name": "4483680.mp3",
+     "size": 16138610,
+     "shake256": "c209997a83cfc6b5da62bfef366a8b8a02cd50ef2fe8827afe876d2857ed7f83",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483680.mp3"
+     ]
+    },
+    {
+     "name": "4483680.nlp",
+     "size": 185125,
+     "shake256": "633c97e6d79d18c78755c7a62903b69d51109dfdae4b7f24b52fd52815fc4be0",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483680.nlp"
+     ]
+    },
+    {
+     "name": "4483733.mp3",
+     "size": 17682432,
+     "shake256": "aa8138c545bb39f0b31d3b2a10b8b221e58147416e1e5a0c326d9f84dd2b2208",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483733.mp3"
+     ]
+    },
+    {
+     "name": "4483733.nlp",
+     "size": 345786,
+     "shake256": "67d87e5d53b9252353e4760f0d74c5a1401f64d5d6a617b17659e22d47107eb5",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483733.nlp"
+     ]
+    },
+    {
+     "name": "4483857.mp3",
+     "size": 3358720,
+     "shake256": "083b536bd9350fe716eb1823700f1724b3e53a8b0c108cb13f0eb9eb0120cf10",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483857.mp3"
+     ]
+    },
+    {
+     "name": "4483857.nlp",
+     "size": 200783,
+     "shake256": "51b4df3659de2fc46fe315fa5877462559ad4518fe0eace2f40f0f627812570f",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483857.nlp"
+     ]
+    },
+    {
+     "name": "4483912.mp3",
+     "size": 5562368,
+     "shake256": "013fc5a05911ca54e7a8ef5965fa24b76a7a4b73437604cc9623fabcdf588488",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483912.mp3"
+     ]
+    },
+    {
+     "name": "4483912.nlp",
+     "size": 188830,
+     "shake256": "9eed659f69faa7c2115f96cd0065fd10568419f763ed4437c9ecc79fe30359de",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483912.nlp"
+     ]
+    },
+    {
+     "name": "4483937.mp3",
+     "size": 6873088,
+     "shake256": "29de3643b92359cb5136f45252a0630259e662b0b226686aa6e4f4d64832c1c6",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4483937.mp3"
+     ]
+    },
+    {
+     "name": "4483937.nlp",
+     "size": 176326,
+     "shake256": "1fdb2daaa234fb8c70150d586934cbdfb1c1ed98a410d4274f907c2078c98bcc",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4483937.nlp"
+     ]
+    },
+    {
+     "name": "4484088.mp3",
+     "size": 1785856,
+     "shake256": "305197eedf73d687fab4ce14887060ee5385bb53ec04af02d344a95017ce5ade",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4484088.mp3"
+     ]
+    },
+    {
+     "name": "4484088.nlp",
+     "size": 292117,
+     "shake256": "4df61c7e1cf478cbdefd812cb9b1cc1e5d18e7be1cf45ecd9cbe5ecf810d2ed6",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4484088.nlp"
+     ]
+    },
+    {
+     "name": "4484146.mp3",
+     "size": 2187264,
+     "shake256": "22c4bb68801417f64f105d2a447216a37752418e64182c13a6b5655fac0eb62b",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4484146.mp3"
+     ]
+    },
+    {
+     "name": "4484146.nlp",
+     "size": 193288,
+     "shake256": "d7770167099c50728f50ddcfd226fd0570fafcdd68bc2a698c31bae28d735012",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4484146.nlp"
+     ]
+    },
+    {
+     "name": "4484563.mp3",
+     "size": 479232,
+     "shake256": "971fca03fc0048bea59db1ed85b4354adf91c7fae414f9179206797d285ca019",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4484563.mp3"
+     ]
+    },
+    {
+     "name": "4484563.nlp",
+     "size": 282260,
+     "shake256": "85db962f8544b4a36f452402d12126b60d51690b11910f61b6d063e9c1e37d6a",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4484563.nlp"
+     ]
+    },
+    {
+     "name": "4484942.mp3",
+     "size": 53248,
+     "shake256": "5fac5e007df0194c7bec342471df639092fe4313c4799dc62689f09d4a606c1d",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4484942.mp3"
+     ]
+    },
+    {
+     "name": "4484942.nlp",
+     "size": 148370,
+     "shake256": "4296ce59d3066979b224f07e0580c6f66abfcbd89ded957d81caddd1bf05a73f",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4484942.nlp"
+     ]
+    },
+    {
+     "name": "4485192.mp3",
+     "size": 14770322,
+     "shake256": "d304b9e27c64bff425e682844c4c182b8b516d96200448a0de3f53b29c4df8fe",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4485192.mp3"
+     ]
+    },
+    {
+     "name": "4485192.nlp",
+     "size": 193203,
+     "shake256": "d69e2b097ee88f7ea3696f52d3b3d4d3f5d3cebde58b21af4344c212f719efdf",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4485192.nlp"
+     ]
+    },
+    {
+     "name": "4485206.mp3",
+     "size": 5684064,
+     "shake256": "0ac041fc72a9bcac497c8950664e770b98868dd95c2b2fef5190df1d07265335",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4485206.mp3"
+     ]
+    },
+    {
+     "name": "4485206.nlp",
+     "size": 165606,
+     "shake256": "c284468558862d18be11b1dc8581ee4c60be8d3f6cc060990676822f17bcbfe1",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4485206.nlp"
+     ]
+    },
+    {
+     "name": "4485244.mp3",
+     "size": 14755730,
+     "shake256": "31d5a761a8c041f9f4d2f60d4c0d5b7c1dd7706062245048fe55bdbab9e83e56",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/4485244.mp3"
+     ]
+    },
+    {
+     "name": "4485244.nlp",
+     "size": 212340,
+     "shake256": "84d66e175f08f4fa5c1685e351f7fd3c7a2a736c3745fe657bdd2c1e3a82ad73",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/4485244.nlp"
+     ]
+    },
+    {
+     "name": "LICENSE.md",
+     "size": 249,
+     "shake256": "39df14762eb61ab36dc3d6548b5c9694dfd28373b32b630a6e24d469f3c7218f",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/LICENSE.md"
+     ]
+    },
+    {
+     "name": "MP3-A.mp3",
+     "size": 15134754,
+     "shake256": "004bc645a2842f03c09ca9dd156426a7cdf122788526eadd02cf71a5a9bafa8b",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/MP3-A.mp3"
+     ]
+    },
+    {
+     "name": "MP3-A.nlp",
+     "size": 191155,
+     "shake256": "441761e8436ab015a679c997ebf59f40025092ffa2c5d34439004bd904448093",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/MP3-A.nlp"
+     ]
+    },
+    {
+     "name": "MTN-Ghana-2021-Third-Quarter-Results-Call.mp3",
+     "size": 7800192,
+     "shake256": "333d720b2593c33564ed64a320f6b14f09ab9e1200e0d5d239a6192795b6af68",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/MTN-Ghana-2021-Third-Quarter-Results-Call.mp3"
+     ]
+    },
+    {
+     "name": "MTN-Ghana-2021-Third-Quarter-Results-Call.nlp",
+     "size": 194826,
+     "shake256": "432c442ec2d1d8aa2060f90874c6a0160f34682cbe571dd404013cd546dfeeb6",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/MTN-Ghana-2021-Third-Quarter-Results-Call.nlp"
+     ]
+    },
+    {
+     "name": "metadata.csv",
+     "size": 10057,
+     "shake256": "edcc43d378a1c14897884f9e961d7a5a1dd75de5ee0942b0a5f21473012b1679",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/metadata.csv"
+     ]
+    },
+    {
+     "name": "mtngh_fy18_call_audio_04032019.mp3",
+     "size": 6158008,
+     "shake256": "91f5859a9ca1ecc4546c3b318168e18edce63f4e0f2e59d9a70966bd70afb818",
+     "urls": [
+      "https://media.githubusercontent.com/media/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/media/mtngh_fy18_call_audio_04032019.mp3"
+     ]
+    },
+    {
+     "name": "mtngh_fy18_call_audio_04032019.nlp",
+     "size": 137430,
+     "shake256": "8959c22f85414710d75ddf9b4b4870de1e8d522443eecdca692f2ae0e16b78e7",
+     "urls": [
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/mtngh_fy18_call_audio_04032019.nlp"
+     ]
+    }
+   ]
   }
  ]
 }

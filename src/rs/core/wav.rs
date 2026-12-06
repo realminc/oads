@@ -9,6 +9,8 @@ use oa::{Error, Result};
 
 /// Borrowed view of one canonical WAV file's format fields and PCM payload.
 pub(crate) struct WavView<'a> {
+	/// WAVE format tag: 1 = integer PCM, 3 = IEEE float.
+	pub(crate) format: u16,
 	/// Samples per second per channel.
 	pub(crate) sample_rate: u32,
 	/// Interleaved channel count.
@@ -54,10 +56,17 @@ pub(crate) fn parse(bytes: &[u8]) -> Result<WavView<'_>> {
 	}
 	let fmt = fmt.ok_or_else(|| Error::data_loss("wav file has no fmt chunk"))?;
 	let pcm = pcm.ok_or_else(|| Error::data_loss("wav file has no data chunk"))?;
-	if fmt.len() < 16 || le16(&fmt[..2]) != 1 {
+	if fmt.len() < 16 {
 		return Err(Error::data_loss("wav file is not PCM encoded"));
 	}
+	let format = le16(&fmt[..2]);
+	if format != 1 && format != 3 {
+		return Err(Error::data_loss(
+			"wav file is not PCM or IEEE-float encoded",
+		));
+	}
 	Ok(WavView {
+		format,
 		channels: le16(&fmt[2..4]),
 		sample_rate: le32(&fmt[4..8]),
 		bits_per_sample: le16(&fmt[14..16]),

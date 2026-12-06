@@ -1,0 +1,17 @@
+Earnings-22 (also referred to as earnings22)
+
+Source: https://github.com/revdotcom/speech-datasets @c05ab6fd
+	(earnings22/ media via Git LFS, transcripts, metadata.csv)
+License: CC-BY-SA-4.0
+Citation: Del Rio et al., "Earnings-22: A Practical Benchmark for
+Accented Speech Recognition", Interspeech 2022.
+
+A 119-hour corpus of 125 English-language earnings calls collected
+from global companies, intended as a real-world accented-speech ASR
+benchmark. `media/` files are Git LFS objects fetched through
+media.githubusercontent.com at the pinned commit. `<stem>.nlp` rows
+carry token, speaker, ts, endTs, punctuation, prepunctuation, case,
+and tags fields; `metadata.csv` carries ticker, country, UN region,
+major dialect family, language family, file length, and sampling rate
+per file. Ten files form the upstream subset10 accent benchmark
+(`eval` flag).

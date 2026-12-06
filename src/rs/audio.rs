@@ -8,35 +8,53 @@
 //! as device slices, so batches collate without padding.
 
 pub mod crema_d;
+pub mod earnings21;
+pub mod earnings22;
 pub mod esc50;
+pub mod fleurs;
 pub mod groove;
 pub mod gtzan;
 pub mod librispeech;
+pub mod librispeech_eval;
+pub mod librispeech_train;
 pub mod libritts;
+pub mod libritts_r;
 pub mod ljspeech;
 pub mod maestro;
 pub mod mini_speech_commands;
+pub mod musan;
 pub mod nsynth;
 pub mod ravdess_speech;
+pub mod rirs_noises;
 pub mod speech_commands;
 pub mod spoken_digit;
 pub mod vctk;
+pub mod voicebank_demand;
 pub mod waves_yesno;
 
 pub use crema_d::{CremaD, CremaDConfig, CremaDSplit};
+pub use earnings21::{Earnings21, Earnings21Config};
+pub use earnings22::{Earnings22, Earnings22Config};
 pub use esc50::{Esc50, Esc50Config};
+pub use fleurs::{Fleurs, FleursConfig, FleursSplit};
 pub use groove::{Groove, GrooveConfig, GrooveSplit};
 pub use gtzan::{Gtzan, GtzanConfig};
 pub use librispeech::{Librispeech, LibrispeechConfig};
+pub use librispeech_eval::{LibrispeechEval, LibrispeechEvalConfig, LibrispeechEvalSplit};
+pub use librispeech_train::{LibrispeechTrain, LibrispeechTrainConfig};
 pub use libritts::{Libritts, LibrittsConfig};
+pub use libritts_r::{LibrittsR, LibrittsRConfig, LibrittsRSplit};
 pub use ljspeech::{LjSpeech, LjSpeechConfig, SAMPLE_RATE};
 pub use maestro::{DEFAULT_SEQ_LEN, Maestro, MaestroConfig, MaestroSplit};
 pub use mini_speech_commands::{
 	CLIP_SAMPLE_RATE, CLIP_SAMPLES, COMMANDS, MiniSpeechCommands, MiniSpeechCommandsConfig,
 };
+pub use musan::{Musan, MusanConfig};
 pub use nsynth::{FAMILIES, Nsynth, NsynthConfig};
 pub use ravdess_speech::{RavdessSpeech, RavdessSpeechConfig};
+pub use rirs_noises::{RirsNoises, RirsNoisesConfig};
 pub use speech_commands::{SpeechCommands, SpeechCommandsConfig, SpeechCommandsSplit};
 pub use spoken_digit::{SpokenDigit, SpokenDigitConfig};
 pub use vctk::{Vctk, VctkConfig, VctkMic};
+pub use voicebank_demand::{VoicebankDemand, VoicebankDemandConfig};
 pub use waves_yesno::{WavesYesno, WavesYesnoConfig};

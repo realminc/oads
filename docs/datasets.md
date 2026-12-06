@@ -2,9 +2,9 @@
 
 # Datasets
 
-216 downloadable OADS packs in this development checkout.
+225 downloadable OADS packs in this development checkout.
 
-## Domain-specific packs (120)
+## Domain-specific packs (129)
 
 | Domain | Loader | Samples | Shape | Upstream license |
 | --- | --- | --- | --- | --- |
@@ -128,6 +128,15 @@
 | audio | `RavdessSpeech` | 1,440 clips (24 actors x 60, 8 emotions) | lazy `[1, T]` F32 mono 48 kHz waveform + `[N]` emotions/actors/lengths | [CC BY-NC-SA 4.0](../license/ravdess_speech) |
 | text | `MathQa` | 29,837 train / 4,475 validation / 2,985 test problems | `[N, K_i]` F32 byte matrices over 6 text fields + `[N]` labels (a-e) | [unspecified](../license/math_qa) |
 | text | `E2eCleaned` | 33,525 train / 4,299 validation / 4,693 test MR-text rows | `[N, K_i]` F32 byte matrices over `mr`/`ref`/`orig_mr` + `[N]` fixed flags | [CC BY-SA 4.0](../license/e2e_cleaned) |
+| audio | `LibrispeechTrain` | 104,014 utterances from 921 speakers (train-clean-360, ~360 h) | lazy `[1, T]` F32 FLAC waveforms + `[N]` speaker ids/lengths | [CC BY 4.0](../license/librispeech_train) |
+| audio | `Musan` | ~109 h music/noise/speech over several providers (~2,000 clips) | lazy `[1, T]` F32 WAV waveforms + `[N]` kind/source/lengths | [CC BY 4.0](../license/musan) |
+| audio | `RirsNoises` | simulated + real RIRs, isotropic and point-source noises (~61k clips) | lazy `[1, T]` F32 WAV waveforms + `[N]` kind/lengths | [Apache-2.0](../license/rirs_noises) |
+| audio | `VoicebankDemand` | 11,572 train (28 spk) + 824 test (2 spk) paired noisy/clean utterances | lazy `[1, T]` F32 noisy waveforms paired to aligned clean labels | [CC BY 4.0](../license/voicebank_demand) |
+| audio | `LibrittsR` | 33,236 train (231 spk) + 5,736 dev + 4,837 test restored utterances | lazy `[1, T]` F32 WAV waveforms + `[N]` speaker ids/lengths/transcripts | [CC BY 4.0](../license/libritts_r) |
+| audio | `Fleurs` | en_us train/dev/test read-aloud utterances with speaker + gender | lazy `[1, T]` F32 WAV waveforms + `[N]` speaker ids/genders/lengths/transcripts | [CC BY 4.0](../license/fleurs) |
+| audio | `LibrispeechEval` | 2,864 dev-other + 2,620 test-clean + 2,939 test-other utterances | lazy `[1, T]` F32 FLAC waveforms + `[N]` speaker ids/lengths/transcripts | [CC BY 4.0](../license/librispeech_eval) |
+| audio | `Earnings21` | 44 earnings calls (~39 h, 9 sectors) with word-timestamped transcripts; 11-file eval subset | lazy `[1, T]` F32 mono MP3 waveforms at native rate + `[N]` sectors/durations/sample_rates/eval flags/transcripts | [CC BY-SA 4.0](../license/earnings21) |
+| audio | `Earnings22` | 125 accented-English earnings calls (~119 h, 27 countries, 4 dialect families) with word-timestamped transcripts; 10-file eval subset | lazy `[1, T]` F32 mono MP3 waveforms at native rate + `[N]` dialect/country ids/durations/sample_rates/eval flags/transcripts | [CC BY-SA 4.0](../license/earnings22) |
 
 ## Registered packs
 
@@ -258,6 +267,15 @@ texts, and provenance live under `license/`.
 | `ravdess_speech` | 1.0.0 | zenodo.org/records/1188976 |
 | `math_qa` | 1.0.0 | math-qa.github.io |
 | `e2e_cleaned` | 1.0.0 | github.com/tuetschek/e2e-cleaning |
+| `librispeech_train` | 1.0.0 | openslr.org/12 |
+| `musan` | 1.0.0 | openslr.org/17 |
+| `rirs_noises` | 1.0.0 | openslr.org/28 |
+| `voicebank_demand` | 1.0.0 | datashare.ed.ac.uk 10283/2791 |
+| `libritts_r` | 1.0.0 | openslr.org/141 |
+| `fleurs` | 1.0.0 | xtreme_translations/FLEURS102 |
+| `librispeech_eval` | 1.0.0 | openslr.org/12 |
+| `earnings21` | 1.0.0 | github.com/revdotcom/speech-datasets |
+| `earnings22` | 1.0.0 | github.com/revdotcom/speech-datasets |
 
 ## OpenML tabular packs (96)
 

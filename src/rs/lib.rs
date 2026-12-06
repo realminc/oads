@@ -26,11 +26,15 @@ pub mod video;
 
 pub use audio::{
 	CLIP_SAMPLE_RATE, CLIP_SAMPLES, COMMANDS, CremaD, CremaDConfig, CremaDSplit, DEFAULT_SEQ_LEN,
-	Esc50, Esc50Config, FAMILIES, Groove, GrooveConfig, GrooveSplit, Gtzan, GtzanConfig, Librispeech,
-	LibrispeechConfig, Libritts, LibrittsConfig, LjSpeech, LjSpeechConfig, Maestro, MaestroConfig,
-	MaestroSplit, MiniSpeechCommands, MiniSpeechCommandsConfig, Nsynth, NsynthConfig, RavdessSpeech,
-	RavdessSpeechConfig, SAMPLE_RATE, SpeechCommands, SpeechCommandsConfig, SpeechCommandsSplit,
-	SpokenDigit, SpokenDigitConfig, Vctk, VctkConfig, VctkMic, WavesYesno, WavesYesnoConfig,
+	Earnings21, Earnings21Config, Earnings22, Earnings22Config, Esc50, Esc50Config, FAMILIES, Fleurs,
+	FleursConfig, FleursSplit, Groove, GrooveConfig, GrooveSplit, Gtzan, GtzanConfig, Librispeech,
+	LibrispeechConfig, LibrispeechEval, LibrispeechEvalConfig, LibrispeechEvalSplit,
+	LibrispeechTrain, LibrispeechTrainConfig, Libritts, LibrittsConfig, LibrittsR, LibrittsRConfig,
+	LibrittsRSplit, LjSpeech, LjSpeechConfig, Maestro, MaestroConfig, MaestroSplit,
+	MiniSpeechCommands, MiniSpeechCommandsConfig, Musan, MusanConfig, Nsynth, NsynthConfig,
+	RavdessSpeech, RavdessSpeechConfig, RirsNoises, RirsNoisesConfig, SAMPLE_RATE, SpeechCommands,
+	SpeechCommandsConfig, SpeechCommandsSplit, SpokenDigit, SpokenDigitConfig, Vctk, VctkConfig,
+	VctkMic, VoicebankDemand, VoicebankDemandConfig, WavesYesno, WavesYesnoConfig,
 };
 pub use core::IdxSplit;
 pub use core::pack::{

@@ -131,6 +131,15 @@ pub(crate) fn manifest_of(name: &str) -> Result<&'static Pack> {
 		"ravdess_speech" => Ok(&crate::audio::ravdess_speech::RAVDESS_SPEECH_PACK),
 		"math_qa" => Ok(&crate::text::math_qa::MATH_QA_PACK),
 		"e2e_cleaned" => Ok(&crate::text::e2e_cleaned::E2E_CLEANED_PACK),
+		"librispeech_train" => Ok(&crate::audio::librispeech_train::LIBRISPEECH_TRAIN_PACK),
+		"musan" => Ok(&crate::audio::musan::MUSAN_PACK),
+		"rirs_noises" => Ok(&crate::audio::rirs_noises::RIRS_NOISES_PACK),
+		"voicebank_demand" => Ok(&crate::audio::voicebank_demand::VOICEBANK_DEMAND_PACK),
+		"libritts_r" => Ok(&crate::audio::libritts_r::LIBRITTS_R_PACK),
+		"fleurs" => Ok(&crate::audio::fleurs::FLEURS_PACK),
+		"librispeech_eval" => Ok(&crate::audio::librispeech_eval::LIBRISPEECH_EVAL_PACK),
+		"earnings21" => Ok(&crate::audio::earnings21::EARNINGS21_PACK),
+		"earnings22" => Ok(&crate::audio::earnings22::EARNINGS22_PACK),
 		_ => crate::openml::find(name)
 			.map(|pack| &pack.manifest)
 			.ok_or_else(|| Error::invalid_argument(format!("unknown dataset pack '{name}'"))),
@@ -1466,6 +1475,79 @@ pub(crate) fn load_of(
 					IdxSplit::Validation => crate::text::e2e_cleaned::E2eCleanedSplit::Validation,
 					IdxSplit::Test => crate::text::e2e_cleaned::E2eCleanedSplit::Test,
 				},
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"librispeech_train" => crate::audio::librispeech_train::LibrispeechTrain::decode_with_progress(
+			&crate::audio::librispeech_train::LibrispeechTrainConfig {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"musan" => crate::audio::musan::Musan::decode_with_progress(
+			&crate::audio::musan::MusanConfig {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"rirs_noises" => crate::audio::rirs_noises::RirsNoises::decode_with_progress(
+			&crate::audio::rirs_noises::RirsNoisesConfig {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"voicebank_demand" => crate::audio::voicebank_demand::VoicebankDemand::decode_with_progress(
+			&crate::audio::voicebank_demand::VoicebankDemandConfig {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"libritts_r" => crate::audio::libritts_r::LibrittsR::decode_with_progress(
+			&crate::audio::libritts_r::LibrittsRConfig {
+				split: match config.split {
+					IdxSplit::Train => crate::audio::libritts_r::LibrittsRSplit::Train,
+					IdxSplit::Test => crate::audio::libritts_r::LibrittsRSplit::Test,
+					IdxSplit::Validation => crate::audio::libritts_r::LibrittsRSplit::Dev,
+				},
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"fleurs" => crate::audio::fleurs::Fleurs::decode_with_progress(
+			&crate::audio::fleurs::FleursConfig {
+				split: match config.split {
+					IdxSplit::Train => crate::audio::fleurs::FleursSplit::Train,
+					IdxSplit::Test => crate::audio::fleurs::FleursSplit::Test,
+					IdxSplit::Validation => crate::audio::fleurs::FleursSplit::Dev,
+				},
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"librispeech_eval" => crate::audio::librispeech_eval::LibrispeechEval::decode_with_progress(
+			&crate::audio::librispeech_eval::LibrispeechEvalConfig {
+				split: match config.split {
+					IdxSplit::Test => crate::audio::librispeech_eval::LibrispeechEvalSplit::TestClean,
+					IdxSplit::Validation => crate::audio::librispeech_eval::LibrispeechEvalSplit::DevOther,
+					_ => {
+						return Err(Error::invalid_argument(
+							"librispeech_eval does not carry that IdxSplit variant",
+						));
+					}
+				},
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"earnings21" => crate::audio::earnings21::Earnings21::decode_with_progress(
+			&crate::audio::earnings21::Earnings21Config {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"earnings22" => crate::audio::earnings22::Earnings22::decode_with_progress(
+			&crate::audio::earnings22::Earnings22Config {
 				cache_dir: config.cache_dir.clone(),
 			},
 			progress,
