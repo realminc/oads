@@ -9,7 +9,7 @@ semantics and matrix upload.
 """
 
 from . import audio, dataset, image, pack, tabular, text, time_series, trajectory, video
-from .audio import CremaD, Earnings21, Earnings22, Esc50, Fleurs, Groove, Gtzan, Librispeech, LibrispeechEval, LibrispeechTrain, Libritts, LibrittsR, LjSpeech, Maestro, MiniSpeechCommands, Musan, Nsynth, RavdessSpeech, RirsNoises, SpeechCommands, SpokenDigit, Vctk, VoicebankDemand, WavesYesno
+from .audio import CremaD, Demand, Earnings21, Earnings22, Esc50, Fleurs, Fsd50k, Groove, Gtzan, Librispeech, LibrispeechEval, LibrispeechTrain, Libritts, LibrittsR, LjSpeech, Maestro, MiniSpeechCommands, Musan, Musdb18, Nsynth, RavdessSpeech, RirsNoises, SimRir, SpeechCommands, SpokenDigit, TauUrban, Vctk, VoicebankDemand, WavesYesno
 from .image import Bccd, Beans, Cars196, CatsVsDogs, Cifar10, Cifar100, Cmaterdb, Coco, CocoCaptions, ColorectalHistology, Cub200, Dtd, Emnist, Eurosat, FashionMnist, Food101, HorsesOrHumans, Imagenette, Imagewang, KMnist, Kitti, Lfw, Malaria, Mnist, Omniglot, OxfordFlowers102, OxfordIiitPet, PatchCamelyon, Places365Small, PneumoniaMnist, Quickdraw, RockPaperScissors, Smallnorb, StanfordDogs, Stl10, Svhn, TfFlowers, UcMerced, Voc2007, Voc2012, WiderFace
 from .tabular import Adult, Covertype, EfronMorris75, ForestFires, GermanCredit, Iris, Movielens100k, Movielens1m, Penguins, Titanic, WineQualityRed, WineQualityWhite
 from .text import AgNews, AnliR1, AnliR2, AnliR3, ArcChallenge, ArcEasy, BillSum, Cfq, Dbpedia, DefinitePronounResolution, E2eCleaned, Enwik8, Flores101, GlueCola, GlueMnli, GlueQnli, GlueQqp, GlueRte, GlueSst2, GlueStsb, GlueWnli, GoEmotions, Imdb, Lm1b, MathDataset, MathQa, MultiNli, Openbookqa, Piqa, Scan, SquadV1, SquadV2, SuperglueBoolq, SuperglueCb, SuperglueCopa, SuperglueMultirc, SuperglueRecord, SuperglueRte, SuperglueWic, SuperglueWsc, TinyShakespeare, TriviaQa, WebQuestions, Wiki40B, Winogrande, Xnli, Xsum, YelpPolarity, YelpReviewFull
@@ -42,6 +42,7 @@ __all__ = [
 	"Cub200",
 	"Dbpedia",
 	"DefinitePronounResolution",
+	"Demand",
 	"Dtd",
 	"E2eCleaned",
 	"Earnings21",
@@ -56,6 +57,7 @@ __all__ = [
 	"Flores101",
 	"Food101",
 	"ForestFires",
+	"Fsd50k",
 	"GermanCredit",
 	"GlueCola",
 	"GlueMnli",
@@ -94,6 +96,7 @@ __all__ = [
 	"MovingMnist",
 	"MultiNli",
 	"Musan",
+	"Musdb18",
 	"Nsynth",
 	"Omniglot",
 	"Openbookqa",
@@ -110,6 +113,7 @@ __all__ = [
 	"RobomimicPhLiftLowDim",
 	"RockPaperScissors",
 	"Scan",
+	"SimRir",
 	"Smallnorb",
 	"SmartwatchGestures",
 	"SpeechCommands",
@@ -127,6 +131,7 @@ __all__ = [
 	"SuperglueWic",
 	"SuperglueWsc",
 	"Svhn",
+	"TauUrban",
 	"TfFlowers",
 	"TinyShakespeare",
 	"Titanic",
@@ -157,4 +162,4 @@ __all__ = [
 	"trajectory",
 	"video",
 ]
-__version__ = "0.8.0"
+__version__ = "0.9.0"

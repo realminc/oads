@@ -26,14 +26,15 @@ pub mod video;
 
 pub use audio::{
 	CLIP_SAMPLE_RATE, CLIP_SAMPLES, COMMANDS, CremaD, CremaDConfig, CremaDSplit, DEFAULT_SEQ_LEN,
-	Earnings21, Earnings21Config, Earnings22, Earnings22Config, Esc50, Esc50Config, FAMILIES, Fleurs,
-	FleursConfig, FleursSplit, Groove, GrooveConfig, GrooveSplit, Gtzan, GtzanConfig, Librispeech,
-	LibrispeechConfig, LibrispeechEval, LibrispeechEvalConfig, LibrispeechEvalSplit,
-	LibrispeechTrain, LibrispeechTrainConfig, Libritts, LibrittsConfig, LibrittsR, LibrittsRConfig,
-	LibrittsRSplit, LjSpeech, LjSpeechConfig, Maestro, MaestroConfig, MaestroSplit,
-	MiniSpeechCommands, MiniSpeechCommandsConfig, Musan, MusanConfig, Nsynth, NsynthConfig,
-	RavdessSpeech, RavdessSpeechConfig, RirsNoises, RirsNoisesConfig, SAMPLE_RATE, SpeechCommands,
-	SpeechCommandsConfig, SpeechCommandsSplit, SpokenDigit, SpokenDigitConfig, Vctk, VctkConfig,
+	Demand, DemandConfig, Earnings21, Earnings21Config, Earnings22, Earnings22Config, Esc50,
+	Esc50Config, FAMILIES, Fleurs, FleursConfig, FleursSplit, Fsd50k, Fsd50kConfig, Groove,
+	GrooveConfig, GrooveSplit, Gtzan, GtzanConfig, Librispeech, LibrispeechConfig, LibrispeechEval,
+	LibrispeechEvalConfig, LibrispeechEvalSplit, LibrispeechTrain, LibrispeechTrainConfig, Libritts,
+	LibrittsConfig, LibrittsR, LibrittsRConfig, LibrittsRSplit, LjSpeech, LjSpeechConfig, Maestro,
+	MaestroConfig, MaestroSplit, MiniSpeechCommands, MiniSpeechCommandsConfig, Musan, MusanConfig,
+	Musdb18, Musdb18Config, Nsynth, NsynthConfig, RavdessSpeech, RavdessSpeechConfig, RirsNoises,
+	RirsNoisesConfig, SAMPLE_RATE, SimRir, SimRirConfig, SpeechCommands, SpeechCommandsConfig,
+	SpeechCommandsSplit, SpokenDigit, SpokenDigitConfig, TauUrban, TauUrbanConfig, Vctk, VctkConfig,
 	VctkMic, VoicebankDemand, VoicebankDemandConfig, WavesYesno, WavesYesnoConfig,
 };
 pub use core::IdxSplit;

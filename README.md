@@ -27,7 +27,7 @@ upstream into the oads cache on first load, verified, and uploaded to
 
 ```toml
 [dependencies]
-oadsrust = "0.8"
+oadsrust = "0.9"
 oarust = "0.21"
 ```
 

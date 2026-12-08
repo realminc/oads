@@ -140,6 +140,11 @@ itself.
 | `librispeech_eval` | OpenSLR LibriSpeech eval splits (Panayotov et al., LibriVox) | CC BY 4.0 | [librispeech_eval/provenance.txt](librispeech_eval/provenance.txt) |
 | `earnings21` | Earnings-21 earnings calls (Rev.com, Interspeech 2021), GitHub @c05ab6fd | CC BY-SA 4.0 | [earnings21/CC-BY-SA-4.0.txt](earnings21/CC-BY-SA-4.0.txt) |
 | `earnings22` | Earnings-22 global earnings calls (Rev.com), GitHub @c05ab6fd | CC BY-SA 4.0 | [earnings22/CC-BY-SA-4.0.txt](earnings22/CC-BY-SA-4.0.txt) |
+| `sim_rir` | OpenSLR SLR26 simulated room impulse responses | Apache-2.0 | [sim_rir/Apache-2.0.txt](sim_rir/Apache-2.0.txt) |
+| `demand` | DEMAND multichannel acoustic noise database (Thiemann, Ito, Vincent) | CC BY 4.0 | [demand/CC-BY-4.0.txt](demand/CC-BY-4.0.txt) |
+| `musdb18` | MUSDB18 music source separation corpus (Rafii et al.) | CC BY-NC-SA 4.0 | [musdb18/CC-BY-NC-SA-4.0.txt](musdb18/CC-BY-NC-SA-4.0.txt) |
+| `tau_urban` | TAU Urban Acoustic Scenes 2020 Mobile, Development dataset (DCASE) | non-commercial (Tampere University) | [tau_urban/Tampere-University-NC.txt](tau_urban/Tampere-University-NC.txt) |
+| `fsd50k` | FSD50K Freesound sound-event corpus (Fonseca et al.) | mixed per-clip CC terms (CC0/CC-BY/CC-BY-NC/CC-Sampling+) | [fsd50k/provenance.txt](fsd50k/provenance.txt) |
 
 The `tensorflow_datasets/` entry below is code attribution, not a dataset pack.
 

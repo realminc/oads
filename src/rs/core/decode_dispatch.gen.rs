@@ -140,6 +140,11 @@ pub(crate) fn manifest_of(name: &str) -> Result<&'static Pack> {
 		"librispeech_eval" => Ok(&crate::audio::librispeech_eval::LIBRISPEECH_EVAL_PACK),
 		"earnings21" => Ok(&crate::audio::earnings21::EARNINGS21_PACK),
 		"earnings22" => Ok(&crate::audio::earnings22::EARNINGS22_PACK),
+		"sim_rir" => Ok(&crate::audio::sim_rir::SIM_RIR_PACK),
+		"demand" => Ok(&crate::audio::demand::DEMAND_PACK),
+		"musdb18" => Ok(&crate::audio::musdb18::MUSDB18_PACK),
+		"tau_urban" => Ok(&crate::audio::tau_urban::TAU_URBAN_PACK),
+		"fsd50k" => Ok(&crate::audio::fsd50k::FSD50K_PACK),
 		_ => crate::openml::find(name)
 			.map(|pack| &pack.manifest)
 			.ok_or_else(|| Error::invalid_argument(format!("unknown dataset pack '{name}'"))),
@@ -1548,6 +1553,36 @@ pub(crate) fn load_of(
 		),
 		"earnings22" => crate::audio::earnings22::Earnings22::decode_with_progress(
 			&crate::audio::earnings22::Earnings22Config {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"sim_rir" => crate::audio::sim_rir::SimRir::decode_with_progress(
+			&crate::audio::sim_rir::SimRirConfig {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"demand" => crate::audio::demand::Demand::decode_with_progress(
+			&crate::audio::demand::DemandConfig {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"musdb18" => crate::audio::musdb18::Musdb18::decode_with_progress(
+			&crate::audio::musdb18::Musdb18Config {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"tau_urban" => crate::audio::tau_urban::TauUrban::decode_with_progress(
+			&crate::audio::tau_urban::TauUrbanConfig {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"fsd50k" => crate::audio::fsd50k::Fsd50k::decode_with_progress(
+			&crate::audio::fsd50k::Fsd50kConfig {
 				cache_dir: config.cache_dir.clone(),
 			},
 			progress,

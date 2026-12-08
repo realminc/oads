@@ -1,0 +1,12 @@
+pack: musdb18
+source: MUSDB18-HQ music source separation corpus, uncompressed WAV variant (Zenodo record 3338373)
+url: https://zenodo.org/records/3338373
+fetched: 2026-12-07
+license: see license/README.md label for musdb18
+
+MUSDB18 (Rafii et al.): 150 full-track stereo music recordings
+(100 train + 50 test, ~10h) with separated drums/bass/other/vocals
+stems at 44.1 kHz stereo PCM16.
+
+License: CC BY-NC-SA 4.0 — non-commercial research only; stems must
+not feed a commercially distributed model.

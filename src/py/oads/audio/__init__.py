@@ -7,10 +7,12 @@ slices. Both collate through `oa.data` without padding.
 """
 
 from .crema_d import CremaD
+from .demand import Demand
 from .earnings21 import Earnings21
 from .earnings22 import Earnings22
 from .esc50 import Esc50
 from .fleurs import Fleurs
+from .fsd50k import Fsd50k
 from .groove import Groove
 from .gtzan import Gtzan
 from .librispeech import Librispeech
@@ -22,13 +24,16 @@ from .ljspeech import LjSpeech
 from .maestro import Maestro
 from .mini_speech_commands import MiniSpeechCommands
 from .musan import Musan
+from .musdb18 import Musdb18
 from .nsynth import Nsynth
 from .ravdess_speech import RavdessSpeech
 from .rirs_noises import RirsNoises
+from .sim_rir import SimRir
 from .speech_commands import SpeechCommands
 from .spoken_digit import SpokenDigit
+from .tau_urban import TauUrban
 from .vctk import Vctk
 from .voicebank_demand import VoicebankDemand
 from .waves_yesno import WavesYesno
 
-__all__ = ["CremaD", "Earnings21", "Earnings22", "Esc50", "Fleurs", "Groove", "Gtzan", "Librispeech", "LibrispeechEval", "LibrispeechTrain", "Libritts", "LibrittsR", "LjSpeech", "Maestro", "MiniSpeechCommands", "Musan", "Nsynth", "RavdessSpeech", "RirsNoises", "SpeechCommands", "SpokenDigit", "Vctk", "VoicebankDemand", "WavesYesno"]
+__all__ = ["CremaD", "Demand", "Earnings21", "Earnings22", "Esc50", "Fleurs", "Fsd50k", "Groove", "Gtzan", "Librispeech", "LibrispeechEval", "LibrispeechTrain", "Libritts", "LibrittsR", "LjSpeech", "Maestro", "MiniSpeechCommands", "Musan", "Musdb18", "Nsynth", "RavdessSpeech", "RirsNoises", "SimRir", "SpeechCommands", "SpokenDigit", "TauUrban", "Vctk", "VoicebankDemand", "WavesYesno"]

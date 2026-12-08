@@ -2,9 +2,9 @@
 
 # Datasets
 
-225 downloadable OADS packs in this development checkout.
+230 downloadable OADS packs in this development checkout.
 
-## Domain-specific packs (129)
+## Domain-specific packs (134)
 
 | Domain | Loader | Samples | Shape | Upstream license |
 | --- | --- | --- | --- | --- |
@@ -137,6 +137,11 @@
 | audio | `LibrispeechEval` | 2,864 dev-other + 2,620 test-clean + 2,939 test-other utterances | lazy `[1, T]` F32 FLAC waveforms + `[N]` speaker ids/lengths/transcripts | [CC BY 4.0](../license/librispeech_eval) |
 | audio | `Earnings21` | 44 earnings calls (~39 h, 9 sectors) with word-timestamped transcripts; 11-file eval subset | lazy `[1, T]` F32 mono MP3 waveforms at native rate + `[N]` sectors/durations/sample_rates/eval flags/transcripts | [CC BY-SA 4.0](../license/earnings21) |
 | audio | `Earnings22` | 125 accented-English earnings calls (~119 h, 27 countries, 4 dialect families) with word-timestamped transcripts; 10-file eval subset | lazy `[1, T]` F32 mono MP3 waveforms at native rate + `[N]` dialect/country ids/durations/sample_rates/eval flags/transcripts | [CC BY-SA 4.0](../license/earnings22) |
+| audio | `SimRir` | ~60k image-method simulated RIRs per rate over small/medium/large rooms (8+16 kHz) | lazy `[1, T]` F32 WAV waveforms + `[N]` room/rate/lengths | [Apache-2.0](../license/sim_rir) |
+| audio | `Demand` | ~95h environmental noise, 18 envs x 16ch, 16+48 kHz mono WAV | lazy `[1, T]` F32 WAV waveforms + `[N]` env/channel/rate/lengths | [CC BY 4.0](../license/demand) |
+| audio | `Musdb18` | 150 tracks (100 train + 50 test, ~10h) with 5 aligned stems | lazy `[2, T]` F32 stereo waveforms + `[N]` splits/lengths + stem() | [CC BY-NC-SA 4.0](../license/musdb18) |
+| audio | `TauUrban` | 23,035 10s urban clips, 10 scenes x 9 devices (~64h) | lazy `[1, T]` F32 mono waveforms + `[N]` scenes/devices/lengths | [non-commercial (Tampere University)](../license/tau_urban) |
+| audio | `Fsd50k` | 51,197 clips (~100h), 200 AudioSet classes, per-clip license ids | lazy `[C, T]` F32 WAV waveforms + `[N]` splits/licenses/lengths + tags() | [mixed per-clip CC terms (CC0/CC-BY/CC-BY-NC/CC-Sampling+)](../license/fsd50k) |
 
 ## Registered packs
 
@@ -276,6 +281,11 @@ texts, and provenance live under `license/`.
 | `librispeech_eval` | 1.0.0 | openslr.org/12 |
 | `earnings21` | 1.0.0 | github.com/revdotcom/speech-datasets |
 | `earnings22` | 1.0.0 | github.com/revdotcom/speech-datasets |
+| `sim_rir` | 1.0.0 | openslr.org/26 |
+| `demand` | 1.0.0 | zenodo.org/1227121 |
+| `musdb18` | 1.0.0 | zenodo.org/1117372 |
+| `tau_urban` | 1.0.0 | zenodo.org/3819968 |
+| `fsd50k` | 1.0.0 | zenodo.org/4060432 |
 
 ## OpenML tabular packs (96)
 

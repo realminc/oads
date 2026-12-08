@@ -1,5 +1,5 @@
 {
- "comment": "oads dataset pack schema — tool/gen/ds/generate.py emits manifests, configs, dispatch, facades, Python wrappers, and license/doc tables from this file. Decode bodies and custom Dataset impls stay handwritten in src/rs/<domain>/<name>.rs.",
+ "comment": "oads dataset pack schema \u2014 tool/gen/ds/generate.py emits manifests, configs, dispatch, facades, Python wrappers, and license/doc tables from this file. Decode bodies and custom Dataset impls stay handwritten in src/rs/<domain>/<name>.rs.",
  "domains": {
   "audio": {
    "doc": "Audio datasets: clip archives decoded to PCM sample matrices and MIDI\n//! performances decoded to `(pitch, step, duration)` event matrices.\n//!\n//! Waveform loaders upload a `[N, 1, S]` F32 sample matrix and a `[N]` F32\n//! label matrix, so per-sample slices collate through [`oa::data`] the same\n//! way image batches do. Sequence loaders expose fixed-length event windows\n//! as device slices, so batches collate without padding.",
@@ -420,7 +420,7 @@
     "consts": [
      "COMMANDS"
     ],
-    "doc": "Google mini Speech Commands; see `oads.dataset.MatrixDataset`.\n\nsamples is [N, 1, 16000] f32 mono PCM at 16 kHz — shorter clips are\nzero-padded — and labels is [N] f32 class indices into COMMANDS. The pack\nhas no official split; shuffle and partition through oa.data."
+    "doc": "Google mini Speech Commands; see `oads.dataset.MatrixDataset`.\n\nsamples is [N, 1, 16000] f32 mono PCM at 16 kHz \u2014 shorter clips are\nzero-padded \u2014 and labels is [N] f32 class indices into COMMANDS. The pack\nhas no official split; shuffle and partition through oa.data."
    },
    "doc": {
     "samples": "8,000 clips",
@@ -1048,7 +1048,7 @@
    "python": {
     "contract": "matrix",
     "feature": "samples",
-    "doc": "Google Speech Commands v0.02; see `oads.dataset.MatrixDataset`.\n\nsamples is [N, 1, 16000] f32 mono PCM at 16 kHz — shorter clips are\nzero-padded — and labels is [N] f32 class indices into COMMANDS.",
+    "doc": "Google Speech Commands v0.02; see `oads.dataset.MatrixDataset`.\n\nsamples is [N, 1, 16000] f32 mono PCM at 16 kHz \u2014 shorter clips are\nzero-padded \u2014 and labels is [N] f32 class indices into COMMANDS.",
     "feature_doc": "Full [N, 1, 16000] f32 waveform matrix; alias of `x`.",
     "consts": [
      "COMMANDS"
@@ -1266,7 +1266,7 @@
     "contract": "matrix",
     "feature": "features",
     "unsplit": true,
-    "doc": "Titanic passenger survival table; see `oads.dataset.MatrixDataset`.\n\nfeatures is [891, 9] f32 — pclass, sex, age, sibsp, parch, fare, and\none-hot embarked — and labels is [891] f32 survival flags. Missing age\nfills with the column median; missing embarked fills S. The pack carries\nall 891 rows unsplit; partition with oa.data.random_split.",
+    "doc": "Titanic passenger survival table; see `oads.dataset.MatrixDataset`.\n\nfeatures is [891, 9] f32 \u2014 pclass, sex, age, sibsp, parch, fare, and\none-hot embarked \u2014 and labels is [891] f32 survival flags. Missing age\nfills with the column median; missing embarked fills S. The pack carries\nall 891 rows unsplit; partition with oa.data.random_split.",
     "feature_doc": "Full [891, 9] f32 feature matrix; alias of `x`.",
     "load_doc": "Fetch, verify, decode, and upload all 891 rows.\n\nnormalize=True scales each column to [0, 1] by its min-max range;\nnormalize=False keeps encoded units. progress=True renders the\ndownload bar."
    },
@@ -1706,7 +1706,7 @@
     "consts": [
      "CLASSES"
     ],
-    "doc": "Microsoft Kaggle cats vs dogs — 25,000 pet photos under `PetImages/{Cat,Dog}`.\n\nA few upstream members are corrupt JPEGs (documented Kaggle issue); the\nindex includes them and decode errors surface lazily on access. No\nofficial split — partition with `oa.data.random_split`."
+    "doc": "Microsoft Kaggle cats vs dogs \u2014 25,000 pet photos under `PetImages/{Cat,Dog}`.\n\nA few upstream members are corrupt JPEGs (documented Kaggle issue); the\nindex includes them and decode errors surface lazily on access. No\nofficial split \u2014 partition with `oa.data.random_split`."
    },
    "consts": [
     {
@@ -1804,7 +1804,7 @@
    "python": {
     "contract": "imagefolder",
     "consts": [],
-    "doc": "Rock-paper-scissors hand gestures — 2,520 train + 372 test 300x300 PNGs."
+    "doc": "Rock-paper-scissors hand gestures \u2014 2,520 train + 372 test 300x300 PNGs."
    },
    "consts": [],
    "doc": {
@@ -1902,7 +1902,7 @@
    "python": {
     "contract": "imagefolder",
     "consts": [],
-    "doc": "Horses or humans — 1,027 train + 256 validation 300x300 PNGs."
+    "doc": "Horses or humans \u2014 1,027 train + 256 validation 300x300 PNGs."
    },
    "consts": [],
    "doc": {
@@ -1990,7 +1990,7 @@
    ],
    "python": {
     "contract": "custom",
-    "doc": "Oxford-IIIT pet breeds — official trainval/test split, species,\nfilenames, trimaps, and head boxes.\n\nTFDS `train` reads the upstream `trainval.txt` list (3,680 images) and\n`test` reads `test.txt` (3,669). Labels are the canonical 37-breed\nindices; species is 0 for cats and 1 for dogs."
+    "doc": "Oxford-IIIT pet breeds \u2014 official trainval/test split, species,\nfilenames, trimaps, and head boxes.\n\nTFDS `train` reads the upstream `trainval.txt` list (3,680 images) and\n`test` reads `test.txt` (3,669). Labels are the canonical 37-breed\nindices; species is 0 for cats and 1 for dogs."
    },
    "consts": [],
    "doc": {
@@ -2053,7 +2053,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Stanford dogs — 20,580 images over 120 ImageNet synset directories.\n\nLabels are the `n<wnid>-<breed>` directory names. The upstream split\nlives in the annotation tar, which this pack does not carry —\npartition with `oa.data.random_split`."
+    "doc": "Stanford dogs \u2014 20,580 images over 120 ImageNet synset directories.\n\nLabels are the `n<wnid>-<breed>` directory names. The upstream split\nlives in the annotation tar, which this pack does not carry \u2014\npartition with `oa.data.random_split`."
    },
    "consts": [],
    "doc": {
@@ -2134,7 +2134,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Imagenette 320px — 9,469 train + 3,925 validation JPEGs over\n10 ImageNet synset directories."
+    "doc": "Imagenette 320px \u2014 9,469 train + 3,925 validation JPEGs over\n10 ImageNet synset directories."
    },
    "consts": [],
    "doc": {
@@ -2215,7 +2215,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Imagewang 320px — 14,669 train + 3,929 validation JPEGs over\n20 synset directories. The upstream `unsup/` member tree is not\nindexed."
+    "doc": "Imagewang 320px \u2014 14,669 train + 3,929 validation JPEGs over\n20 synset directories. The upstream `unsup/` member tree is not\nindexed."
    },
    "consts": [],
    "doc": {
@@ -2270,7 +2270,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "CUB-200-2011 — 11,788 bird images over 200 `NNN.Name`\nspecies directories. The upstream tar scatters class 187\nunder a top-level `images/` tree; the index covers both\nroots. `train_test_split.txt` is not applied — partition\nwith `oa.data.random_split`."
+    "doc": "CUB-200-2011 \u2014 11,788 bird images over 200 `NNN.Name`\nspecies directories. The upstream tar scatters class 187\nunder a top-level `images/` tree; the index covers both\nroots. `train_test_split.txt` is not applied \u2014 partition\nwith `oa.data.random_split`."
    },
    "consts": [],
    "doc": {
@@ -2325,7 +2325,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "EuroSAT Sentinel-2 land use — 27,000 64x64 JPEGs over 10\nclasses. The upstream dataset ships no official split —\npartition with `oa.data.random_split`."
+    "doc": "EuroSAT Sentinel-2 land use \u2014 27,000 64x64 JPEGs over 10\nclasses. The upstream dataset ships no official split \u2014\npartition with `oa.data.random_split`."
    },
    "consts": [],
    "doc": {
@@ -2406,7 +2406,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Food-101 — 75,750 train + 25,250 test JPEGs over 101 dish\nclasses. The official split is assigned by `meta/{train,test}.txt`."
+    "doc": "Food-101 \u2014 75,750 train + 25,250 test JPEGs over 101 dish\nclasses. The official split is assigned by `meta/{train,test}.txt`."
    },
    "consts": [],
    "doc": {
@@ -2504,7 +2504,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Beans leaf disease — 1,034 train + 133 validation + 128 test\nJPEGs over 3 classes (`angular_leaf_spot`, `bean_rust`, `healthy`)."
+    "doc": "Beans leaf disease \u2014 1,034 train + 133 validation + 128 test\nJPEGs over 3 classes (`angular_leaf_spot`, `bean_rust`, `healthy`)."
    },
    "consts": [],
    "doc": {
@@ -2607,7 +2607,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Describable Textures Dataset — 5,640 JPEGs over 47 texture\nclasses. Splits follow the upstream fold-1 lists\n(`labels/{train,val,test}1.txt`)."
+    "doc": "Describable Textures Dataset \u2014 5,640 JPEGs over 47 texture\nclasses. Splits follow the upstream fold-1 lists\n(`labels/{train,val,test}1.txt`)."
    },
    "consts": [],
    "doc": {
@@ -2663,7 +2663,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Labeled Faces in the Wild (funneled) — 13,233 JPEGs over\n5,749 identity directories. Upstream ships no official\nclassification split — partition with `oa.data.random_split`."
+    "doc": "Labeled Faces in the Wild (funneled) \u2014 13,233 JPEGs over\n5,749 identity directories. Upstream ships no official\nclassification split \u2014 partition with `oa.data.random_split`."
    },
    "consts": [],
    "doc": {
@@ -2718,7 +2718,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "UC Merced land use — 2,100 256x256 aerial TIFFs over 21\nclasses. Upstream ships no official split — partition with\n`oa.data.random_split`."
+    "doc": "UC Merced land use \u2014 2,100 256x256 aerial TIFFs over 21\nclasses. Upstream ships no official split \u2014 partition with\n`oa.data.random_split`."
    },
    "consts": [],
    "doc": {
@@ -2808,7 +2808,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Oxford 102-category flowers — 8,189 photos, official\n`setid.mat` train/validation/test split (1,020/1,020/6,149).\nClass names follow the published Oxford VGG ordering."
+    "doc": "Oxford 102-category flowers \u2014 8,189 photos, official\n`setid.mat` train/validation/test split (1,020/1,020/6,149).\nClass names follow the published Oxford VGG ordering."
    },
    "consts": [],
    "doc": {
@@ -2913,7 +2913,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Places365-standard small (256x256) — 1,821,710 scene photos\nover 365 classes, official train/validation split. The 25 GB\ntar extracts ~1.8M members; indexing stays lazy over the\nextracted paths."
+    "doc": "Places365-standard small (256x256) \u2014 1,821,710 scene photos\nover 365 classes, official train/validation split. The 25 GB\ntar extracts ~1.8M members; indexing stays lazy over the\nextracted paths."
    },
    "consts": [],
    "doc": {
@@ -3002,7 +3002,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Stanford Cars-196 — 16,185 car photos over 196 make/model\nclasses, official train/test split. Classes derive from\n`NNNNN_<Make>_<Model>_<Year>.jpg` filename stems."
+    "doc": "Stanford Cars-196 \u2014 16,185 car photos over 196 make/model\nclasses, official train/test split. Classes derive from\n`NNNNN_<Make>_<Model>_<Year>.jpg` filename stems."
    },
    "consts": [],
    "doc": {
@@ -4060,7 +4060,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Omniglot handwritten characters — 19,280 background +\n13,180 evaluation images over 1,623 classes.\n\nClasses are `<Alphabet>/<character>` pairs; the alphabet name is\nthe prefix of each class name."
+    "doc": "Omniglot handwritten characters \u2014 19,280 background +\n13,180 evaluation images over 1,623 classes.\n\nClasses are `<Alphabet>/<character>` pairs; the alphabet name is\nthe prefix of each class name."
    },
    "doc": {
     "samples": "19,280 train / 13,180 test images",
@@ -7113,16 +7113,16 @@
     "variants": [
      {
       "name": "Train",
-      "doc": "`ImageSets/Main/train.txt` — 2,501 ids.",
+      "doc": "`ImageSets/Main/train.txt` \u2014 2,501 ids.",
       "default": true
      },
      {
       "name": "Validation",
-      "doc": "`ImageSets/Main/val.txt` — 2,510 ids."
+      "doc": "`ImageSets/Main/val.txt` \u2014 2,510 ids."
      },
      {
       "name": "Test",
-      "doc": "`ImageSets/Main/test.txt` — 4,952 ids."
+      "doc": "`ImageSets/Main/test.txt` \u2014 4,952 ids."
      }
     ],
     "dispatch": {
@@ -7186,7 +7186,7 @@
    ],
    "python": {
     "contract": "detection",
-    "doc": "PASCAL VOC 2007 detection — 20 classes, official\nid lists; lazy images plus `[x1,y1,x2,y2,class]` boxes."
+    "doc": "PASCAL VOC 2007 detection \u2014 20 classes, official\nid lists; lazy images plus `[x1,y1,x2,y2,class]` boxes."
    },
    "doc": {
     "samples": "2,501 train / 2,510 val / 4,952 test images",
@@ -7210,12 +7210,12 @@
     "variants": [
      {
       "name": "Train",
-      "doc": "`ImageSets/Main/train.txt` — 5,717 ids.",
+      "doc": "`ImageSets/Main/train.txt` \u2014 5,717 ids.",
       "default": true
      },
      {
       "name": "Validation",
-      "doc": "`ImageSets/Main/val.txt` — 5,823 ids."
+      "doc": "`ImageSets/Main/val.txt` \u2014 5,823 ids."
      }
     ],
     "dispatch": {
@@ -7266,7 +7266,7 @@
    ],
    "python": {
     "contract": "detection",
-    "doc": "PASCAL VOC 2012 detection — 20 classes, official\nid lists; lazy images plus `[x1,y1,x2,y2,class]` boxes. Test\nannotations are eval-server gated and ship no labels."
+    "doc": "PASCAL VOC 2012 detection \u2014 20 classes, official\nid lists; lazy images plus `[x1,y1,x2,y2,class]` boxes. Test\nannotations are eval-server gated and ship no labels."
    },
    "doc": {
     "samples": "5,717 train / 5,823 val images",
@@ -7290,12 +7290,12 @@
     "variants": [
      {
       "name": "Train",
-      "doc": "`training/image_2` — 7,481 labeled images.",
+      "doc": "`training/image_2` \u2014 7,481 labeled images.",
       "default": true
      },
      {
       "name": "Test",
-      "doc": "`testing/image_2` — 7,518 unlabeled images."
+      "doc": "`testing/image_2` \u2014 7,518 unlabeled images."
      }
     ],
     "dispatch": {
@@ -7355,7 +7355,7 @@
    ],
    "python": {
     "contract": "detection",
-    "doc": "KITTI 2D detection — driving-scene classes, `label_2` records\nwith `DontCare` rows skipped; lazy images plus `[x1,y1,x2,y2,class]`\nboxes. Test ships no labels."
+    "doc": "KITTI 2D detection \u2014 driving-scene classes, `label_2` records\nwith `DontCare` rows skipped; lazy images plus `[x1,y1,x2,y2,class]`\nboxes. Test ships no labels."
    },
    "doc": {
     "samples": "7,481 train / 7,518 test images",
@@ -7379,12 +7379,12 @@
     "variants": [
      {
       "name": "Train",
-      "doc": "`train2017` — 118,287 labeled images.",
+      "doc": "`train2017` \u2014 118,287 labeled images.",
       "default": true
      },
      {
       "name": "Validation",
-      "doc": "`val2017` — 5,000 labeled images."
+      "doc": "`val2017` \u2014 5,000 labeled images."
      }
     ],
     "dispatch": {
@@ -7453,7 +7453,7 @@
    ],
    "python": {
     "contract": "detection",
-    "doc": "MS COCO 2017 detection — 80 categories in category-id order,\n`iscrowd` rows skipped; lazy images plus `[x1,y1,x2,y2,class]` boxes."
+    "doc": "MS COCO 2017 detection \u2014 80 categories in category-id order,\n`iscrowd` rows skipped; lazy images plus `[x1,y1,x2,y2,class]` boxes."
    },
    "doc": {
     "samples": "118,287 train / 5,000 val images",
@@ -7477,16 +7477,16 @@
     "variants": [
      {
       "name": "Train",
-      "doc": "`WIDER_train` — 12,880 labeled images.",
+      "doc": "`WIDER_train` \u2014 12,880 labeled images.",
       "default": true
      },
      {
       "name": "Validation",
-      "doc": "`WIDER_val` — 3,226 labeled images."
+      "doc": "`WIDER_val` \u2014 3,226 labeled images."
      },
      {
       "name": "Test",
-      "doc": "`WIDER_test` — 16,097 unlabeled images."
+      "doc": "`WIDER_test` \u2014 16,097 unlabeled images."
      }
     ],
     "dispatch": {
@@ -7569,7 +7569,7 @@
    ],
    "python": {
     "contract": "detection",
-    "doc": "WIDER FACE detection — single `face` class, `invalid` ground\ntruth rows skipped; lazy images plus `[x1,y1,x2,y2,class]` boxes.\nTest ships a filelist only."
+    "doc": "WIDER FACE detection \u2014 single `face` class, `invalid` ground\ntruth rows skipped; lazy images plus `[x1,y1,x2,y2,class]` boxes.\nTest ships a filelist only."
    },
    "doc": {
     "samples": "12,880 train / 3,226 val / 16,097 test images",
@@ -11364,7 +11364,7 @@
      "type": "bool",
      "generic": "normalize",
      "default": "true",
-     "doc": "Scale each feature column to `[0, 1]` by its min-max range. Scores stay on the original 0–10 scale."
+     "doc": "Scale each feature column to `[0, 1]` by its min-max range. Scores stay on the original 0\u201310 scale."
     },
     {
      "name": "cache_dir",
@@ -11394,7 +11394,7 @@
     "contract": "matrix",
     "feature": "features",
     "unsplit": true,
-    "doc": "UCI red Wine Quality. features is [1599, 11] f32 and labels holds the original quality scores on a 0–10 scale. The pack has no official splits.",
+    "doc": "UCI red Wine Quality. features is [1599, 11] f32 and labels holds the original quality scores on a 0\u201310 scale. The pack has no official splits.",
     "feature_doc": "Full [1599, 11] f32 feature matrix.",
     "load_doc": "Fetch, verify, decode, and upload the full dataset. normalize scales feature columns only."
    },
@@ -11431,7 +11431,7 @@
      "type": "bool",
      "generic": "normalize",
      "default": "true",
-     "doc": "Scale each feature column to `[0, 1]` by its min-max range. Scores stay on the original 0–10 scale."
+     "doc": "Scale each feature column to `[0, 1]` by its min-max range. Scores stay on the original 0\u201310 scale."
     },
     {
      "name": "cache_dir",
@@ -11461,7 +11461,7 @@
     "contract": "matrix",
     "feature": "features",
     "unsplit": true,
-    "doc": "UCI white Wine Quality. features is [4898, 11] f32 and labels holds the original quality scores on a 0–10 scale. The pack has no official splits.",
+    "doc": "UCI white Wine Quality. features is [4898, 11] f32 and labels holds the original quality scores on a 0\u201310 scale. The pack has no official splits.",
     "feature_doc": "Full [4898, 11] f32 feature matrix.",
     "load_doc": "Fetch, verify, decode, and upload the full dataset. normalize scales feature columns only."
    },
@@ -12061,12 +12061,12 @@
     "variants": [
      {
       "name": "Train",
-      "doc": "`ImageSets/Main/train.txt` — 205 images.",
+      "doc": "`ImageSets/Main/train.txt` \u2014 205 images.",
       "default": true
      },
      {
       "name": "Test",
-      "doc": "`ImageSets/Main/test.txt` — 72 images."
+      "doc": "`ImageSets/Main/test.txt` \u2014 72 images."
      }
     ],
     "dispatch": {
@@ -12109,7 +12109,7 @@
    ],
    "python": {
     "contract": "detection",
-    "doc": "BCCD blood-cell detection — RBC/WBC/Platelets, official\nid lists; lazy images plus `[x1,y1,x2,y2,class]` boxes."
+    "doc": "BCCD blood-cell detection \u2014 RBC/WBC/Platelets, official\nid lists; lazy images plus `[x1,y1,x2,y2,class]` boxes."
    },
    "doc": {
     "samples": "205 train / 72 test images",
@@ -12164,7 +12164,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "TensorFlow flower_photos — 5 classes, lazy\n`[3, H, W]` images with class-dir labels."
+    "doc": "TensorFlow flower_photos \u2014 5 classes, lazy\n`[3, H, W]` images with class-dir labels."
    },
    "doc": {
     "samples": "3,670 images (5 classes)",
@@ -12236,7 +12236,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "NIH malaria cell images — Parasitized/Uninfected,\nlazy `[3, H, W]` decode with class-dir labels."
+    "doc": "NIH malaria cell images \u2014 Parasitized/Uninfected,\nlazy `[3, H, W]` decode with class-dir labels."
    },
    "doc": {
     "samples": "27,558 images (2 classes)",
@@ -12300,7 +12300,7 @@
    ],
    "python": {
     "contract": "imagefolder",
-    "doc": "Colorectal histology texture tiles — 8 classes,\nlazy `[3, H, W]` decode with class-dir labels."
+    "doc": "Colorectal histology texture tiles \u2014 8 classes,\nlazy `[3, H, W]` decode with class-dir labels."
    },
    "doc": {
     "samples": "5,000 images (8 classes)",
@@ -16705,6 +16705,714 @@
      "shake256": "8959c22f85414710d75ddf9b4b4870de1e8d522443eecdca692f2ae0e16b78e7",
      "urls": [
       "https://raw.githubusercontent.com/revdotcom/speech-datasets/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings22/transcripts/nlp_references/mtngh_fy18_call_audio_04032019.nlp"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "sim_rir",
+   "domain": "audio",
+   "class": "SimRir",
+   "version": "1.0.0",
+   "license": "Apache-2.0",
+   "license_label": "Apache-2.0",
+   "license_file": "Apache-2.0.txt",
+   "upstream": "OpenSLR SLR26 simulated room impulse responses",
+   "upstream_short": "openslr.org/26",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [],
+   "doc": {
+    "samples": "~60k image-method simulated RIRs per rate over small/medium/large rooms (8+16 kHz)",
+    "shape": "lazy `[1, T]` F32 WAV waveforms + `[N]` room/rate/lengths"
+   },
+   "files": [
+    {
+     "name": "sim_rir_16k.zip",
+     "size": 178818025,
+     "shake256": "46400b12a98e4317da9557f06b26b475ad2bb287a99c3b096099f1da688532e0",
+     "urls": [
+      "https://openslr.trmal.net/resources/26/sim_rir_16k.zip",
+      "https://www.openslr.org/resources/26/sim_rir_16k.zip",
+      "https://openslr.elda.org/resources/26/sim_rir_16k.zip"
+     ]
+    },
+    {
+     "name": "sim_rir_8k.zip",
+     "size": 128470710,
+     "shake256": "abf1e06dfd7e27013ef0cf3da629bb7e5957529c6c14ccbedde70d6dc823efe1",
+     "urls": [
+      "https://openslr.trmal.net/resources/26/sim_rir_8k.zip",
+      "https://www.openslr.org/resources/26/sim_rir_8k.zip",
+      "https://openslr.elda.org/resources/26/sim_rir_8k.zip"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "demand",
+   "domain": "audio",
+   "class": "Demand",
+   "version": "1.0.0",
+   "license": "CC-BY-4.0",
+   "license_label": "CC BY 4.0",
+   "license_file": "CC-BY-4.0.txt",
+   "upstream": "DEMAND multichannel acoustic noise database (Thiemann, Ito, Vincent)",
+   "upstream_short": "zenodo.org/1227121",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [],
+   "doc": {
+    "samples": "~95h environmental noise, 18 envs x 16ch, 16+48 kHz mono WAV",
+    "shape": "lazy `[1, T]` F32 WAV waveforms + `[N]` env/channel/rate/lengths"
+   },
+   "files": [
+    {
+     "name": "DKITCHEN_16k.zip",
+     "size": 110501049,
+     "shake256": "d4c16913577aa053ad5d2679b9e5574aae8866d91f71dd60784a521d3d3cef53",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/DKITCHEN_16k.zip/content"
+     ]
+    },
+    {
+     "name": "DKITCHEN_48k.zip",
+     "size": 336992458,
+     "shake256": "9ba10b0e1581e2eadc036b3711b05188febb455d9af23bde85cfc0f6f7f7c8c2",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/DKITCHEN_48k.zip/content"
+     ]
+    },
+    {
+     "name": "DLIVING_16k.zip",
+     "size": 80170627,
+     "shake256": "ea13ebbc44d7ebdf1c456d9d29ec538eed1d294e5b56e00b0f5f570260ed958e",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/DLIVING_16k.zip/content"
+     ]
+    },
+    {
+     "name": "DLIVING_48k.zip",
+     "size": 253978613,
+     "shake256": "86e9444a6162500fec29d7a9f0c08066fb1ef7df3a803748e3b3a1cae9f7d1c4",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/DLIVING_48k.zip/content"
+     ]
+    },
+    {
+     "name": "DWASHING_16k.zip",
+     "size": 102343250,
+     "shake256": "79d1590dc4630d0e7b8492581a7cc21b04f50d4119ce29355027303bca520ab4",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/DWASHING_16k.zip/content"
+     ]
+    },
+    {
+     "name": "DWASHING_48k.zip",
+     "size": 306101499,
+     "shake256": "096b4c932eda430fb67630ffd2d6f284a3ff66f3e3eceb3cfbbf5772fbb8bf0b",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/DWASHING_48k.zip/content"
+     ]
+    },
+    {
+     "name": "NFIELD_16k.zip",
+     "size": 86536782,
+     "shake256": "0b6b2f0794bffb15a66503aa328f38792961bb9ebd8f4fe37210a5690d14b544",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/NFIELD_16k.zip/content"
+     ]
+    },
+    {
+     "name": "NFIELD_48k.zip",
+     "size": 270538724,
+     "shake256": "4c21af4e7db9978e265daab54b80a48f8b211e28fc24ef0161e17b1342946609",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/NFIELD_48k.zip/content"
+     ]
+    },
+    {
+     "name": "NPARK_16k.zip",
+     "size": 86029332,
+     "shake256": "baa9edd431ae1323768c68ed2b2632229e6c2786dde506fbb9a98089c9ecdc06",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/NPARK_16k.zip/content"
+     ]
+    },
+    {
+     "name": "NPARK_48k.zip",
+     "size": 257645848,
+     "shake256": "1d5247035e2e326987c72b28f6e3f9094bd177c81d6e9743ea7c51c05b2b09cc",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/NPARK_48k.zip/content"
+     ]
+    },
+    {
+     "name": "NRIVER_16k.zip",
+     "size": 98689565,
+     "shake256": "d573a1a4905379d0b89926cf6f44588e9bd13c80c31f0a88aafe77a843f83243",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/NRIVER_16k.zip/content"
+     ]
+    },
+    {
+     "name": "NRIVER_48k.zip",
+     "size": 284560347,
+     "shake256": "8e6b865a99fb97ac0487204caa75613d0c4eaef13bf48c1efa3792530033ee18",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/NRIVER_48k.zip/content"
+     ]
+    },
+    {
+     "name": "OHALLWAY_16k.zip",
+     "size": 77941854,
+     "shake256": "173be0bf94dc0f02d95fa566fdb4405f451e931ecc58b160c148ecabd0ed9e2e",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/OHALLWAY_16k.zip/content"
+     ]
+    },
+    {
+     "name": "OHALLWAY_48k.zip",
+     "size": 252905617,
+     "shake256": "bfdb27462b474bf1b5ef2e071d799f0741d622145722e6f45c614f8d71507b0a",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/OHALLWAY_48k.zip/content"
+     ]
+    },
+    {
+     "name": "OMEETING_16k.zip",
+     "size": 82703355,
+     "shake256": "e1c59d5de8c7c195933a009fda2369216c54b4fb26352356fe2bbb09849af60c",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/OMEETING_16k.zip/content"
+     ]
+    },
+    {
+     "name": "OMEETING_48k.zip",
+     "size": 253340198,
+     "shake256": "aea3c169f6e5520f66256ebaed108201250f3a3ca560c416f560afcbab3d8805",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/OMEETING_48k.zip/content"
+     ]
+    },
+    {
+     "name": "OOFFICE_16k.zip",
+     "size": 88995191,
+     "shake256": "d88ad0c704b052954c0ad6cb840f9ec891111a0fba86e2444d61e81f3db72dd2",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/OOFFICE_16k.zip/content"
+     ]
+    },
+    {
+     "name": "OOFFICE_48k.zip",
+     "size": 277643831,
+     "shake256": "4c6f8abc76ac54903cd361b9c48c2de076f415b7659eb9a8d3ff96dde9b6459b",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/OOFFICE_48k.zip/content"
+     ]
+    },
+    {
+     "name": "PCAFETER_16k.zip",
+     "size": 107431494,
+     "shake256": "773196a4cf894d278796c88fb89b9040f718acea547cd70bf49777a901aacc67",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/PCAFETER_16k.zip/content"
+     ]
+    },
+    {
+     "name": "PCAFETER_48k.zip",
+     "size": 314117272,
+     "shake256": "b54cbe92a9ebe7ceaf4db74a1c56a759884be0dea6e5dbe48934112f6bbfd64e",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/PCAFETER_48k.zip/content"
+     ]
+    },
+    {
+     "name": "PRESTO_16k.zip",
+     "size": 111292815,
+     "shake256": "b465003698b77f890964c29d39870a4a669d5bbe2612f76c4159f7d76b4170ea",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/PRESTO_16k.zip/content"
+     ]
+    },
+    {
+     "name": "PRESTO_48k.zip",
+     "size": 327432202,
+     "shake256": "681b24a8cb08fc947e897800ccd1f701bc7e436be3b0b32e23669007226e7a51",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/PRESTO_48k.zip/content"
+     ]
+    },
+    {
+     "name": "PSTATION_16k.zip",
+     "size": 119441094,
+     "shake256": "0764aba87805f8acf90de07dcbb7da5b5f0cbaf8948a60c69596b0880145ab07",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/PSTATION_16k.zip/content"
+     ]
+    },
+    {
+     "name": "PSTATION_48k.zip",
+     "size": 348948834,
+     "shake256": "390fc26fe492adc002fe3fe61d21549419474bb6ab001663ca0cf6ef16899169",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/PSTATION_48k.zip/content"
+     ]
+    },
+    {
+     "name": "SCAFE_48k.zip",
+     "size": 325884186,
+     "shake256": "c75fa12060efdd16fab88f6c910f48b6320feed4831b438c0f2f42115c2348bb",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/SCAFE_48k.zip/content"
+     ]
+    },
+    {
+     "name": "SPSQUARE_16k.zip",
+     "size": 110928528,
+     "shake256": "03cd7716f3009e3e37b5f23cb402fa19ccf365d17985bf246b862b1d2f06f052",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/SPSQUARE_16k.zip/content"
+     ]
+    },
+    {
+     "name": "SPSQUARE_48k.zip",
+     "size": 320482248,
+     "shake256": "29eaa8750a9108dff7219412a31a7686e78438517829c357f23cd7c7e5771a1a",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/SPSQUARE_48k.zip/content"
+     ]
+    },
+    {
+     "name": "STRAFFIC_16k.zip",
+     "size": 118572691,
+     "shake256": "d1885686751135cbf93fc77d5b6fa50486a66451fa4483c7ee8b923bd337becc",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/STRAFFIC_16k.zip/content"
+     ]
+    },
+    {
+     "name": "STRAFFIC_48k.zip",
+     "size": 348263839,
+     "shake256": "50f9a02d655cc39b139ac3ae8bbc9cd1594a3209b45f48d4c2730060d4e9a7ae",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/STRAFFIC_48k.zip/content"
+     ]
+    },
+    {
+     "name": "TBUS_16k.zip",
+     "size": 128916709,
+     "shake256": "b87cb7546d4486507032f76086fa7a8a2d83f459d3b537aee7c00899aa5388cb",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/TBUS_16k.zip/content"
+     ]
+    },
+    {
+     "name": "TBUS_48k.zip",
+     "size": 376202003,
+     "shake256": "73666dc77d56d081de3ba40b7e89d582e19636459de7008a4ca89bfb133021a3",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/TBUS_48k.zip/content"
+     ]
+    },
+    {
+     "name": "TCAR_16k.zip",
+     "size": 130045975,
+     "shake256": "839c3b3bc8f91320f0e37d713e65798759784f5b4f3167aa42ba592bba093dfb",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/TCAR_16k.zip/content"
+     ]
+    },
+    {
+     "name": "TCAR_48k.zip",
+     "size": 373520251,
+     "shake256": "e79610b8d5e17e485ba424888950c972f16ba7f037abf85f4a541d748885a7e7",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/TCAR_48k.zip/content"
+     ]
+    },
+    {
+     "name": "TMETRO_16k.zip",
+     "size": 126589090,
+     "shake256": "8c8182a09585e06164b156eca6a32b919c53548484e04913a145b4a76f704940",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/TMETRO_16k.zip/content"
+     ]
+    },
+    {
+     "name": "TMETRO_48k.zip",
+     "size": 367513573,
+     "shake256": "0fbdce96b093f9b640cbcc30f68a8e19b0818baafac5586dcea57cebd2097764",
+     "urls": [
+      "https://zenodo.org/api/records/1227121/files/TMETRO_48k.zip/content"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "musdb18",
+   "domain": "audio",
+   "class": "Musdb18",
+   "version": "1.0.0",
+   "license": "CC BY-NC-SA 4.0",
+   "license_label": "CC BY-NC-SA 4.0",
+   "license_file": "CC-BY-NC-SA-4.0.txt",
+   "upstream": "MUSDB18 music source separation corpus (Rafii et al.)",
+   "upstream_short": "zenodo.org/1117372",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [
+    {
+     "name": "SAMPLE_RATE",
+     "type": "usize",
+     "value": "44100",
+     "export": false,
+     "doc": "PCM samples per second; every stem is 44,100 Hz stereo WAV."
+    }
+   ],
+   "doc": {
+    "samples": "150 tracks (100 train + 50 test, ~10h) with 5 aligned stems",
+    "shape": "lazy `[2, T]` F32 stereo waveforms + `[N]` splits/lengths + stem()"
+   },
+   "files": [
+    {
+     "name": "musdb18hq.zip",
+     "size": 22656664047,
+     "shake256": "f11a1f1cc79cb7687da5afc30d5d8b472d3732b10a2cc842221a6e3a66bf39e6",
+     "urls": [
+      "https://zenodo.org/api/records/3338373/files/musdb18hq.zip/content"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tau_urban",
+   "domain": "audio",
+   "class": "TauUrban",
+   "version": "1.0.0",
+   "license": "non-commercial (Tampere University)",
+   "license_label": "non-commercial (Tampere University)",
+   "license_file": "Tampere-University-NC.txt",
+   "upstream": "TAU Urban Acoustic Scenes 2020 Mobile, Development dataset (DCASE)",
+   "upstream_short": "zenodo.org/3819968",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [
+    {
+     "name": "SAMPLE_RATE",
+     "type": "usize",
+     "value": "44100",
+     "export": false,
+     "doc": "PCM samples per second; every clip is 44,100 Hz mono WAV."
+    }
+   ],
+   "doc": {
+    "samples": "23,035 10s urban clips, 10 scenes x 9 devices (~64h)",
+    "shape": "lazy `[1, T]` F32 mono waveforms + `[N]` scenes/devices/lengths"
+   },
+   "files": [
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.10.zip",
+     "size": 1726068853,
+     "shake256": "529b87ced894cbee1de84f6ef5eb858f7d9fd320c3ff97d521f32718b12fec11",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.10.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.11.zip",
+     "size": 1744480272,
+     "shake256": "2f0b3d8989fe0bc8d4d9a02116c30c9eca8f93f8e2275a629fb5d3c169084b34",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.11.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.12.zip",
+     "size": 1738707195,
+     "shake256": "eefc6f9514f1340ea3776abe1819810aa9760ec0a3dc81f1de2270c072c3609c",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.12.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.13.zip",
+     "size": 1835797785,
+     "shake256": "4246b51ebccc38529b3fdee9ca1fb16b5d81b4b9f6ae2c9b34899453d65e75f7",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.13.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.14.zip",
+     "size": 1846390881,
+     "shake256": "618d3f9216bc6a803ebf668d27da2bc6a59ccde522986bed042905aaa45dd21a",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.14.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.15.zip",
+     "size": 1869032508,
+     "shake256": "cfd638e4f0badc67fe4681ef2be7531b4700539b18cd502ddd8facfe735b0699",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.15.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.16.zip",
+     "size": 436971777,
+     "shake256": "7b374ab174c080a803148d7849e9eccd3ddcc4e70b99649d367ced34cb272caa",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.16.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.1.zip",
+     "size": 1726039031,
+     "shake256": "76a4f817fce0a669455042301886a78c5ecb95b09f4b9a9446dcbf72c4a96f76",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.1.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.2.zip",
+     "size": 1782268370,
+     "shake256": "bc29addfbd04093bba5df3c4044f72bdf854ee98eb238b937338a9bfd7c8f210",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.2.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.3.zip",
+     "size": 1870468865,
+     "shake256": "6afe914c35f1c3f4bd6288db7a7f3cbb1f4f59b4f41a055040c661b6ba202268",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.3.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.4.zip",
+     "size": 1879413176,
+     "shake256": "4f0d70c48004c30f869f136a311b364937c93f792eacf746ba37aa889f1862ea",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.4.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.5.zip",
+     "size": 1823936584,
+     "shake256": "98be18a7e05c04a92aadce7abd6fddc596262c269578ae9d2d42f4041a63dfb6",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.5.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.6.zip",
+     "size": 1827246144,
+     "shake256": "bb8025d87489cb1f5cad5b9633f3797160d9ca87a0e59ad2f295da1ded70310f",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.6.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.7.zip",
+     "size": 1728630243,
+     "shake256": "37064d741fb52d5439134d0af8369d0caec8c8c9bb01e5ec954780c000c21cd8",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.7.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.8.zip",
+     "size": 1748646043,
+     "shake256": "42957adbd350a0945ea316e3ba8bd19051506156357660681f58db655ee9b19f",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.8.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.audio.9.zip",
+     "size": 1780487215,
+     "shake256": "0738a0fdc3f45723fdd950092ba4ce1a165171f54fdfeba23cba1e2b19d0f374",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.audio.9.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.doc.zip",
+     "size": 18066,
+     "shake256": "24d18ff0c7d737eed4451d3cbcb2dc4cd96fac6249aa93d13002715b39690d92",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.doc.zip/content"
+     ]
+    },
+    {
+     "name": "TAU-urban-acoustic-scenes-2020-mobile-development.meta.zip",
+     "size": 214159,
+     "shake256": "643839ee5c0ee3ce6c95fb99441b7985f1510d4ca4ba1a874fb656ec5fa3f7b0",
+     "urls": [
+      "https://zenodo.org/api/records/3819968/files/TAU-urban-acoustic-scenes-2020-mobile-development.meta.zip/content"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "fsd50k",
+   "domain": "audio",
+   "class": "Fsd50k",
+   "version": "1.0.0",
+   "license": "mixed CC terms",
+   "license_label": "mixed per-clip CC terms (CC0/CC-BY/CC-BY-NC/CC-Sampling+)",
+   "license_file": "provenance.txt",
+   "upstream": "FSD50K Freesound sound-event corpus (Fonseca et al.)",
+   "upstream_short": "zenodo.org/4060432",
+   "progress": true,
+   "split": null,
+   "config": [
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "generic": "cache_dir",
+     "default": "None",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "consts": [],
+   "doc": {
+    "samples": "51,197 clips (~100h), 200 AudioSet classes, per-clip license ids",
+    "shape": "lazy `[C, T]` F32 WAV waveforms + `[N]` splits/licenses/lengths + tags()"
+   },
+   "files": [
+    {
+     "name": "FSD50K.dev_audio.z01",
+     "size": 3221225472,
+     "shake256": "d5eae84cfca4f2632b8895ace8b049ecff7a85edff59b7fba0d15c817f893b01",
+     "urls": [
+      "https://zenodo.org/api/records/4060432/files/FSD50K.dev_audio.z01/content"
+     ]
+    },
+    {
+     "name": "FSD50K.dev_audio.z02",
+     "size": 3221225472,
+     "shake256": "2f8166c00ebf7f49ca5b40962e030e6dd1c4e35c3db4c0082eccfb89cdcdeb50",
+     "urls": [
+      "https://zenodo.org/api/records/4060432/files/FSD50K.dev_audio.z02/content"
+     ]
+    },
+    {
+     "name": "FSD50K.dev_audio.z03",
+     "size": 3221225472,
+     "shake256": "c30c1765de01354b9beac916fd4376bbacd4094d4a54dcebf59772131d55d7b2",
+     "urls": [
+      "https://zenodo.org/api/records/4060432/files/FSD50K.dev_audio.z03/content"
+     ]
+    },
+    {
+     "name": "FSD50K.dev_audio.z04",
+     "size": 3221225472,
+     "shake256": "ac760e659381c1f869f932af06b02d5f9e388718e87d01234d9b24ba82f8845e",
+     "urls": [
+      "https://zenodo.org/api/records/4060432/files/FSD50K.dev_audio.z04/content"
+     ]
+    },
+    {
+     "name": "FSD50K.dev_audio.z05",
+     "size": 3221225472,
+     "shake256": "794c7f605440dc3e8aac1e0a855bb64027f419ec6962fd039c3be9a006e64298",
+     "urls": [
+      "https://zenodo.org/api/records/4060432/files/FSD50K.dev_audio.z05/content"
+     ]
+    },
+    {
+     "name": "FSD50K.dev_audio.zip",
+     "size": 2306663327,
+     "shake256": "31e3ac8ac53f7d8204efafea109d91f9a4a5e45f94d9d0e1208412e99962ce3a",
+     "urls": [
+      "https://zenodo.org/api/records/4060432/files/FSD50K.dev_audio.zip/content"
+     ]
+    },
+    {
+     "name": "FSD50K.eval_audio.z01",
+     "size": 3221225472,
+     "shake256": "e573529bc889e67563eef5813ba8c78906c65ebdfe3004b27563fc503f1fe70f",
+     "urls": [
+      "https://zenodo.org/api/records/4060432/files/FSD50K.eval_audio.z01/content"
+     ]
+    },
+    {
+     "name": "FSD50K.eval_audio.zip",
+     "size": 3037675767,
+     "shake256": "04dff4e5cecc736dc336620f5aebf482acf2d545f0b756748c7639e33a259f77",
+     "urls": [
+      "https://zenodo.org/api/records/4060432/files/FSD50K.eval_audio.zip/content"
+     ]
+    },
+    {
+     "name": "FSD50K.metadata.zip",
+     "size": 6700838,
+     "shake256": "0342a01ff8e5681ce3f3409270e22b6472e7bb956ed1ccef6de3815bab5aae35",
+     "urls": [
+      "https://zenodo.org/api/records/4060432/files/FSD50K.metadata.zip/content"
+     ]
+    },
+    {
+     "name": "FSD50K.ground_truth.zip",
+     "size": 334701,
+     "shake256": "22193f2fced183f5997ba5c6c76c37cf5910adb4cf9e025ec16969aad656d051",
+     "urls": [
+      "https://zenodo.org/api/records/4060432/files/FSD50K.ground_truth.zip/content"
      ]
     }
    ]

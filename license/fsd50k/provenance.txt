@@ -1,0 +1,16 @@
+pack: fsd50k
+source: FSD50K (Zenodo record 4060432, Fonseca et al.)
+url: https://zenodo.org/records/4060432
+fetched: 2026-12-07
+license: see license/README.md label for fsd50k
+
+FSD50K: ~51k Freesound clips (~100h) labeled with 200 AudioSet
+ontology classes; dev split (36,796 train + 4,170 val) + eval
+(10,231). Audio shipped as split archives (dev z01-z05+zip, eval
+z01+zip); metadata.zip carries per-clip licenses and
+ground_truth.zip the label CSVs.
+
+License: mixed per-clip CC terms — dev set ~50% CC-BY-3.0, ~37% CC0,
+~12% CC-BY-NC-3.0, ~3% CC-Sampling+-1.0. The extracted index records
+the per-clip license id; consumers staging commercial-clean pools
+must filter `licenses` to CC0-1.0/CC-BY-3.0.

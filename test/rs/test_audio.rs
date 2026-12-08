@@ -54,3 +54,14 @@ mod test_librispeech_eval;
 
 #[path = "audio/test_libritts_r.rs"]
 mod test_libritts_r;
+
+#[path = "audio/test_demand.rs"]
+mod test_demand;
+#[path = "audio/test_fsd50k.rs"]
+mod test_fsd50k;
+#[path = "audio/test_musdb18.rs"]
+mod test_musdb18;
+#[path = "audio/test_sim_rir.rs"]
+mod test_sim_rir;
+#[path = "audio/test_tau_urban.rs"]
+mod test_tau_urban;

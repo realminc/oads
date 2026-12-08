@@ -1,0 +1,13 @@
+pack: sim_rir
+source: OpenSLR SLR26 simulated room impulse responses
+url: https://www.openslr.org/26
+mirror: https://openslr.trmal.net/resources/26/
+fetched: 2026-12-07
+license: see license/README.md label for sim_rir
+
+SLR26: ~60k image-method simulated room impulse responses per rate
+over small/medium/large room sets (simulated_rirs_8k and
+simulated_rirs_16k), mono PCM16 WAV. Complements the measured real
+rooms in rirs_noises (SLR28).
+
+License: Apache 2.0.

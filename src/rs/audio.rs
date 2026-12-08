@@ -8,10 +8,12 @@
 //! as device slices, so batches collate without padding.
 
 pub mod crema_d;
+pub mod demand;
 pub mod earnings21;
 pub mod earnings22;
 pub mod esc50;
 pub mod fleurs;
+pub mod fsd50k;
 pub mod groove;
 pub mod gtzan;
 pub mod librispeech;
@@ -23,20 +25,25 @@ pub mod ljspeech;
 pub mod maestro;
 pub mod mini_speech_commands;
 pub mod musan;
+pub mod musdb18;
 pub mod nsynth;
 pub mod ravdess_speech;
 pub mod rirs_noises;
+pub mod sim_rir;
 pub mod speech_commands;
 pub mod spoken_digit;
+pub mod tau_urban;
 pub mod vctk;
 pub mod voicebank_demand;
 pub mod waves_yesno;
 
 pub use crema_d::{CremaD, CremaDConfig, CremaDSplit};
+pub use demand::{Demand, DemandConfig};
 pub use earnings21::{Earnings21, Earnings21Config};
 pub use earnings22::{Earnings22, Earnings22Config};
 pub use esc50::{Esc50, Esc50Config};
 pub use fleurs::{Fleurs, FleursConfig, FleursSplit};
+pub use fsd50k::{Fsd50k, Fsd50kConfig};
 pub use groove::{Groove, GrooveConfig, GrooveSplit};
 pub use gtzan::{Gtzan, GtzanConfig};
 pub use librispeech::{Librispeech, LibrispeechConfig};
@@ -50,11 +57,14 @@ pub use mini_speech_commands::{
 	CLIP_SAMPLE_RATE, CLIP_SAMPLES, COMMANDS, MiniSpeechCommands, MiniSpeechCommandsConfig,
 };
 pub use musan::{Musan, MusanConfig};
+pub use musdb18::{Musdb18, Musdb18Config};
 pub use nsynth::{FAMILIES, Nsynth, NsynthConfig};
 pub use ravdess_speech::{RavdessSpeech, RavdessSpeechConfig};
 pub use rirs_noises::{RirsNoises, RirsNoisesConfig};
+pub use sim_rir::{SimRir, SimRirConfig};
 pub use speech_commands::{SpeechCommands, SpeechCommandsConfig, SpeechCommandsSplit};
 pub use spoken_digit::{SpokenDigit, SpokenDigitConfig};
+pub use tau_urban::{TauUrban, TauUrbanConfig};
 pub use vctk::{Vctk, VctkConfig, VctkMic};
 pub use voicebank_demand::{VoicebankDemand, VoicebankDemandConfig};
 pub use waves_yesno::{WavesYesno, WavesYesnoConfig};

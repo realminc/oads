@@ -1,0 +1,15 @@
+pack: tau_urban
+source: TAU Urban Acoustic Scenes 2020 Mobile, Development dataset (Zenodo record 3819968)
+url: https://zenodo.org/records/3819968
+fetched: 2026-12-07
+license: see license/README.md label for tau_urban
+
+TAU Urban Acoustic Scenes 2020 Mobile development set: 23,035
+10-second stereo urban recordings across 10 scene classes, recorded
+on real device 'a' plus simulated 'b'/'c', 44.1 kHz stereo PCM16.
+meta.csv supplies filename/scene_label/identifier/source_label.
+
+License: Tampere University license — "experimental and
+non-commercial purposes only; any commercial use of the Work or any
+part thereof is strictly prohibited" (enclosed LICENSE in doc.zip).
+NOT CC BY 4.0 despite the DCASE listing convention.

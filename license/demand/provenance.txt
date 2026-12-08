@@ -1,0 +1,15 @@
+pack: demand
+source: DEMAND — Diverse Environments Multichannel Acoustic Noise Database (Zenodo record 1227121)
+url: https://zenodo.org/records/1227121
+fetched: 2026-12-07
+license: see license/README.md label for demand
+
+DEMAND (Thiemann, Ito, Vincent, 2013): 16-channel environmental noise
+recordings in 18 environments (domestic, office, public, transport,
+nature, street categories), ~5 min per channel, 16 kHz and 48 kHz
+mono PCM16 WAV member zips. SCAFE ships only a 48 kHz member.
+
+License: the Zenodo record declares CC BY 4.0; the upstream project
+page text references CC BY-SA 4.0. The pack is labeled CC BY 4.0 per
+the deposited record's license field — flag for review before
+commercial redistribution of trained artifacts.

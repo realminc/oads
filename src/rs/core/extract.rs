@@ -4,8 +4,8 @@
 //! regular file inside an uncompressed tar archive without copying.
 
 use std::fs::File;
-use std::io::Read;
-use std::path::Path;
+use std::io::{Read, Seek, SeekFrom};
+use std::path::{Path, PathBuf};
 
 use bzip2::read::BzDecoder;
 use flate2::read::{DeflateDecoder, GzDecoder};
@@ -401,19 +401,56 @@ fn walk_tar_stream(
 /// error `visit` returns.
 pub(crate) fn walk_zip_file(
 	path: &Path,
+	include: impl FnMut(&str) -> bool,
+	visit: impl FnMut(&str, &[u8]) -> Result<()>,
+) -> Result<()> {
+	let mut file = File::open(path).map_err(|error| Error::io("open zip archive", error))?;
+	let len = file
+		.metadata()
+		.map_err(|error| Error::io("stat zip archive", error))?
+		.len();
+	walk_zip_members(&mut file, len, &[0], include, visit)
+}
+
+/// Read every member of a split (multi-disk) zip archive whose segments
+/// `parts` are ordered by disk number — `.z01`, `.z02`, …, `.zip` —
+/// calling `visit` for each member whose name satisfies `include`, in
+/// central directory order. Segments are presented as one contiguous
+/// stream, so members whose data spans a disk boundary decode
+/// transparently; no concatenated copy is materialized.
+///
+/// # Errors
+///
+/// Returns I/O errors opening or reading `parts`, `data_loss` for
+/// truncated archives, missing directory records, unsupported compression
+/// methods, or decompressed sizes that disagree with the central
+/// directory, plus any error `visit` returns.
+pub(crate) fn walk_zip_split(
+	parts: &[PathBuf],
+	include: impl FnMut(&str) -> bool,
+	visit: impl FnMut(&str, &[u8]) -> Result<()>,
+) -> Result<()> {
+	let mut file = Split::open(parts)?;
+	let (len, disks) = (file.len(), file.disks().to_vec());
+	walk_zip_members(&mut file, len, &disks, include, visit)
+}
+
+/// Shared member walk over one contiguous zip stream; see
+/// [`walk_zip_file`] and [`walk_zip_split`].
+fn walk_zip_members<R: Read + std::io::Seek>(
+	file: &mut R,
+	len: u64,
+	disks: &[u64],
 	mut include: impl FnMut(&str) -> bool,
 	mut visit: impl FnMut(&str, &[u8]) -> Result<()>,
 ) -> Result<()> {
-	use std::io::Seek;
-
-	let mut file = File::open(path).map_err(|error| Error::io("open zip archive", error))?;
-	let entries = zip_entries(&mut file)?
+	let entries = zip_entries(file, len, disks)?
 		.into_iter()
 		.filter(|entry| !entry.name.ends_with('/') && include(&entry.name))
 		.collect::<Vec<_>>();
 
 	for entry in entries {
-		let (data_start, _) = local_data_range(&mut file, &entry)?;
+		let (data_start, _) = local_data_range(file, &entry)?;
 		file
 			.seek(std::io::SeekFrom::Start(data_start))
 			.map_err(|error| Error::io("seek zip member data", error))?;
@@ -489,10 +526,12 @@ pub(crate) fn with_zip_member_reader<T>(
 	name: &str,
 	read: impl FnOnce(&mut dyn std::io::Read, u64) -> Result<T>,
 ) -> Result<T> {
-	use std::io::{Seek, SeekFrom};
-
 	let mut file = File::open(path).map_err(|error| Error::io("open zip archive", error))?;
-	let entry = zip_entries(&mut file)?
+	let len = file
+		.metadata()
+		.map_err(|error| Error::io("stat zip archive", error))?
+		.len();
+	let entry = zip_entries(&mut file, len, &[0])?
 		.into_iter()
 		.find(|entry| entry.name == name)
 		.ok_or_else(|| Error::not_found(format!("zip member '{name}' is absent")))?;
@@ -522,20 +561,24 @@ struct ZipEntry {
 }
 
 /// Parse the central directory of the zip in `file` (zip32 and zip64),
-/// returning one [`ZipEntry`] per member.
-fn zip_entries(file: &mut File) -> Result<Vec<ZipEntry>> {
-	use std::io::{Seek, SeekFrom};
+/// returning one [`ZipEntry`] per member. `disks` maps each disk number to
+/// the segment's absolute base offset — single-file archives pass `&[0]`;
+/// split (multi-disk) archives resolve directory and member offsets,
+/// which the format records relative to their disk's start, through it.
+fn zip_entries<R: Read + Seek>(file: &mut R, len: u64, disks: &[u64]) -> Result<Vec<ZipEntry>> {
+	let disk_base = |disk: u64| -> Result<u64> {
+		disks
+			.get(usize::try_from(disk).map_err(|_| Error::data_loss("zip disk index overflows"))?)
+			.copied()
+			.ok_or_else(|| Error::data_loss(format!("zip archive references missing disk {disk}")))
+	};
 
-	let file_len = file
-		.metadata()
-		.map_err(|error| Error::io("stat zip archive", error))?
-		.len();
-	if file_len < EOCD_MIN_LEN as u64 {
+	if len < EOCD_MIN_LEN as u64 {
 		return Err(Error::data_loss("zip archive is truncated"));
 	}
-	let scan = (file_len as usize).min(EOCD_SCAN);
+	let scan = (len as usize).min(EOCD_SCAN);
 	file
-		.seek(SeekFrom::Start(file_len - scan as u64))
+		.seek(SeekFrom::Start(len - scan as u64))
 		.map_err(|error| Error::io("seek zip directory", error))?;
 	let mut tail = vec![0u8; scan];
 	file
@@ -545,13 +588,16 @@ fn zip_entries(file: &mut File) -> Result<Vec<ZipEntry>> {
 		.windows(EOCD_MIN_LEN)
 		.rposition(|window| le32(&window[..4]) == EOCD_SIGNATURE)
 		.ok_or_else(|| Error::data_loss("zip archive has no end of central directory"))?;
+	let dir_disk = u64::from(le16(&tail[eocd + 6..eocd + 8]));
 	let mut entry_count = u64::from(le16(&tail[eocd + 10..eocd + 12]));
 	let mut dir_offset = u64::from(le32(&tail[eocd + 16..eocd + 20]));
+	let mut dir_disk = dir_disk;
 
 	// ZIP64: sentinel 32-bit fields defer to the ZIP64 end of central
-	// directory, located through the 20-byte locator before the EOCD.
+	// directory, located through the 20-byte locator before the EOCD. The
+	// locator's offset is relative to the disk carrying the record.
 	if entry_count == 0xFFFF || dir_offset == 0xFFFF_FFFF {
-		let loc_off = file_len - (scan - eocd) as u64 - EOCD64_LOCATOR_LEN;
+		let loc_off = len - (scan - eocd) as u64 - EOCD64_LOCATOR_LEN;
 		let mut locator = [0u8; EOCD64_LOCATOR_LEN as usize];
 		file
 			.seek(SeekFrom::Start(loc_off))
@@ -562,7 +608,7 @@ fn zip_entries(file: &mut File) -> Result<Vec<ZipEntry>> {
 		if le32(&locator[..4]) != EOCD64_LOCATOR_SIGNATURE {
 			return Err(Error::data_loss("zip64 archive has no locator"));
 		}
-		let eocd64_off = le64(&locator[8..16])?;
+		let eocd64_off = disk_base(u64::from(le32(&locator[4..8])))? + le64(&locator[8..16])?;
 		let mut eocd64 = [0u8; EOCD64_FIXED_LEN];
 		file
 			.seek(SeekFrom::Start(eocd64_off))
@@ -573,9 +619,13 @@ fn zip_entries(file: &mut File) -> Result<Vec<ZipEntry>> {
 		if le32(&eocd64[..4]) != EOCD64_SIGNATURE {
 			return Err(Error::data_loss("zip64 end of directory is truncated"));
 		}
+		dir_disk = u64::from(le32(&eocd64[20..24]));
 		entry_count = le64(&eocd64[32..40])?;
 		dir_offset = le64(&eocd64[48..56])?;
 	}
+	dir_offset = dir_offset
+		.checked_add(disk_base(dir_disk)?)
+		.ok_or_else(|| Error::data_loss("zip central directory offset overflows"))?;
 
 	file
 		.seek(SeekFrom::Start(dir_offset))
@@ -595,6 +645,7 @@ fn zip_entries(file: &mut File) -> Result<Vec<ZipEntry>> {
 		let name_len = le16(&central[28..30]) as usize;
 		let extra_len = le16(&central[30..32]) as usize;
 		let comment_len = le16(&central[32..34]) as usize;
+		let mut disk = u64::from(le16(&central[34..36]));
 		let mut local = u64::from(le32(&central[42..46]));
 		let mut name = vec![0u8; name_len];
 		file
@@ -612,7 +663,11 @@ fn zip_entries(file: &mut File) -> Result<Vec<ZipEntry>> {
 
 		// ZIP64 extended information: u64 values replace sentinel fields
 		// in order (uncompressed, compressed, local offset, disk start).
-		if expected == 0xFFFF_FFFF || compressed == 0xFFFF_FFFF || local == 0xFFFF_FFFF {
+		if expected == 0xFFFF_FFFF
+			|| compressed == 0xFFFF_FFFF
+			|| local == 0xFFFF_FFFF
+			|| disk == 0xFFFF
+		{
 			let mut cursor = 0_usize;
 			while cursor + 4 <= extra.len() {
 				let id = le16(&extra[cursor..cursor + 2]);
@@ -630,12 +685,19 @@ fn zip_entries(file: &mut File) -> Result<Vec<ZipEntry>> {
 					}
 					if local == 0xFFFF_FFFF {
 						local = le64(&data[slot..slot + 8])?;
+						slot += 8;
+					}
+					if disk == 0xFFFF {
+						disk = u64::from(le32(&data[slot..slot + 4]));
 					}
 					break;
 				}
 				cursor += 4 + len;
 			}
 		}
+		local = local
+			.checked_add(disk_base(disk)?)
+			.ok_or_else(|| Error::data_loss("zip member offset overflows"))?;
 		entries.push(ZipEntry {
 			name,
 			method,
@@ -647,12 +709,102 @@ fn zip_entries(file: &mut File) -> Result<Vec<ZipEntry>> {
 	Ok(entries)
 }
 
+/// `Read` + `Seek` over ordered zip archive segments, presenting them as
+/// one contiguous stream. Segment index equals the multi-disk disk number,
+/// so [`zip_entries`] resolves disk-relative offsets through
+/// [`Split::disks`].
+struct Split {
+	parts: Vec<File>,
+	disks: Vec<u64>,
+	len: u64,
+	pos: u64,
+}
+
+impl Split {
+	fn open(parts: &[PathBuf]) -> Result<Self> {
+		let mut files = Vec::with_capacity(parts.len());
+		let mut disks = Vec::with_capacity(parts.len());
+		let mut base = 0_u64;
+		for part in parts {
+			let file = File::open(part).map_err(|error| Error::io("open zip segment", error))?;
+			let size = file
+				.metadata()
+				.map_err(|error| Error::io("stat zip segment", error))?
+				.len();
+			disks.push(base);
+			base = base
+				.checked_add(size)
+				.ok_or_else(|| Error::data_loss("zip segments overflow"))?;
+			files.push(file);
+		}
+		Ok(Self {
+			parts: files,
+			disks,
+			len: base,
+			pos: 0,
+		})
+	}
+
+	fn disks(&self) -> &[u64] {
+		&self.disks
+	}
+
+	fn len(&self) -> u64 {
+		self.len
+	}
+
+	/// Index of the segment containing `pos` (the last segment whose base
+	/// is `<= pos`).
+	fn segment(&self, pos: u64) -> usize {
+		self
+			.disks
+			.partition_point(|base| *base <= pos)
+			.saturating_sub(1)
+	}
+}
+
+impl Read for Split {
+	fn read(&mut self, out: &mut [u8]) -> std::io::Result<usize> {
+		if out.is_empty() || self.pos >= self.len {
+			return Ok(0);
+		}
+		let segment = self.segment(self.pos);
+		let end = if segment + 1 < self.disks.len() {
+			self.disks[segment + 1]
+		} else {
+			self.len
+		};
+		let within = usize::try_from(end - self.pos).unwrap_or(usize::MAX);
+		let take = within.min(out.len());
+		self.parts[segment].seek(std::io::SeekFrom::Start(self.pos - self.disks[segment]))?;
+		let read = self.parts[segment].read(&mut out[..take])?;
+		self.pos += read as u64;
+		Ok(read)
+	}
+}
+
+impl std::io::Seek for Split {
+	fn seek(&mut self, target: std::io::SeekFrom) -> std::io::Result<u64> {
+		let pos = match target {
+			SeekFrom::Start(offset) => i128::from(offset),
+			SeekFrom::End(offset) => i128::from(self.len) + i128::from(offset),
+			SeekFrom::Current(offset) => i128::from(self.pos) + i128::from(offset),
+		};
+		if pos < 0 || pos > i128::from(self.len) {
+			return Err(std::io::Error::new(
+				std::io::ErrorKind::InvalidInput,
+				"zip segment seek out of range",
+			));
+		}
+		self.pos = pos as u64;
+		Ok(self.pos)
+	}
+}
+
 /// Byte range of `entry`'s compressed data within `file`, resolved through
 /// the member's local header (whose name/extra lengths differ from the
-/// central copy).
-fn local_data_range(file: &mut File, entry: &ZipEntry) -> Result<(u64, u64)> {
-	use std::io::{Seek, SeekFrom};
-
+/// central copy). `entry.local` is already disk-resolved.
+fn local_data_range<R: Read + Seek>(file: &mut R, entry: &ZipEntry) -> Result<(u64, u64)> {
 	let mut header = [0u8; LOCAL_FIXED_LEN];
 	file
 		.seek(SeekFrom::Start(entry.local))
