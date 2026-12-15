@@ -145,6 +145,8 @@ itself.
 | `musdb18` | MUSDB18 music source separation corpus (Rafii et al.) | CC BY-NC-SA 4.0 | [musdb18/CC-BY-NC-SA-4.0.txt](musdb18/CC-BY-NC-SA-4.0.txt) |
 | `tau_urban` | TAU Urban Acoustic Scenes 2020 Mobile, Development dataset (DCASE) | non-commercial (Tampere University) | [tau_urban/Tampere-University-NC.txt](tau_urban/Tampere-University-NC.txt) |
 | `fsd50k` | FSD50K Freesound sound-event corpus (Fonseca et al.) | mixed per-clip CC terms (CC0/CC-BY/CC-BY-NC/CC-Sampling+) | [fsd50k/provenance.txt](fsd50k/provenance.txt) |
+| `combat_motion` | AnimationGPT CombatMotionProcessed (Liao et al.) | research or academic use only | [combat_motion/provenance.txt](combat_motion/provenance.txt) |
+| `combat_motion_raw` | AnimationGPT CombatMotionRaw (Liao et al.) | research or academic use only | [combat_motion_raw/provenance.txt](combat_motion_raw/provenance.txt) |
 
 The `tensorflow_datasets/` entry below is code attribution, not a dataset pack.
 

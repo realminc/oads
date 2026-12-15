@@ -18,6 +18,7 @@ pub use core::{decode, pack};
 
 pub mod audio;
 pub mod image;
+pub mod motion;
 pub mod tabular;
 pub mod text;
 pub mod time_series;
@@ -61,6 +62,11 @@ pub use image::{
 	StanfordDogs, StanfordDogsConfig, Stl10, Stl10Config, Stl10Split, Svhn, SvhnConfig, SvhnSplit,
 	TfFlowers, TfFlowersConfig, UcMerced, UcMercedConfig, Voc2007, Voc2007Config, Voc2007Split,
 	Voc2012, Voc2012Config, Voc2012Split, WiderFace, WiderFaceConfig, WiderFaceSplit,
+};
+pub use motion::{
+	CLIP_COUNT, CombatMotion, CombatMotionCaption, CombatMotionClipInfo, CombatMotionConfig,
+	CombatMotionRaw, CombatMotionRawCaption, CombatMotionRawClipInfo, CombatMotionRawConfig,
+	CombatMotionRawSplit, CombatMotionSplit, FEATURE_DIM, JOINT_COUNT, SAMPLE_RATE_HZ,
 };
 pub use tabular::{
 	Adult, AdultConfig, AdultSplit, CLASSES, Covertype, CovertypeConfig, EfronMorris75,

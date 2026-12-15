@@ -2,9 +2,9 @@
 
 # Datasets
 
-230 downloadable OADS packs in this development checkout.
+232 downloadable OADS packs in this development checkout.
 
-## Domain-specific packs (134)
+## Domain-specific packs (136)
 
 | Domain | Loader | Samples | Shape | Upstream license |
 | --- | --- | --- | --- | --- |
@@ -142,6 +142,8 @@
 | audio | `Musdb18` | 150 tracks (100 train + 50 test, ~10h) with 5 aligned stems | lazy `[2, T]` F32 stereo waveforms + `[N]` splits/lengths + stem() | [CC BY-NC-SA 4.0](../license/musdb18) |
 | audio | `TauUrban` | 23,035 10s urban clips, 10 scenes x 9 devices (~64h) | lazy `[1, T]` F32 mono waveforms + `[N]` scenes/devices/lengths | [non-commercial (Tampere University)](../license/tau_urban) |
 | audio | `Fsd50k` | 51,197 clips (~100h), 200 AudioSet classes, per-clip license ids | lazy `[C, T]` F32 WAV waveforms + `[N]` splits/licenses/lengths + tags() | [mixed per-clip CC terms (CC0/CC-BY/CC-BY-NC/CC-Sampling+)](../license/fsd50k) |
+| motion | `CombatMotion` | 8,700 variable-length clips (26,100 captions) | flat `[T, 263]` F32 feature rows + `[T, 66]` joint rows + `[N]` clip metadata | [research or academic use only](../license/combat_motion) |
+| motion | `CombatMotionRaw` | 14,883 variable-length clips (one weak caption each) | flat `[T, 263]` F32 feature rows + `[T, 66]` joint rows + `[N]` clip metadata | [research or academic use only](../license/combat_motion_raw) |
 
 ## Registered packs
 
@@ -286,6 +288,8 @@ texts, and provenance live under `license/`.
 | `musdb18` | 1.0.0 | zenodo.org/1117372 |
 | `tau_urban` | 1.0.0 | zenodo.org/3819968 |
 | `fsd50k` | 1.0.0 | zenodo.org/4060432 |
+| `combat_motion` | 1.0.0 | github.com/fyyakaxyy/AnimationGPT Google Drive |
+| `combat_motion_raw` | 1.0.0 | github.com/fyyakaxyy/AnimationGPT Google Drive |
 
 ## OpenML tabular packs (96)
 

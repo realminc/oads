@@ -1,0 +1,19 @@
+CombatMotionProcessed (CMP), AnimationGPT — Liao, Fu, Cheng, Wang.
+https://github.com/fyyakaxyy/AnimationGPT
+
+The corpus retargets game-derived animation assets onto the SMPL rig and
+annotates them with structured combat descriptors refined into natural
+language. The upstream repository is MIT-licensed code, but the dataset
+carries no explicit redistribution grant and its motion data derives from
+proprietary game assets. The manifest records research or academic use
+only. OADS fetches the pinned archive from the project's Google Drive
+with the recorded checksum. The payload is held in the local pack cache.
+
+Citation:
+
+@misc{CombatMotion,
+  title={AnimationGPT:An AIGC tool for generating game combat motion assets},
+  author={Yihao Liao, Yiyu Fu, Ziming Cheng, Jiangfeiyang Wang},
+  year={2024},
+  howpublished={\url{https://github.com/fyyakaxyy/AnimationGPT}}
+}

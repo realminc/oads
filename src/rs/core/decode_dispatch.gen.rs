@@ -145,6 +145,8 @@ pub(crate) fn manifest_of(name: &str) -> Result<&'static Pack> {
 		"musdb18" => Ok(&crate::audio::musdb18::MUSDB18_PACK),
 		"tau_urban" => Ok(&crate::audio::tau_urban::TAU_URBAN_PACK),
 		"fsd50k" => Ok(&crate::audio::fsd50k::FSD50K_PACK),
+		"combat_motion" => Ok(&crate::motion::combat_motion::COMBAT_MOTION_PACK),
+		"combat_motion_raw" => Ok(&crate::motion::combat_motion_raw::COMBAT_MOTION_RAW_PACK),
 		_ => crate::openml::find(name)
 			.map(|pack| &pack.manifest)
 			.ok_or_else(|| Error::invalid_argument(format!("unknown dataset pack '{name}'"))),
@@ -1583,6 +1585,30 @@ pub(crate) fn load_of(
 		),
 		"fsd50k" => crate::audio::fsd50k::Fsd50k::decode_with_progress(
 			&crate::audio::fsd50k::Fsd50kConfig {
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"combat_motion" => crate::motion::combat_motion::CombatMotion::decode_with_progress(
+			&crate::motion::combat_motion::CombatMotionConfig {
+				split: match config.split {
+					IdxSplit::Train => crate::motion::combat_motion::CombatMotionSplit::Train,
+					IdxSplit::Test => crate::motion::combat_motion::CombatMotionSplit::Test,
+					IdxSplit::Validation => crate::motion::combat_motion::CombatMotionSplit::Val,
+				},
+				count: config.count,
+				cache_dir: config.cache_dir.clone(),
+			},
+			progress,
+		),
+		"combat_motion_raw" => crate::motion::combat_motion_raw::CombatMotionRaw::decode_with_progress(
+			&crate::motion::combat_motion_raw::CombatMotionRawConfig {
+				split: match config.split {
+					IdxSplit::Train => crate::motion::combat_motion_raw::CombatMotionRawSplit::Train,
+					IdxSplit::Test => crate::motion::combat_motion_raw::CombatMotionRawSplit::Test,
+					IdxSplit::Validation => crate::motion::combat_motion_raw::CombatMotionRawSplit::Val,
+				},
+				count: config.count,
 				cache_dir: config.cache_dir.clone(),
 			},
 			progress,

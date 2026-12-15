@@ -14,6 +14,8 @@ pub(crate) enum NpyDtype {
 	U8,
 	/// `<i8` little-endian i64 elements.
 	I64,
+	/// `<f4` little-endian f32 elements.
+	F32,
 }
 
 impl NpyDtype {
@@ -21,6 +23,7 @@ impl NpyDtype {
 		match self {
 			Self::U8 => 1,
 			Self::I64 => 8,
+			Self::F32 => 4,
 		}
 	}
 }
@@ -56,6 +59,30 @@ impl NpyFile<'_> {
 				.0
 				.iter()
 				.map(|chunk| i64::from_le_bytes(*chunk))
+				.collect(),
+		)
+	}
+
+	/// Decode the payload as little-endian f32 values.
+	///
+	/// # Errors
+	///
+	/// Returns `data_loss` when the payload length is not a multiple of
+	/// four.
+	pub(crate) fn read_f32(&self, pack: &str) -> Result<Vec<f32>> {
+		if !self.data.len().is_multiple_of(4) {
+			return Err(Error::data_loss(format!(
+				"{pack} npy f32 payload holds {} bytes",
+				self.data.len()
+			)));
+		}
+		Ok(
+			self
+				.data
+				.as_chunks::<4>()
+				.0
+				.iter()
+				.map(|chunk| f32::from_le_bytes(*chunk))
 				.collect(),
 		)
 	}
@@ -109,9 +136,11 @@ pub(crate) fn read<'a>(pack: &str, bytes: &'a [u8]) -> Result<NpyFile<'a>> {
 		NpyDtype::U8
 	} else if header.contains("'descr': '<i8'") {
 		NpyDtype::I64
+	} else if header.contains("'descr': '<f4'") {
+		NpyDtype::F32
 	} else {
 		return Err(Error::data_loss(format!(
-			"{pack} npy member dtype is not u8/i64"
+			"{pack} npy member dtype is not u8/i64/f32"
 		)));
 	};
 	let shape = parse_shape(pack, header)?;

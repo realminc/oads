@@ -1,6 +1,6 @@
 [package]
 name = "oadsrust"
-version = "0.9.0"
+version = "0.10.0"
 edition = "2024"
 rust-version = "1.98"
 autotests = false
@@ -57,6 +57,10 @@ name = "trajectory"
 path = "test/rs/test_trajectory.rs"
 
 [[test]]
+name = "motion"
+path = "test/rs/test_motion.rs"
+
+[[test]]
 name = "prepared"
 path = "test/rs/test_prepared.rs"
 
@@ -65,7 +69,7 @@ name = "openml"
 path = "test/rs/test_openml.rs"
 
 [dependencies]
-oarust = { version = "0.21.0", default-features = false, features = ["bundled-sdl"] }
+oarust = { version = "0.23.0", default-features = false, features = ["bundled-sdl", "crypto", "data", "image", "audio"] }
 flate2 = "1"
 bzip2 = "0.6.1"
 serde = { version = "1", features = ["derive"] }

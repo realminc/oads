@@ -41,6 +41,13 @@
   "trajectory": {
    "doc": "Trajectory datasets: variable-length robot demonstration episodes.\n//!\n//! Loaders upload flat `[T, *]` F32 observation, action, reward, flag, and\n//! state matrices plus `[N]` episode metadata. Per-sample slices preserve\n//! variable horizons; batching requires an explicit padding policy.",
    "py_doc": "Trajectory datasets: variable-length robot demonstration episodes.\n\nLoaders upload flat [T, *] f32 observation, action, reward, flag, and\nstate matrices plus [N] episode metadata. Per-sample slices preserve\nvariable horizons; batching requires an explicit padding policy."
+  },
+  "motion": {
+   "doc": "Motion datasets: variable-length skeletal animation clips with text\ncaptions.\n//!\n//! Loaders upload flat `[T, F]` F32 feature rows plus `[N]` clip metadata;\n//! per-sample `[L, F]` slices preserve variable clip lengths. Captions and\n//! split membership stay host-side; batching requires an explicit padding\n//! or windowing policy.",
+   "py_doc": "Motion datasets: variable-length skeletal animation clips with text\ncaptions.\n\nLoaders upload flat [T, F] f32 feature rows plus [N] clip metadata;\nper-sample [L, F] slices preserve variable clip lengths. Captions and\nsplit membership stay host-side; batching requires an explicit padding\nor windowing policy.",
+   "internal_modules": [
+    "humanml3d"
+   ]
   }
  },
  "packs": [
@@ -17415,6 +17422,248 @@
       "https://zenodo.org/api/records/4060432/files/FSD50K.ground_truth.zip/content"
      ]
     }
+   ]
+  },
+  {
+   "name": "combat_motion",
+   "domain": "motion",
+   "class": "CombatMotion",
+   "version": "1.0.0",
+   "license": "research or academic use only",
+   "license_label": "research or academic use only",
+   "license_file": "provenance.txt",
+   "upstream": "AnimationGPT CombatMotionProcessed (Liao et al.)",
+   "upstream_short": "github.com/fyyakaxyy/AnimationGPT Google Drive",
+   "progress": true,
+   "split": {
+    "kind": "enum",
+    "doc": "Upstream split-file selection; files partition the corpus.",
+    "variants": [
+     {
+      "name": "Train",
+      "doc": "6,960 clips listed in `train.txt`.",
+      "default": true
+     },
+     {
+      "name": "Val",
+      "doc": "435 held-out validation clips in `val.txt`."
+     },
+     {
+      "name": "Test",
+      "doc": "1,305 held-out evaluation clips in `test.txt`."
+     },
+     {
+      "name": "TrainVal",
+      "doc": "7,395 clips: the train and val union in `train_val.txt`."
+     }
+    ],
+    "dispatch": {
+     "Train": "Train",
+     "Test": "Test",
+     "Validation": "Val"
+    }
+   },
+   "config": [
+    {
+     "name": "split",
+     "type": "CombatMotionSplit",
+     "default": "CombatMotionSplit::Train",
+     "generic": "split",
+     "doc": "Which upstream split file selects the admitted clips."
+    },
+    {
+     "name": "count",
+     "type": "Option<usize>",
+     "default": "None",
+     "generic": "count",
+     "doc": "Bound the number of admitted clips; `None` decodes the complete\nsplit."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "default": "None",
+     "generic": "cache_dir",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "consts": [
+    {
+     "name": "CLIP_COUNT",
+     "type": "usize",
+     "value": "8_700",
+     "export": true,
+     "doc": "CombatMotionProcessed clips across the four upstream split files."
+    },
+    {
+     "name": "FEATURE_DIM",
+     "type": "usize",
+     "value": "263",
+     "export": true,
+     "doc": "HumanML3D-layout feature width per frame for the 22-joint rig."
+    },
+    {
+     "name": "JOINT_COUNT",
+     "type": "usize",
+     "value": "22",
+     "export": true,
+     "doc": "Joints in each `new_joints` frame; `joints` rows are `J * 3` wide."
+    },
+    {
+     "name": "SAMPLE_RATE_HZ",
+     "type": "u32",
+     "value": "20",
+     "export": true,
+     "doc": "Capture rate of the motion rows in frames per second."
+    },
+    {
+     "name": "SPLIT_NAMES",
+     "type": "[&str; 4]",
+     "value": "[\"train\", \"val\", \"test\", \"train_val\"]",
+     "export": false,
+     "doc": "Upstream split file stems in `split_masks` column order."
+    }
+   ],
+   "doc": {
+    "samples": "8,700 variable-length clips (26,100 captions)",
+    "shape": "flat `[T, 263]` F32 feature rows + `[T, 66]` joint rows + `[N]` clip metadata"
+   },
+   "files": [
+    {
+     "name": "CombatMotionProcessed.zip",
+     "size": 1377912309,
+     "shake256": "80a4b3fea57dc91029df6ff8b6ce78d86a006a7b69ca4f6508554def4a10a7af",
+     "urls": [
+      "https://drive.usercontent.google.com/download?id=17tldNzQ2aFqwxwoqBAs4YqyDUnnPy8We&export=download&confirm=t"
+     ]
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "extra_exports": [
+    "CombatMotionCaption",
+    "CombatMotionClipInfo"
+   ]
+  },
+  {
+   "name": "combat_motion_raw",
+   "domain": "motion",
+   "class": "CombatMotionRaw",
+   "version": "1.0.0",
+   "license": "research or academic use only",
+   "license_label": "research or academic use only",
+   "license_file": "provenance.txt",
+   "upstream": "AnimationGPT CombatMotionRaw (Liao et al.)",
+   "upstream_short": "github.com/fyyakaxyy/AnimationGPT Google Drive",
+   "progress": true,
+   "split": {
+    "kind": "enum",
+    "doc": "Upstream split-file selection; files partition the corpus.",
+    "variants": [
+     {
+      "name": "Train",
+      "doc": "11,906 clips listed in `train.txt`.",
+      "default": true
+     },
+     {
+      "name": "Val",
+      "doc": "744 held-out validation clips in `val.txt`."
+     },
+     {
+      "name": "Test",
+      "doc": "2,233 held-out evaluation clips in `test.txt`."
+     },
+     {
+      "name": "TrainVal",
+      "doc": "12,650 clips: the train and val union in `train_val.txt`."
+     }
+    ],
+    "dispatch": {
+     "Train": "Train",
+     "Test": "Test",
+     "Validation": "Val"
+    }
+   },
+   "config": [
+    {
+     "name": "split",
+     "type": "CombatMotionRawSplit",
+     "default": "CombatMotionRawSplit::Train",
+     "generic": "split",
+     "doc": "Which upstream split file selects the admitted clips."
+    },
+    {
+     "name": "count",
+     "type": "Option<usize>",
+     "default": "None",
+     "generic": "count",
+     "doc": "Bound the number of admitted clips; `None` decodes the complete\nsplit."
+    },
+    {
+     "name": "cache_dir",
+     "type": "Option<PathBuf>",
+     "default": "None",
+     "generic": "cache_dir",
+     "doc": "Cache root override. `None` resolves `OA_DATA_DIR`, then the platform\ncache directory; see [`data_root`](crate::pack::data_root)."
+    }
+   ],
+   "consts": [
+    {
+     "name": "CLIP_COUNT",
+     "type": "usize",
+     "value": "14_883",
+     "export": false,
+     "doc": "CombatMotionRaw clips across the four upstream split files."
+    },
+    {
+     "name": "FEATURE_DIM",
+     "type": "usize",
+     "value": "263",
+     "export": false,
+     "doc": "HumanML3D-layout feature width per frame for the 22-joint rig."
+    },
+    {
+     "name": "JOINT_COUNT",
+     "type": "usize",
+     "value": "22",
+     "export": false,
+     "doc": "Joints in each `new_joints` frame; `joints` rows are `J * 3` wide."
+    },
+    {
+     "name": "SAMPLE_RATE_HZ",
+     "type": "u32",
+     "value": "20",
+     "export": false,
+     "doc": "Capture rate of the motion rows in frames per second."
+    },
+    {
+     "name": "SPLIT_NAMES",
+     "type": "[&str; 4]",
+     "value": "[\"train\", \"val\", \"test\", \"train_val\"]",
+     "export": false,
+     "doc": "Upstream split file stems in `split_masks` column order."
+    }
+   ],
+   "doc": {
+    "samples": "14,883 variable-length clips (one weak caption each)",
+    "shape": "flat `[T, 263]` F32 feature rows + `[T, 66]` joint rows + `[N]` clip metadata"
+   },
+   "files": [
+    {
+     "name": "CombatMotionRaw.zip",
+     "size": 2337628864,
+     "shake256": "768d43eb02e2ecff486afa855a232eac037c880f5279c3f85eaefeb559dc14e8",
+     "urls": [
+      "https://drive.usercontent.google.com/download?id=148AwoovJrnh4F0q_HbU83WCWwFooLSZj&export=download&confirm=t"
+     ]
+    }
+   ],
+   "python": {
+    "contract": "custom"
+   },
+   "extra_exports": [
+    "CombatMotionRawCaption",
+    "CombatMotionRawClipInfo"
    ]
   }
  ]

@@ -8,9 +8,10 @@ the compiled `oads._native` extension; the Python layer owns dataset
 semantics and matrix upload.
 """
 
-from . import audio, dataset, image, pack, tabular, text, time_series, trajectory, video
+from . import audio, dataset, image, motion, pack, tabular, text, time_series, trajectory, video
 from .audio import CremaD, Demand, Earnings21, Earnings22, Esc50, Fleurs, Fsd50k, Groove, Gtzan, Librispeech, LibrispeechEval, LibrispeechTrain, Libritts, LibrittsR, LjSpeech, Maestro, MiniSpeechCommands, Musan, Musdb18, Nsynth, RavdessSpeech, RirsNoises, SimRir, SpeechCommands, SpokenDigit, TauUrban, Vctk, VoicebankDemand, WavesYesno
 from .image import Bccd, Beans, Cars196, CatsVsDogs, Cifar10, Cifar100, Cmaterdb, Coco, CocoCaptions, ColorectalHistology, Cub200, Dtd, Emnist, Eurosat, FashionMnist, Food101, HorsesOrHumans, Imagenette, Imagewang, KMnist, Kitti, Lfw, Malaria, Mnist, Omniglot, OxfordFlowers102, OxfordIiitPet, PatchCamelyon, Places365Small, PneumoniaMnist, Quickdraw, RockPaperScissors, Smallnorb, StanfordDogs, Stl10, Svhn, TfFlowers, UcMerced, Voc2007, Voc2012, WiderFace
+from .motion import CombatMotion, CombatMotionRaw
 from .tabular import Adult, Covertype, EfronMorris75, ForestFires, GermanCredit, Iris, Movielens100k, Movielens1m, Penguins, Titanic, WineQualityRed, WineQualityWhite
 from .text import AgNews, AnliR1, AnliR2, AnliR3, ArcChallenge, ArcEasy, BillSum, Cfq, Dbpedia, DefinitePronounResolution, E2eCleaned, Enwik8, Flores101, GlueCola, GlueMnli, GlueQnli, GlueQqp, GlueRte, GlueSst2, GlueStsb, GlueWnli, GoEmotions, Imdb, Lm1b, MathDataset, MathQa, MultiNli, Openbookqa, Piqa, Scan, SquadV1, SquadV2, SuperglueBoolq, SuperglueCb, SuperglueCopa, SuperglueMultirc, SuperglueRecord, SuperglueRte, SuperglueWic, SuperglueWsc, TinyShakespeare, TriviaQa, WebQuestions, Wiki40B, Winogrande, Xnli, Xsum, YelpPolarity, YelpReviewFull
 from .time_series import SmartwatchGestures
@@ -37,6 +38,8 @@ __all__ = [
 	"Coco",
 	"CocoCaptions",
 	"ColorectalHistology",
+	"CombatMotion",
+	"CombatMotionRaw",
 	"Covertype",
 	"CremaD",
 	"Cub200",
@@ -155,6 +158,7 @@ __all__ = [
 	"audio",
 	"dataset",
 	"image",
+	"motion",
 	"pack",
 	"tabular",
 	"text",
@@ -162,4 +166,4 @@ __all__ = [
 	"trajectory",
 	"video",
 ]
-__version__ = "0.9.0"
+__version__ = "0.10.0"
